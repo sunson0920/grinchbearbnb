@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Ambient Real-Time Three.js 3D Space -->
@@ -154,22 +154,22 @@
             </div>
           </div>
 
-          <!-- Real-Time Three.js 3D Interactive Polar Bear Character -->
+          <!-- Real-Time Three.js 3D Real-Character-Image Svalbard Relief -->
           <div class="hero-emblem-card hero-3d-card" id="hero-3d-card">
             <div class="emblem-gold-glow"></div>
             <div class="emblem-cyan-halo"></div>
-            <div class="hero-3d-stage" id="hero-3d-stage" title="Drag 360° · Click Bear to Roar">
-              <canvas id="hero-3d-canvas" aria-label="Interactive 3D Polar Bear Grinch Character"></canvas>
-              <img src="./logo.webp" alt="Grinch Polar Bear Emblem" class="emblem-img emblem-fallback" id="emblem-fallback" />
+            <div class="hero-3d-stage" id="hero-3d-stage" title="Move or Drag for 3D Depth · Click for Blizzard Surge">
+              <canvas id="hero-3d-canvas" aria-label="Interactive 3D Real-Image Grinch Polar Bear in Svalbard Blizzard"></canvas>
+              <img src="./grinch_cutout.webp" alt="Grinch Polar Bear 3D Cutout" class="emblem-img emblem-fallback" id="emblem-fallback" />
             </div>
-            <div class="hero-3d-controls" role="group" aria-label="3D Character Controls">
-              <button type="button" class="bear-ctrl-btn" id="btn-bear-walk" data-i18n="bear_walk">Walk</button>
-              <button type="button" class="bear-ctrl-btn bear-ctrl-roar" id="btn-bear-roar" data-i18n="bear_roar">Roar</button>
-              <button type="button" class="bear-ctrl-btn" id="btn-bear-reset" data-i18n="bear_reset">Reset 360°</button>
+            <div class="hero-3d-controls" role="group" aria-label="3D Arctic Stage Controls">
+              <button type="button" class="bear-ctrl-btn bear-ctrl-roar" id="btn-bear-surge" data-i18n="bear_surge">Blizzard Surge</button>
+              <button type="button" class="bear-ctrl-btn" id="btn-bear-aurora" data-i18n="bear_aurora">Aurora: Dual</button>
+              <button type="button" class="bear-ctrl-btn" id="btn-bear-reset" data-i18n="bear_reset">Reset</button>
             </div>
             <div class="emblem-caption">
-              <span class="emblem-tag">SUBJECT #01 · 3D GRINCH BEAR</span>
-              <span class="emblem-sub" data-i18n="emblem_sub">Drag 360° · Click Bear to Roar</span>
+              <span class="emblem-tag">SUBJECT #01 · 3D ARCTIC RELIEF</span>
+              <span class="emblem-sub" data-i18n="emblem_sub">Move or Drag for 3D Depth · Click for Blizzard Surge</span>
             </div>
           </div>
         </div>
@@ -566,13 +566,13 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=4"></script>
+  <script src="config.js?v=5"></script>
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
     window.THREE = THREE;
     window.dispatchEvent(new Event("three-ready"));
   </script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
