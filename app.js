@@ -24,12 +24,12 @@
       nav_story: "Chronicle",
       nav_gallery: "Archive",
       nav_x: "Origin X",
-      nav_oath: "Arctic Oath",
       nav_buy: "Expedition",
       btn_buy: "Buy $Grinch",
       btn_copy: "Copy",
       btn_copy_ca: "Copy CA",
       btn_explorer: "Explorer ↗",
+      hero_tag: "Walk Into The Blizzard. Eyes Peacefully Closed.",
       hero_eyebrow: "✦ LITERALLY NEW NIETZSCHEAN · 新尼采主义者",
       hero_title: '<span class="hero-title-top">THE LAST POLAR BEAR</span><span class="hero-title-main">Walk Into The Blizzard. <span class="text-gold">Eyes Peacefully Closed.</span></span>',
       hero_desc: 'Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian’s <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, sovereign, and literally the new Nietzschean.',
@@ -72,15 +72,7 @@
       ref_x_sub: '"Literally new nietzschean" viral Grinch thread',
       ref_ig_sub: "Limited-time short film by Disney / Netflix / BBC creator",
       ref_bbc_sub: "Official BBC article on the reindeer-hunting polar bear",
-      oath_kicker: "04 · INTERACTIVE STUDIO",
-      oath_title: 'Forge Your <span class="text-gold">Arctic Oath Poster</span>',
-      oath_sub: "Enter your handle, choose your Nietzschean motto, and mint a high-resolution $Grinch poster card to download or share on X.",
-      oath_label_name: "YOUR CALLSIGN / X HANDLE",
-      oath_label_motto: "CHOOSE YOUR MOTTO",
-      oath_label_theme: "POSTER EDITION",
-      oath_download: "Download PNG Poster ↓",
-      oath_share: "Share on 𝕏 (@grinchbearbnb)",
-      buy_kicker: "05 · JOIN THE EXPEDITION",
+      buy_kicker: "04 · JOIN THE EXPEDITION",
       buy_title: 'How To Acquire <span class="text-gold-deep">$Grinch</span>',
       buy_sub: "Switch networks anytime—all wallet, DEX, and explorer links update automatically.",
       step1_title: "Prepare Your Wallet",
@@ -103,12 +95,12 @@
       nav_story: "北极纪实",
       nav_gallery: "视觉档案",
       nav_x: "起源推文",
-      nav_oath: "极地誓言",
       nav_buy: "购买指南",
       btn_buy: "购买 $Grinch",
       btn_copy: "复制",
       btn_copy_ca: "复制合约",
       btn_explorer: "区块链浏览器 ↗",
+      hero_tag: "走入暴风雪。双眼安然闭合。",
       hero_eyebrow: "✦ 新尼采主义者 · LITERALLY NEW NIETZSCHEAN",
       hero_title: '<span class="hero-title-top">最后的北极熊</span><span class="hero-title-main">独行暴雪之中，<span class="text-gold">双目安然轻闭。</span></span>',
       hero_desc: '在斯瓦尔巴群岛消融的冰原上失去母亲，被 BBC One《哺乳动物》记录陆地捕猎驯鹿的壮举，并在野生动物导演 Florian 的短片《呼吸之间》中定格为永恒。孤独的北极熊 <strong>Grinch</strong> 迎着暴雪前行——镇定、独立，真正的新尼采主义者。',
@@ -151,15 +143,7 @@
       ref_x_sub: "“Literally new nietzschean” 病毒式传播原帖",
       ref_ig_sub: "迪士尼 / Netflix / BBC 合作创作者限时短片",
       ref_bbc_sub: "BBC 官方关于陆地捕猎驯鹿北极熊的专题报道",
-      oath_kicker: "04 · 互动海报工坊",
-      oath_title: '铸造你的 <span class="text-gold">极地誓言海报</span>',
-      oath_sub: "输入你的昵称或 X 账号，选择尼采格言，即时生成高分辨率 $Grinch 专属海报下载或分享至 X。",
-      oath_label_name: "你的代号 / X 账号",
-      oath_label_motto: "选择极地格言",
-      oath_label_theme: "海报典藏配色",
-      oath_download: "下载高清 PNG 海报 ↓",
-      oath_share: "分享到 𝕏 (@grinchbearbnb)",
-      buy_kicker: "05 · 加入北极远征",
+      buy_kicker: "04 · 加入北极远征",
       buy_title: '如何获取 <span class="text-gold-deep">$Grinch</span>',
       buy_sub: "随时切换网络——所有钱包、DEX 与浏览器链接自动同步更新。",
       step1_title: "准备钱包",
@@ -445,134 +429,6 @@
   }
   buildMarquee();
 
-  // ==================== ARCTIC OATH POSTER MAKER ====================
-  const oathCanvas = document.getElementById("oath-canvas");
-  const oathNameInput = document.getElementById("oath-name");
-  const oathMottoSelect = document.getElementById("oath-motto");
-  const oathShareBtn = document.getElementById("oath-share");
-  let oathTheme = "gold";
-
-  const oathBgImg = new Image();
-  oathBgImg.src = "./01_nietzsche_walk.jpg";
-  const oathBearImg = new Image();
-  oathBearImg.src = "./grinch_cutout.png?v=6";
-
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-    const words = text.split(" ");
-    let line = "";
-    let curY = y;
-    for (let i = 0; i < words.length; i++) {
-      const test = line ? line + " " + words[i] : words[i];
-      if (ctx.measureText(test).width > maxWidth && line) {
-        ctx.fillText(line, x, curY);
-        line = words[i];
-        curY += lineHeight;
-      } else {
-        line = test;
-      }
-    }
-    if (line) ctx.fillText(line, x, curY);
-  }
-
-  function drawOathPoster() {
-    if (!oathCanvas) return;
-    const ctx = oathCanvas.getContext("2d");
-    const W = oathCanvas.width;
-    const H = oathCanvas.height;
-
-    const palettes = {
-      gold: { bg1: "#070A10", bg2: "#131926", accent: "#FCD535", sub: "#E2E8F0" },
-      glacial: { bg1: "#060B14", bg2: "#0F1E33", accent: "#E2EEFF", sub: "#CBD5E1" },
-      aurora: { bg1: "#080C12", bg2: "#14242E", accent: "#FCD535", sub: "#E2E8F0" }
-    };
-    const pal = palettes[oathTheme] || palettes.gold;
-
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, pal.bg1);
-    grad.addColorStop(1, pal.bg2);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    if (oathBgImg.complete && oathBgImg.naturalWidth) {
-      ctx.save();
-      ctx.globalAlpha = 0.24;
-      const scale = Math.max(W / oathBgImg.naturalWidth, H / oathBgImg.naturalHeight);
-      const dw = oathBgImg.naturalWidth * scale;
-      const dh = oathBgImg.naturalHeight * scale;
-      ctx.drawImage(oathBgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
-      ctx.restore();
-    }
-
-    const vig = ctx.createRadialGradient(W / 2, H * 0.44, 80, W / 2, H * 0.5, H * 0.65);
-    vig.addColorStop(0, "rgba(252,213,53,0.10)");
-    vig.addColorStop(1, "rgba(7,10,16,0.92)");
-    ctx.fillStyle = vig;
-    ctx.fillRect(0, 0, W, H);
-
-    ctx.strokeStyle = pal.accent;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(32, 32, W - 64, H - 64);
-
-    ctx.fillStyle = pal.accent;
-    ctx.font = '700 22px "JetBrains Mono", monospace';
-    ctx.textAlign = "center";
-    ctx.fillText("SVALBARD ARCTIC OATH · $GRINCH", W / 2, 92);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = '800 54px "Cinzel", Georgia, serif';
-    ctx.fillText("THE LAST POLAR BEAR", W / 2, 160);
-
-    if (oathBearImg.complete && oathBearImg.naturalWidth) {
-      const bw = 540;
-      const bh = 540;
-      ctx.drawImage(oathBearImg, (W - bw) / 2, 190, bw, bh);
-    }
-
-    const motto = ((oathMottoSelect && oathMottoSelect.value) || "WALK INTO THE BLIZZARD. EYES PEACEFULLY CLOSED.").toUpperCase();
-    ctx.fillStyle = pal.accent;
-    ctx.font = '700 32px "Space Grotesk", sans-serif';
-    wrapCanvasText(ctx, "“" + motto + "”", W / 2, 795, W - 150, 44);
-
-    const handle = ((oathNameInput && oathNameInput.value) || "@grinchbearbnb").trim() || "@grinchbearbnb";
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = '700 28px "JetBrains Mono", monospace';
-    ctx.fillText("SIGNED BY  " + handle, W / 2, 955);
-
-    ctx.fillStyle = pal.sub;
-    ctx.font = '500 18px "JetBrains Mono", monospace';
-    ctx.fillText("GRINCHBEAR.LOL  ·  @grinchbearbnb", W / 2, 1030);
-
-    if (oathShareBtn) {
-      const tweet = encodeURIComponent(motto + " — Signed " + handle + " | $Grinch @grinchbearbnb https://www.grinchbear.lol");
-      oathShareBtn.href = "https://x.com/intent/tweet?text=" + tweet;
-    }
-  }
-
-  oathBgImg.onload = drawOathPoster;
-  oathBearImg.onload = drawOathPoster;
-  if (oathNameInput) oathNameInput.addEventListener("input", drawOathPoster);
-  if (oathMottoSelect) oathMottoSelect.addEventListener("change", drawOathPoster);
-  document.querySelectorAll("#oath-themes .theme-pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll("#oath-themes .theme-pill").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      oathTheme = btn.dataset.theme;
-      drawOathPoster();
-    });
-  });
-  const oathDlBtn = document.getElementById("oath-download");
-  if (oathDlBtn) {
-    oathDlBtn.addEventListener("click", () => {
-      drawOathPoster();
-      const a = document.createElement("a");
-      a.download = "grinch-arctic-oath.png";
-      a.href = oathCanvas.toDataURL("image/png");
-      a.click();
-      showToast("Poster PNG Downloaded ↓");
-    });
-  }
-  drawOathPoster();
-
   // ==================== HERO LIGHTWEIGHT 2D ARCTIC SNOWFALL (#snow-canvas) ====================
   // Strictly crisp, fine falling snow flakes — ZERO planets, ZERO polyhedra, ZERO sci-fi shapes.
   const snowCanvas = document.getElementById("snow-canvas");
@@ -623,273 +479,26 @@
     requestAnimationFrame(animateSnow);
   }
 
-  // ==================== REAL-CHARACTER 3D DEPTH-DISPLACED POLAR BEAR (#hero-3d-canvas) ====================
-  function initBear3D() {
-    const THREE = window.THREE;
-    const heroCanvas = document.getElementById("hero-3d-canvas");
-    const heroStage = document.getElementById("hero-3d-stage");
-    const heroFallback = document.getElementById("emblem-fallback");
-    const btnSurge = document.getElementById("btn-bear-surge");
-    const btnReset = document.getElementById("btn-bear-reset");
 
-    if (!THREE || !heroCanvas || !heroStage) return;
-
-    try {
-      const renderer = new THREE.WebGLRenderer({
-        canvas: heroCanvas,
-        alpha: true,
-        antialias: true,
-        powerPreference: "high-performance"
-      });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.08;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 40);
-      camera.position.set(0, 0.04, 4.15);
-
-      function resizeBear() {
-        const rect = heroStage.getBoundingClientRect();
-        const w = Math.max(260, Math.round(rect.width || 420));
-        const h = Math.max(260, Math.round(rect.height || 420));
-        renderer.setSize(w, h, false);
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-      }
-      resizeBear();
-      window.addEventListener("resize", resizeBear, { passive: true });
-
-      const stageRoot = new THREE.Group();
-      scene.add(stageRoot);
-
-      const loader = new THREE.TextureLoader();
-      const colorTex = loader.load("./grinch_cutout.png?v=6", () => {
-        if (heroFallback) heroFallback.style.opacity = "0";
-      });
-      colorTex.colorSpace = THREE.SRGBColorSpace || undefined;
-      colorTex.minFilter = THREE.LinearFilter;
-      colorTex.magFilter = THREE.LinearFilter;
-
-      const depthTex = loader.load("./grinch_depth.png?v=6");
-      depthTex.minFilter = THREE.LinearFilter;
-      depthTex.magFilter = THREE.LinearFilter;
-
-      const uniforms = {
-        uColorMap: { value: colorTex },
-        uDepthMap: { value: depthTex },
-        uTime: { value: 0 },
-        uDepthScale: { value: 0.68 },
-        uSurge: { value: 0 },
-        uSurgeWave: { value: -0.5 },
-        uLightDir: { value: new THREE.Vector3(0.6, 0.35, 0.82).normalize() },
-        uRimGold: { value: new THREE.Color(0xfcd535) },
-        uRimFrost: { value: new THREE.Color(0xe2eeff) }
-      };
-
-      const bearMat = new THREE.ShaderMaterial({
-        uniforms: uniforms,
-        transparent: true,
-        depthWrite: true,
-        side: THREE.DoubleSide,
-        vertexShader: [
-          "uniform sampler2D uDepthMap;",
-          "uniform float uTime;",
-          "uniform float uDepthScale;",
-          "uniform float uSurge;",
-          "varying vec2 vUv;",
-          "varying float vDepth;",
-          "varying vec3 vViewPos;",
-          "void main() {",
-          "  vUv = uv;",
-          "  float d = texture2D(uDepthMap, uv).r;",
-          "  vDepth = d;",
-          "  vec3 pos = position;",
-          "  float chestMask = exp(-((uv.x - 0.50)*(uv.x - 0.50)/0.065 + (uv.y - 0.56)*(uv.y - 0.56)/0.055));",
-          "  float breath = sin(uTime * 1.35) * 0.038 * chestMask * d;",
-          "  float pawMask = exp(-((uv.x - 0.45)*(uv.x - 0.45)/0.03 + (uv.y - 0.24)*(uv.y - 0.24)/0.03));",
-          "  float pawLift = sin(uTime * 1.35 - 0.75) * 0.022 * pawMask;",
-          "  float edgeMask = smoothstep(0.06, 0.40, d) * (1.0 - smoothstep(0.40, 0.82, d));",
-          "  float windFreq = 14.0 + uSurge * 10.0;",
-          "  float windAmp = (0.006 + uSurge * 0.022) * edgeMask;",
-          "  float windWave = sin(uv.y * windFreq - uTime * (3.2 + uSurge * 4.5) + uv.x * 7.0) * windAmp;",
-          "  pos.z += d * uDepthScale + breath + pawLift + windWave * 0.5;",
-          "  pos.x += windWave * 0.35;",
-          "  pos.y += breath * 0.16;",
-          "  vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);",
-          "  vViewPos = -mvPos.xyz;",
-          "  gl_Position = projectionMatrix * mvPos;",
-          "}"
-        ].join("\n"),
-        fragmentShader: [
-          "uniform sampler2D uColorMap;",
-          "uniform sampler2D uDepthMap;",
-          "uniform float uTime;",
-          "uniform float uSurge;",
-          "uniform float uSurgeWave;",
-          "uniform vec3 uLightDir;",
-          "uniform vec3 uRimGold;",
-          "uniform vec3 uRimFrost;",
-          "varying vec2 vUv;",
-          "varying float vDepth;",
-          "varying vec3 vViewPos;",
-          "void main() {",
-          "  vec4 tex = texture2D(uColorMap, vUv);",
-          "  if (tex.a < 0.04) discard;",
-          "  float eps = 0.0045;",
-          "  float dL = texture2D(uDepthMap, vUv + vec2(-eps, 0.0)).r;",
-          "  float dR = texture2D(uDepthMap, vUv + vec2( eps, 0.0)).r;",
-          "  float dD = texture2D(uDepthMap, vUv + vec2(0.0, -eps)).r;",
-          "  float dU = texture2D(uDepthMap, vUv + vec2(0.0,  eps)).r;",
-          "  vec3 N = normalize(vec3((dL - dR) * 2.3, (dD - dU) * 2.3, 0.45));",
-          "  vec3 V = normalize(vViewPos);",
-          "  vec3 L1 = normalize(uLightDir);",
-          "  vec3 L2 = normalize(vec3(-uLightDir.x * 0.85, 0.35, 0.6));",
-          "  float diff1 = max(dot(N, L1), 0.0);",
-          "  float diff2 = max(dot(N, L2), 0.0);",
-          "  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.6);",
-          "  vec3 goldRim = uRimGold * (fresnel * 0.46 + diff1 * 0.12);",
-          "  vec3 frostRim = uRimFrost * (fresnel * 0.26 + diff2 * 0.08);",
-          "  float waveBand = exp(-pow((vUv.y - uSurgeWave) * 5.2, 2.0)) * uSurge;",
-          "  vec3 surgeGlow = uRimGold * waveBand * (0.25 + fresnel * 0.55);",
-          "  float glint = sin(vUv.x * 95.0 + uTime * 2.0) * cos(vUv.y * 95.0 - uTime * 1.5);",
-          "  float frostSparkle = smoothstep(0.88, 1.0, glint) * vDepth * (0.09 + uSurge * 0.18);",
-          "  vec3 finalCol = tex.rgb * (0.88 + diff1 * 0.14) + goldRim * (0.45 + uSurge * 0.35) + frostRim * 0.35 + surgeGlow + vec3(frostSparkle * 0.55);",
-          "  finalCol = finalCol / (vec3(1.0) + max(finalCol - vec3(0.82), vec3(0.0)) * 0.42);",
-          "  gl_FragColor = vec4(finalCol, tex.a);",
-          "}"
-        ].join("\n")
-      });
-
-      const bearMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.95, 2.95, 160, 160), bearMat);
-      bearMesh.position.set(0, 0.02, -0.15);
-      stageRoot.add(bearMesh);
-
-      const SNOW_COUNT = 150;
-      const snowPos = new Float32Array(SNOW_COUNT * 3);
-      const snowCols = new Float32Array(SNOW_COUNT * 3);
-      const snowMeta = [];
-      const cWhite = new THREE.Color(0xf4f8ff);
-      const cGold = new THREE.Color(0xfcd535);
-
-      for (let i = 0; i < SNOW_COUNT; i++) {
-        snowPos[i * 3] = (Math.random() - 0.5) * 4.6;
-        snowPos[i * 3 + 1] = (Math.random() - 0.5) * 3.8;
-        snowPos[i * 3 + 2] = -1.4 + Math.random() * 2.9;
-        const col = Math.random() < 0.16 ? cGold : cWhite;
-        snowCols[i * 3] = col.r;
-        snowCols[i * 3 + 1] = col.g;
-        snowCols[i * 3 + 2] = col.b;
-        snowMeta.push({
-          vx: -0.008 - Math.random() * 0.012,
-          vy: -0.008 - Math.random() * 0.012,
-          phase: Math.random() * Math.PI * 2
-        });
-      }
-
-      const snowGeo = new THREE.BufferGeometry();
-      snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
-      snowGeo.setAttribute("color", new THREE.BufferAttribute(snowCols, 3));
-      const snowMat = new THREE.PointsMaterial({
-        size: 0.042,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.72,
-        depthWrite: false
-      });
-      const snowPoints = new THREE.Points(snowGeo, snowMat);
-      stageRoot.add(snowPoints);
-
-      let targetRotY = 0, targetRotX = 0;
-      let rotY = 0, rotX = 0;
-      let isDragging = false, dragMoved = false, startX = 0, startY = 0;
-      let surgeVal = 0, surgeWave = -0.5;
-
-      function triggerSurge() {
-        surgeVal = 1.0;
-        surgeWave = -0.25;
-      }
-
-      heroStage.addEventListener("pointerdown", (e) => {
-        isDragging = true;
-        dragMoved = false;
-        startX = e.clientX;
-        startY = e.clientY;
-        if (heroStage.setPointerCapture) heroStage.setPointerCapture(e.pointerId);
-      });
-
-      heroStage.addEventListener("pointermove", (e) => {
-        const rect = heroStage.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        if (isDragging) {
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
-          targetRotY = Math.max(-0.48, Math.min(0.48, targetRotY + dx * 0.0045));
-          targetRotX = Math.max(-0.26, Math.min(0.26, targetRotX + dy * 0.0035));
-          startX = e.clientX;
-          startY = e.clientY;
-        } else {
-          targetRotY = nx * 0.22;
-          targetRotX = ny * 0.12;
-        }
-        uniforms.uLightDir.value.set(0.45 + nx * 0.45, 0.35 - ny * 0.3, 0.85).normalize();
-      });
-
-      heroStage.addEventListener("pointerup", () => {
-        if (isDragging && !dragMoved) triggerSurge();
-        isDragging = false;
-      });
-
-      heroStage.addEventListener("pointerleave", () => {
-        if (!isDragging) { targetRotY = 0; targetRotX = 0; }
-      });
-
-      if (btnSurge) btnSurge.addEventListener("click", triggerSurge);
-      if (btnReset) btnReset.addEventListener("click", () => {
-        targetRotY = 0;
-        targetRotX = 0;
-      });
-
-      const clock = new THREE.Clock();
-      function tick() {
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.elapsedTime;
-
-        uniforms.uTime.value = elapsed;
-        if (surgeVal > 0.001) {
-          surgeVal = Math.max(0, surgeVal - dt * 0.85);
-          surgeWave += dt * 1.15;
-        }
-        uniforms.uSurge.value = surgeVal;
-        uniforms.uSurgeWave.value = surgeWave;
-
-        rotY += (targetRotY - rotY) * 0.08;
-        rotX += (targetRotX - rotX) * 0.08;
-        stageRoot.rotation.y = rotY + Math.sin(elapsed * 0.55) * 0.04;
-        stageRoot.rotation.x = rotX + Math.cos(elapsed * 0.45) * 0.02;
-
-        const posArr = snowGeo.attributes.position.array;
-        const windBoost = 1 + surgeVal * 2.8;
-        for (let i = 0; i < SNOW_COUNT; i++) {
-          const m = snowMeta[i];
-          posArr[i * 3] += m.vx * windBoost;
-          posArr[i * 3 + 1] += m.vy * (1 + surgeVal * 0.8);
-          if (posArr[i * 3] < -2.3) posArr[i * 3] = 2.3;
-          if (posArr[i * 3 + 1] < -1.9) posArr[i * 3 + 1] = 1.9;
-        }
-        snowGeo.attributes.position.needsUpdate = true;
-
-        renderer.render(scene, camera);
-        requestAnimationFrame(tick);
-      }
-      tick();
-    } catch (err) {
-      console.warn("Hero 3D fallback:", err);
+  // ==================== HERO CINEMA VIDEO: 3D PARALLAX + PLAYBACK ====================
+  (function initHeroVideo() {
+    const vid = document.getElementById("hero-video");
+    const layer = document.getElementById("hero-video-layer");
+    if (vid) {
+      vid.muted = true;
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => {});
     }
-  }
-
-  if (window.THREE) initBear3D();
-  else window.addEventListener("three-ready", initBear3D, { once: true });
+    if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    window.addEventListener("pointermove", (e) => {
+      tx = (e.clientX / window.innerWidth - 0.5);
+      ty = (e.clientY / window.innerHeight - 0.5);
+    }, { passive: true });
+    (function loop() {
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+      layer.style.transform = "translate3d(" + (-cx * 18).toFixed(2) + "px," + (-cy * 12).toFixed(2) + "px,0) rotateY(" + (cx * 2.4).toFixed(2) + "deg) rotateX(" + (-cy * 1.8).toFixed(2) + "deg) scale(1.06)";
+      requestAnimationFrame(loop);
+    })();
+  })();
 })();

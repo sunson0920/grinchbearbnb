@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -36,7 +36,6 @@
         <a href="#chronicle" data-i18n="nav_story">Chronicle</a>
         <a href="#archive" data-i18n="nav_gallery">Archive</a>
         <a href="#origin-x" data-i18n="nav_x">Origin X</a>
-        <a href="#oath" data-i18n="nav_oath">Arctic Oath</a>
         <a href="#expedition" data-i18n="nav_buy">Expedition</a>
       </nav>
 
@@ -49,64 +48,41 @@
 
   <main id="top">
     <!-- ==================== HERO: FULL-BLEED SVALBARD CINEMA POSTER ==================== -->
-    <section class="hero-section">
-      <!-- Atmospheric Svalbard Backdrop -->
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="./01_nietzsche_walk.jpg" alt="" class="hero-bg-img" />
-        <div class="hero-vignette"></div>
+    <section class="hero-section hero-cinema">
+      <div class="hero-stage3d" id="hero-stage3d" aria-hidden="true">
+        <div class="hero-video-layer" id="hero-video-layer">
+          <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="./01_nietzsche_walk.jpg">
+            <source src="./hero_grinch_loop.webm?v=7" type="video/webm">
+            <source src="./hero_grinch_loop.mp4?v=7" type="video/mp4">
+          </video>
+        </div>
+        <div class="hero-vignette-top"></div>
+        <div class="hero-vignette-bottom"></div>
         <canvas id="snow-canvas"></canvas>
       </div>
 
-      <div class="container hero-grid">
-        <!-- Left Poster Typography & Actions -->
-        <div class="hero-copy">
-          <div class="hero-eyebrow" data-i18n="hero_eyebrow">✦ LITERALLY NEW NIETZSCHEAN · 新尼采主义者</div>
+      <div class="hero-top container">
+        <div class="hero-badge" data-i18n="hero_eyebrow">✦ LITERALLY NEW NIETZSCHEAN · 新尼采主义者</div>
+        <h1 class="hero-cine-title">THE LAST POLAR BEAR</h1>
+        <p class="hero-cine-tag" data-i18n="hero_tag">Walk Into The Blizzard. Eyes Peacefully Closed.</p>
+      </div>
 
-          <h1 class="hero-title" data-i18n="hero_title">
-            <span class="hero-title-top">THE LAST POLAR BEAR</span>
-            <span class="hero-title-main">Walk Into The Blizzard. <span class="text-gold">Eyes Peacefully Closed.</span></span>
-          </h1>
-
-          <p class="hero-desc" data-i18n="hero_desc">
-            Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian’s <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, sovereign, and literally the new Nietzschean.
-          </p>
-
-          <!-- Primary CTA Row -->
-          <div class="hero-cta-row">
-            <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-gold btn-lg js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_buy">Buy $Grinch</a>
-            <a href="https://dexscreener.com/bsc/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-outline-light btn-lg js-chart-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_chart">Live Chart</a>
-            <a href="https://x.com/grinchbearbnb" class="btn btn-ghost-gold btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="cta_x">𝕏 @grinchbearbnb</a>
+      <div class="hero-dock-wrap container">
+        <div class="hero-dock">
+          <div class="dock-actions">
+            <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_buy">Buy $Grinch</a>
+            <a href="https://dexscreener.com/bsc/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-outline-light js-chart-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_chart">Live Chart</a>
+            <a href="https://x.com/grinchbearbnb" class="btn btn-ghost-gold" target="_blank" rel="noopener noreferrer" data-i18n="cta_x">𝕏 @grinchbearbnb</a>
           </div>
-
-          <!-- Contract Address & Chain Switcher Bar -->
-          <div class="ca-console">
-            <div class="ca-console-top">
-              <span class="ca-console-label" data-i18n="official_ca">OFFICIAL CONTRACT ADDRESS</span>
-              <div class="chain-pills" role="group" aria-label="Select Chain">
-                <button type="button" class="chain-pill active" data-chain="bsc">BSC</button>
-                <button type="button" class="chain-pill" data-chain="eth">ETH</button>
-                <button type="button" class="chain-pill" data-chain="sol">SOL</button>
-                <button type="button" class="chain-pill" data-chain="base">BASE</button>
-              </div>
+          <div class="dock-ca">
+            <div class="chain-pills" role="group" aria-label="Select Chain">
+              <button type="button" class="chain-pill active" data-chain="bsc">BSC</button>
+              <button type="button" class="chain-pill" data-chain="eth">ETH</button>
+              <button type="button" class="chain-pill" data-chain="sol">SOL</button>
+              <button type="button" class="chain-pill" data-chain="base">BASE</button>
             </div>
-            <div class="ca-console-row">
-              <code class="ca-value js-ca-full">0x51dbd137bdf90e1f234415e60b5495b87ce57777</code>
-              <button type="button" class="btn-copy-ca" data-copy-ca data-i18n="btn_copy">Copy</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Column: Borderless 3D Depth-Displaced Real Polar Bear Stage -->
-        <div class="hero-stage-col">
-          <div class="hero-bear-stage" id="hero-3d-stage" title="Move or drag to tilt 3D depth · Click for Blizzard Surge">
-            <div class="bear-ambient-glow" aria-hidden="true"></div>
-            <img src="./grinch_cutout.png?v=6" alt="Grinch — The Last Polar Bear" class="bear-fallback-img" id="emblem-fallback" />
-            <canvas id="hero-3d-canvas" aria-label="Interactive 3D depth-displaced Grinch polar bear"></canvas>
-          </div>
-          <div class="bear-controls">
-            <button type="button" class="bear-pill-btn" id="btn-bear-surge" data-i18n="bear_surge">✦ Blizzard Surge</button>
-            <button type="button" class="bear-pill-btn bear-pill-subtle" id="btn-bear-reset" data-i18n="bear_reset">Reset</button>
-            <span class="bear-hint" data-i18n="emblem_sub">Drag for 3D Depth · Click Bear</span>
+            <code class="ca-value js-ca-full">0x51dbd137bdf90e1f234415e60b5495b87ce57777</code>
+            <button type="button" class="btn-copy-ca" data-copy-ca data-i18n="btn_copy">Copy</button>
           </div>
         </div>
       </div>
@@ -360,76 +336,11 @@
       </div>
     </section>
 
-    <!-- Glacier Ridge Divider: Frost -> Obsidian -->
-    <div class="ridge-divider ridge-frost-to-dark" aria-hidden="true">
-      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path d="M0,72 L0,36 L175,14 L380,48 L595,18 L820,52 L1050,12 L1275,46 L1440,20 L1440,72 Z" fill="#070A10"></path>
-      </svg>
-    </div>
-
-    <!-- ==================== 04. ARCTIC OATH POSTER STUDIO (OBSIDIAN & GOLD) ==================== -->
-    <section class="section section-obsidian" id="oath">
-      <div class="container">
-        <div class="section-header">
-          <div class="kicker" data-i18n="oath_kicker">04 · INTERACTIVE STUDIO</div>
-          <h2 class="section-title" data-i18n="oath_title">Forge Your <span class="text-gold">Arctic Oath Poster</span></h2>
-          <p class="section-sub" data-i18n="oath_sub">
-            Enter your handle, choose your Nietzschean motto, and mint a high-resolution $Grinch poster card to download or share on X.
-          </p>
-        </div>
-
-        <div class="oath-grid">
-          <div class="oath-controls-card">
-            <div class="form-field">
-              <label for="oath-name" data-i18n="oath_label_name">YOUR CALLSIGN / X HANDLE</label>
-              <input type="text" id="oath-name" maxlength="28" value="@grinchbearbnb" placeholder="@yourhandle" />
-            </div>
-
-            <div class="form-field">
-              <label for="oath-motto" data-i18n="oath_label_motto">CHOOSE YOUR MOTTO</label>
-              <select id="oath-motto">
-                <option value="WALK INTO THE BLIZZARD. EYES PEACEFULLY CLOSED.">Walk Into The Blizzard. Eyes Peacefully Closed.</option>
-                <option value="LITERALLY NEW NIETZSCHEAN.">Literally New Nietzschean.</option>
-                <option value="NO PANIC. NO CROWD. PURE STILLNESS.">No Panic. No Crowd. Pure Stillness.</option>
-                <option value="ORPHANED ON ICE. SOVEREIGN ON LAND.">Orphaned On Ice. Sovereign On Land.</option>
-                <option value="BETWEEN BREATHS, THE NORTH REMEMBERS.">Between Breaths, The North Remembers.</option>
-              </select>
-            </div>
-
-            <div class="form-field">
-              <label data-i18n="oath_label_theme">POSTER EDITION</label>
-              <div class="theme-pills" id="oath-themes">
-                <button type="button" class="theme-pill active" data-theme="gold">Imperial Gold</button>
-                <button type="button" class="theme-pill" data-theme="glacial">Glacial Obsidian</button>
-                <button type="button" class="theme-pill" data-theme="aurora">Svalbard Dawn</button>
-              </div>
-            </div>
-
-            <div class="oath-btn-stack">
-              <button type="button" class="btn btn-gold btn-lg" id="oath-download" data-i18n="oath_download">Download PNG Poster ↓</button>
-              <a href="https://x.com/intent/tweet?text=Walk%20into%20the%20blizzard.%20Eyes%20peacefully%20closed.%20%24Grinch%20%40grinchbearbnb" class="btn btn-outline-light btn-lg" id="oath-share" target="_blank" rel="noopener noreferrer" data-i18n="oath_share">Share on 𝕏 (@grinchbearbnb)</a>
-            </div>
-          </div>
-
-          <div class="oath-preview-wrap">
-            <canvas id="oath-canvas" width="900" height="1125" aria-label="Arctic Oath Poster Preview"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Glacier Ridge Divider: Obsidian -> Snow White -->
-    <div class="ridge-divider ridge-dark-to-snow" aria-hidden="true">
-      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path d="M0,72 L0,44 L190,18 L390,48 L615,12 L840,46 L1080,18 L1285,44 L1440,26 L1440,72 Z" fill="#F4F6FA"></path>
-      </svg>
-    </div>
-
-    <!-- ==================== 05. EXPEDITION / HOW TO BUY (CRISP SNOW WHITE) ==================== -->
+    <!-- ==================== 04. EXPEDITION / HOW TO BUY (CRISP SNOW WHITE) ==================== -->
     <section class="section section-snow" id="expedition">
       <div class="container">
         <div class="section-header section-header-light">
-          <div class="kicker kicker-light" data-i18n="buy_kicker">05 · JOIN THE EXPEDITION</div>
+          <div class="kicker kicker-light" data-i18n="buy_kicker">04 · JOIN THE EXPEDITION</div>
           <h2 class="section-title title-dark" data-i18n="buy_title">How To Acquire <span class="text-gold-deep">$Grinch</span></h2>
           <p class="section-sub sub-dark" data-i18n="buy_sub">
             Switch networks anytime—all wallet, DEX, and explorer links update automatically.
@@ -523,13 +434,8 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=6"></script>
-  <script type="module">
-    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
-    window.THREE = THREE;
-    window.dispatchEvent(new Event("three-ready"));
-  </script>
-  <script src="app.js?v=6"></script>
+  <script src="config.js?v=7"></script>
+  <script src="app.js?v=7"></script>
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>

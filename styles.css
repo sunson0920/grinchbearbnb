@@ -1177,100 +1177,6 @@ button {
   color: var(--gold-deep);
 }
 
-/* ==================== 04. ARCTIC OATH STUDIO (OBSIDIAN & GOLD) ==================== */
-.oath-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 36px;
-  align-items: center;
-}
-
-.oath-controls-card {
-  background: var(--bg-obsidian-card);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-dark);
-}
-
-.form-field {
-  margin-bottom: 22px;
-}
-
-.form-field label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--gold-bright);
-  margin-bottom: 8px;
-}
-
-.form-field input,
-.form-field select {
-  width: 100%;
-  padding: 13px 16px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #070a10;
-  color: #ffffff;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s ease;
-}
-
-.form-field input:focus,
-.form-field select:focus {
-  border-color: var(--gold);
-}
-
-.theme-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.theme-pill {
-  padding: 9px 15px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.05);
-  color: #cbd5e1;
-  font-family: var(--font-heading);
-  font-size: 0.84rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-.theme-pill.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: #070a10;
-}
-
-.oath-btn-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 26px;
-}
-
-.oath-preview-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-#oath-canvas {
-  width: 100%;
-  max-width: 440px;
-  height: auto;
-  border-radius: var(--radius-md);
-  border: 2px solid rgba(240, 185, 11, 0.45);
-  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
-}
-
 /* ==================== 05. EXPEDITION / HOW TO BUY (SNOW WHITE) ==================== */
 .steps-grid {
   display: grid;
@@ -1579,10 +1485,6 @@ button {
   }
   .chronicle-row,
   .origin-grid,
-  .oath-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
   .chronicle-row-reverse .chronicle-media,
   .chronicle-row-reverse .chronicle-body {
     order: initial;
@@ -1649,4 +1551,48 @@ button {
   .mobile-bottom-bar {
     display: flex;
   }
+}
+
+/* ==================== v7 HERO: FULL-BLEED CENTERED CINEMA POSTER ==================== */
+.hero-cinema{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:#070A10;padding:0}
+.hero-stage3d{position:absolute;inset:0;perspective:1400px;overflow:hidden;z-index:0}
+.hero-video-layer{position:absolute;inset:-3%;transform-style:preserve-3d;will-change:transform;transform:scale(1.06)}
+#hero-video{width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
+.hero-vignette-top{position:absolute;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,rgba(7,10,16,.92) 0%,rgba(7,10,16,.55) 55%,rgba(7,10,16,0) 100%);pointer-events:none}
+.hero-vignette-bottom{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(0deg,rgba(7,10,16,.96) 0%,rgba(7,10,16,.6) 50%,rgba(7,10,16,0) 100%);pointer-events:none}
+.hero-cinema #snow-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.hero-top{position:relative;z-index:2;text-align:center;padding-top:104px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-badge{display:inline-flex;padding:7px 16px;border:1px solid rgba(240,185,11,.55);border-radius:999px;background:rgba(7,10,16,.55);backdrop-filter:blur(8px);color:#F0B90B;font-size:12px;letter-spacing:.18em;font-weight:600}
+.hero-cine-title{font-family:"Cinzel",serif;font-weight:800;font-size:clamp(34px,6.4vw,92px);line-height:1;letter-spacing:.06em;margin:0;color:#F4F6FA;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero-cine-tag{margin:0;color:#F0B90B;font-size:clamp(14px,1.6vw,20px);letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero-dock-wrap{position:relative;z-index:2;display:flex;justify-content:center;margin-top:auto;padding-bottom:18px}
+.hero-dock{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding:12px 14px;border-radius:18px;background:rgba(10,13,20,.62);border:1px solid rgba(240,185,11,.35);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.dock-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dock-ca{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 10px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);min-width:0}
+.dock-ca .ca-value{font-size:13px;color:#F4F6FA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+.hero-cinema .stats-bar{position:relative;z-index:2}
+@media (max-width:640px){
+  .hero-top{padding-top:88px}
+  .hero-badge{font-size:10px;letter-spacing:.1em}
+  #hero-video{object-position:center 45%}
+  .hero-dock{width:100%;padding:10px}
+  .dock-actions .btn{flex:1 1 auto;padding-left:12px;padding-right:12px}
+  .dock-ca{width:100%;flex-wrap:wrap;justify-content:center}
+  .dock-ca .ca-value{max-width:100%;font-size:11px}
+}
+/* v7 refinements: keep title above the bear's head */
+.hero-top{padding-top:84px;gap:8px}
+.hero-cine-title{font-size:clamp(30px,4.9vw,70px);white-space:nowrap}
+.hero-cine-tag{padding:5px 14px;border-radius:999px;background:rgba(7,10,16,.45);backdrop-filter:blur(6px);text-shadow:none}
+.hero-video-layer{top:4%;bottom:-10%}
+@media (max-width:640px){
+  .hero-cine-title{white-space:normal;font-size:34px}
+  .hero-cine-tag{font-size:11px;letter-spacing:.08em}
+  .hero-dock{gap:8px;padding:8px}
+  .dock-actions{flex-wrap:nowrap;width:100%}
+  .dock-actions .btn{font-size:12px;padding:8px 8px;flex:1 1 0;white-space:nowrap}
+  .dock-ca{flex-wrap:nowrap;padding:4px 6px;gap:6px}
+  .dock-ca .chain-pills{display:none}
+  .dock-ca .ca-value{font-size:10px}
+  .dock-ca .btn-copy-ca{padding:5px 9px;font-size:11px}
 }
