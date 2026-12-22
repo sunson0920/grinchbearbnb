@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Last Polar Bear ($Grinch) — Literally New Nietzschean</title>
+  <meta name="description" content="The Last Polar Bear ($Grinch). Orphaned in Svalbard, immortalized in BBC One Mammals & Between Breaths, walking into the blizzard with eyes peacefully closed." />
+  <meta property="og:title" content="The Last Polar Bear ($Grinch)" />
+  <meta property="og:description" content="Literally new Nietzschean. Orphaned polar bear Grinch walking into the Arctic blizzard with an electric-cyan aura." />
+  <meta property="og:image" content="./og_banner.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Arctic Snow + Aurora Canvas -->
+  <canvas id="arctic-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Arctic Edge Ornaments -->
+  <div class="arctic-ornaments" aria-hidden="true">
+    <span class="ornament orb-1">✦</span>
+    <span class="ornament orb-2">❄</span>
+    <span class="ornament orb-3">◈</span>
+    <span class="ornament orb-4">❄</span>
+  </div>
+
+  <!-- Sticky Pill Navbar -->
+  <header class="navbar-wrap">
+    <nav class="pill-nav" aria-label="Primary navigation">
+      <a href="#hero" class="nav-brand">
+        <img src="./logo.webp" alt="The Last Polar Bear Logo" class="nav-logo" />
+        <div class="nav-brand-text">
+          <span class="brand-title">THE LAST POLAR BEAR</span>
+          <span class="brand-ticker">$Grinch</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#mosaic" data-i18n="nav_mosaic">Aura Mosaic</a>
+        <a href="#story" data-i18n="nav_story">Chronicle</a>
+        <a href="#gallery" data-i18n="nav_gallery">Archive</a>
+        <a href="#oath" data-i18n="nav_oath">Arctic Oath</a>
+        <a href="#buy" data-i18n="nav_buy">Expedition</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="btn-glass btn-lang" type="button" aria-label="Toggle Language">
+          <span class="lang-en active">EN</span>
+          <span class="lang-sep">/</span>
+          <span class="lang-zh">中文</span>
+        </button>
+        <button class="btn-glass btn-copy-ca" type="button" data-copy-ca>
+          <span class="dot-live"></span>
+          <span class="ca-short">0xcomingsoon</span>
+        </button>
+        <a href="#buy" class="btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <!-- Expedition Telemetry Header -->
+        <div class="hero-telemetry">
+          <span class="tele-badge"><span class="pulse-cyan"></span> 78°13'N 15°38'E · SVALBARD</span>
+          <span class="tele-badge tele-gold" data-i18n="hero_eyebrow">LITERALLY NEW NIETZSCHEAN · 新尼采主义者</span>
+          <span class="tele-badge" id="hero-chain-badge">NETWORK: BSC</span>
+        </div>
+
+        <!-- Approved 3:1 Movie-Poster Banner Frame -->
+        <div class="banner-showcase">
+          <div class="banner-frame">
+            <picture>
+              <source srcset="./banner_3x1.webp" type="image/webp" />
+              <img src="./banner_3x1.jpg" alt="The Last Polar Bear Cinematic 3:1 Banner" class="hero-banner-img" />
+            </picture>
+            <div class="banner-vignette"></div>
+            <div class="banner-corner tl"></div>
+            <div class="banner-corner tr"></div>
+            <div class="banner-corner bl"></div>
+            <div class="banner-corner br"></div>
+          </div>
+        </div>
+
+        <!-- Hero Console Grid -->
+        <div class="hero-console">
+          <div class="hero-copy">
+            <h1 class="hero-title" data-i18n="hero_title">
+              Walk Into The Blizzard.<br />
+              <span class="text-cyan-glow">Eyes Peacefully Closed.</span>
+            </h1>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian's <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, radiant, and literally the new Nietzschean.
+            </p>
+
+            <!-- Chain Switcher + CA Bar -->
+            <div class="control-deck">
+              <div class="chain-switcher" role="group" aria-label="Select Chain">
+                <span class="deck-label" data-i18n="label_chain">CHAIN</span>
+                <div class="chain-pills" id="hero-chain-pills">
+                  <button type="button" class="chain-pill active" data-chain="bsc">BSC</button>
+                  <button type="button" class="chain-pill" data-chain="eth">ETH</button>
+                  <button type="button" class="chain-pill" data-chain="sol">SOL</button>
+                  <button type="button" class="chain-pill" data-chain="base">BASE</button>
+                </div>
+              </div>
+
+              <div class="ca-box">
+                <span class="deck-label">CA</span>
+                <code class="ca-value js-ca-text">0xcomingsoon</code>
+                <button type="button" class="btn-copy-inline" data-copy-ca data-i18n="btn_copy">Copy</button>
+              </div>
+            </div>
+
+            <!-- Action CTAs -->
+            <div class="hero-ctas">
+              <a href="#" class="btn-gold btn-lg js-buy-link" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="cta_buy">Acquire $Grinch</span>
+                <span class="arrow">↗</span>
+              </a>
+              <a href="#" class="btn-cyan btn-lg js-chart-link" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="cta_chart">Live Chart</span>
+              </a>
+              <a href="https://x.com/grinchbearbnb" class="btn-glass btn-lg" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="cta_x">Origin X Post</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Orbital Grinch Emblem Card -->
+          <div class="hero-emblem-card">
+            <div class="emblem-halo"></div>
+            <div class="emblem-ring ring-outer"></div>
+            <div class="emblem-ring ring-inner"></div>
+            <img src="./logo.webp" alt="Grinch Polar Bear Emblem" class="emblem-img" />
+            <div class="emblem-caption">
+              <span class="emblem-tag">SUBJECT #01 · GRINCH</span>
+              <span class="emblem-status" data-i18n="emblem_status">ORPHANED · UNBROKEN · RADIANT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live DexScreener Stats Strip -->
+        <div class="stats-strip" id="stats-strip">
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stat_price">PRICE (USD)</span>
+            <span class="stat-val" id="stat-price">--</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stat_mcap">MARKET CAP</span>
+            <span class="stat-val" id="stat-mcap">--</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stat_vol">24H VOLUME</span>
+            <span class="stat-val" id="stat-vol">--</span>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label" data-i18n="stat_liq">LIQUIDITY</span>
+            <span class="stat-val" id="stat-liq">--</span>
+          </div>
+          <div class="stat-cell stat-status-cell">
+            <span class="stat-label" data-i18n="stat_feed">DEXSCREENER FEED</span>
+            <span class="stat-pill" id="stat-feed-badge" data-i18n="stat_awaiting">Awaiting Launch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCROLL-ASSEMBLED LOGO MOSAIC ==================== -->
+    <section id="mosaic" class="mosaic-section">
+      <div class="mosaic-sticky">
+        <div class="container mosaic-grid-layout">
+          <div class="mosaic-copy">
+            <span class="section-kicker" data-i18n="mosaic_kicker">01 · GLACIAL RECONSTRUCTION</span>
+            <h2 class="section-title" data-i18n="mosaic_title">Out of Shattered Ice,<br /><span class="text-cyan-glow">The Aura Assembles.</span></h2>
+            <p class="mosaic-lead" id="mosaic-dynamic-caption" data-i18n="mosaic_lead">
+              Scroll to gather 36 fractured Arctic shards into the serene, glowing silhouette of Grinch. When the ice breaks beneath you, become the light.
+            </p>
+
+            <div class="mosaic-progress-wrap">
+              <div class="mosaic-progress-header">
+                <span data-i18n="mosaic_sync">AURA COHESION</span>
+                <span id="mosaic-pct" class="mono">0%</span>
+              </div>
+              <div class="mosaic-progress-bar">
+                <div id="mosaic-progress-fill" class="mosaic-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="mosaic-controls">
+              <button type="button" id="mosaic-toggle-btn" class="btn-glass" data-i18n="mosaic_btn_lock">Snap Assemble</button>
+            </div>
+          </div>
+
+          <div class="mosaic-stage-wrap">
+            <div class="mosaic-stage" id="mosaic-stage" aria-label="Scroll-assembled polar bear logo mosaic">
+              <!-- 36 tiles injected by app.js -->
+            </div>
+            <div class="mosaic-stage-glow"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-CHAPTER DOCUMENTARY CHRONICLE ==================== -->
+    <section id="story" class="story-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-kicker" data-i18n="story_kicker">02 · DOCUMENTARY CHRONICLE</span>
+          <h2 class="section-title" data-i18n="story_title">Not Just A Meme. <span class="text-gold">A Real Survivor.</span></h2>
+          <p class="section-sub" data-i18n="story_sub">Every chapter of $Grinch is rooted in documented Arctic footage—verified by BBC One, wildlife filmmaker Florian, and the X origin thread.</p>
+        </div>
+
+        <!-- Chapter I -->
+        <article class="chapter-card chapter-one reveal">
+          <div class="chapter-media">
+            <img src="./05_reindeer_hunter.jpg" alt="Grinch sprinting across Svalbard tundra" loading="lazy" />
+            <span class="chapter-num-badge">I · 壹</span>
+          </div>
+          <div class="chapter-body">
+            <div class="chapter-meta">
+              <span class="chapter-tag" data-i18n="ch1_tag">SVALBARD · BBC ONE MAMMALS</span>
+              <a href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" target="_blank" rel="noopener noreferrer" class="source-pill">
+                BBC One Mammals ↗
+              </a>
+            </div>
+            <h3 class="chapter-title" data-i18n="ch1_title">The Orphan Who Refused To Vanish</h3>
+            <p data-i18n="ch1_p1">
+              In the remote high-Arctic archipelago of Svalbard, a young orphaned polar bear nicknamed <strong>"The Grinch"</strong> faced an impossible winter. With sea ice retreating and no mother left to teach him, survival meant rewriting instinct itself.
+            </p>
+            <p data-i18n="ch1_p2">
+              Captured by BBC One's landmark series <em>Mammals</em>, Grinch stunned biologists by doing what polar bears almost never do—sprinting across rocky land to hunt reindeer. Adapt, endure, overcome.
+            </p>
+          </div>
+        </article>
+
+        <!-- Chapter II -->
+        <article class="chapter-card chapter-two reveal">
+          <div class="chapter-body">
+            <div class="chapter-meta">
+              <span class="chapter-tag" data-i18n="ch2_tag">SHORT FILM · BETWEEN BREATHS</span>
+              <a href="https://www.instagram.com/p/DhN9tpHJCE6/" target="_blank" rel="noopener noreferrer" class="source-pill">
+                Florian · Instagram ↗
+              </a>
+            </div>
+            <h3 class="chapter-title" data-i18n="ch2_title">Between Breaths: A Solitary Odyssey</h3>
+            <p data-i18n="ch2_p1">
+              Acclaimed Disney, Netflix, and BBC wildlife creator <strong>Florian</strong> released a limited-time short film titled <em>Between Breaths</em>—a quiet, haunting portrait of Grinch navigating the frozen edge of the world alone.
+            </p>
+            <p data-i18n="ch2_p2">
+              In the silence between blizzards, Grinch closes his eyes, exhales frost into the midnight air, and keeps striding forward. No panic. No crowd. Pure stillness in the storm.
+            </p>
+          </div>
+          <div class="chapter-media">
+            <img src="./03_between_breaths.jpg" alt="Grinch eyes closed exhaling frost breath" loading="lazy" />
+            <span class="chapter-num-badge">II · 贰</span>
+          </div>
+        </article>
+
+        <!-- Chapter III -->
+        <article class="chapter-card chapter-three reveal">
+          <div class="chapter-media wide-media">
+            <img src="./01_nietzsche_walk.jpg" alt="Lone glowing polar bear walking toward distant icy peaks" loading="lazy" />
+            <span class="chapter-num-badge">III · 叁</span>
+          </div>
+          <div class="chapter-body">
+            <div class="chapter-meta">
+              <span class="chapter-tag" data-i18n="ch3_tag">THE VIRAL CATALYST · X ORIGIN</span>
+              <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer" class="source-pill">
+                @nonanon124 · X ↗
+              </a>
+            </div>
+            <h3 class="chapter-title" data-i18n="ch3_title">"Literally New Nietzschean"</h3>
+            <p data-i18n="ch3_p1">
+              Remember the viral Nietzschean penguin marching away from the colony toward the distant mountains? When Grinch's story hit X, the verdict was instant: <strong>"Literally new nietzschean."</strong>
+            </p>
+            <p data-i18n="ch3_p2">
+              Wrapped in an electric-cyan aura, The Last Polar Bear became the ultimate symbol of sovereign conviction—walking alone into the blizzard with eyes peacefully closed, while the rest of the market panics.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO ART & MEME GALLERY ==================== -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="gal_kicker">03 · VISUAL ARCHIVE</span>
+            <h2 class="section-title" data-i18n="gal_title">The Grinch <span class="text-cyan-glow">Bento Gallery</span></h2>
+          </div>
+          <p class="section-sub-right" data-i18n="gal_sub">Six original Arctic frames forged from the logo and narrative. Click any frame to inspect in full resolution or download.</p>
+        </div>
+
+        <div class="bento-grid">
+          <figure class="bento-item bento-wide" data-lightbox="./01_nietzsche_walk.jpg" data-title="Into The Blizzard — Literally New Nietzschean">
+            <img src="./01_nietzsche_walk.jpg" alt="Grinch walking into icy mountains" loading="lazy" />
+            <figcaption>
+              <span class="bento-num">01</span>
+              <span data-i18n="gal_1">Into The Blizzard — "But Why?"</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-item" data-lightbox="./03_between_breaths.jpg" data-title="Between Breaths — Peace In The Storm">
+            <img src="./03_between_breaths.jpg" alt="Close-up of Grinch eyes closed" loading="lazy" />
+            <figcaption>
+              <span class="bento-num">02</span>
+              <span data-i18n="gal_2">Between Breaths</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-item" data-lightbox="./04_diamond_paws.jpg" data-title="Diamond Paws — Aurora Green Candles">
+            <img src="./04_diamond_paws.jpg" alt="Grinch holding diamond ice shards with green aurora candles" loading="lazy" />
+            <figcaption>
+              <span class="bento-num">03</span>
+              <span data-i18n="gal_3">Diamond Paws &amp; Aurora Candles</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-item bento-tall" data-lightbox="./02_aurora_throne.jpg" data-title="Aurora Throne — Sovereign of the North">
+            <img src="./02_aurora_throne.jpg" alt="Grinch standing on glacier cliff under cyan and gold aurora" loading="lazy" />
+            <figcaption>
+              <span class="bento-num">04</span>
+              <span data-i18n="gal_4">The Aurora Throne</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-item" data-lightbox="./05_reindeer_hunter.jpg" data-title="Svalbard Sprint — The Reindeer Hunter">
+            <img src="./05_reindeer_hunter.jpg" alt="Grinch sprinting on Svalbard tundra" loading="lazy" />
+            <figcaption>
+              <span class="bento-num">05</span>
+              <span data-i18n="gal_5">Svalbard Tundra Sprint</span>
+            </figcaption>
+          </figure>
+
+          <figure class="bento-item bento-wide" data-lightbox="./06_moon_expedition.jpg" data-title="Golden Moon Expedition — Drifting To Valhalla">
+            <img src="./06_moon_expedition.jpg" alt="Grinch on iceberg drifting toward golden moon" loading="lazy" />
+            <figcaption>
+              <span class="bento-num">06</span>
+              <span data-i18n="gal_6">Golden Moon Expedition</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ESSENTIAL ORIGIN X POST ==================== -->
+    <section id="transmission" class="x-section">
+      <div class="container x-layout">
+        <div class="x-copy">
+          <span class="section-kicker" data-i18n="x_kicker">04 · ORIGIN SIGNAL</span>
+          <h2 class="section-title" data-i18n="x_title">The Spark That <span class="text-gold">Lit The Aurora.</span></h2>
+          <p data-i18n="x_desc">
+            No noise, no bloated feed—just the essential origin post on X that crowned Grinch the new Nietzschean icon.
+          </p>
+          <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer" class="btn-cyan">
+            <span data-i18n="x_open">View Original Post on X ↗</span>
+          </a>
+        </div>
+
+        <div class="x-embed-shell">
+          <!-- Official X Embed -->
+          <div class="x-widget-host" id="x-widget-host">
+            <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
+              <p lang="en" dir="ltr">Literally new nietzschean — The Last Polar Bear ($Grinch)</p>
+              &mdash; @nonanon124
+              <a href="https://x.com/nonanon124/status/2135337921368518715">View Post on X</a>
+            </blockquote>
+          </div>
+
+          <!-- Clean Styled Fallback Card (auto-hidden if X iframe mounts) -->
+          <div class="x-fallback-card" id="x-fallback-card">
+            <div class="x-fb-head">
+              <img src="./logo.webp" alt="Origin X Avatar" class="x-fb-avatar" />
+              <div>
+                <div class="x-fb-name">nonanon124 <span class="x-verified">✦</span></div>
+                <div class="x-fb-handle">@nonanon124</div>
+              </div>
+              <span class="x-logo-mark">𝕏</span>
+            </div>
+            <p class="x-fb-text">
+              "Literally new nietzschean" — Orphaned Svalbard polar bear <strong>Grinch</strong> from BBC One <em>Mammals</em> &amp; Florian's <em>Between Breaths</em> walking calmly into the Arctic storm.
+            </p>
+            <div class="x-fb-media">
+              <img src="./banner_3x1.jpg" alt="Grinch Origin Post Preview" loading="lazy" />
+            </div>
+            <div class="x-fb-foot">
+              <span>Status ID: 2135337921368518715</span>
+              <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer">Open on X ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE ARCTIC OATH POSTER GENERATOR ==================== -->
+    <section id="oath" class="oath-section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-kicker" data-i18n="oath_kicker">05 · PERSONAL ARTIFACT</span>
+          <h2 class="section-title" data-i18n="oath_title">Forge Your <span class="text-cyan-glow">Arctic Oath Poster</span></h2>
+          <p class="section-sub" data-i18n="oath_sub">Enter your handle, choose a Nietzschean Arctic motto and aura palette, and export a crisp 1080×1350 collector card to share on X.</p>
+        </div>
+
+        <div class="oath-studio">
+          <div class="oath-controls">
+            <div class="field-group">
+              <label for="oath-name" data-i18n="oath_label_name">YOUR HANDLE OR NAME</label>
+              <input id="oath-name" type="text" maxlength="26" value="@arctic_walker" placeholder="@yourhandle" />
+            </div>
+
+            <div class="field-group">
+              <label for="oath-motto" data-i18n="oath_label_motto">NIETZSCHEAN MOTTO</label>
+              <select id="oath-motto">
+                <option value="0">Walk into the blizzard. Eyes peacefully closed.</option>
+                <option value="1">Literally new Nietzschean. Never look back.</option>
+                <option value="2">Between breaths, the ice becomes a throne.</option>
+                <option value="3">Orphaned by the storm. Crowned by the aurora.</option>
+                <option value="4">Diamond paws on melting ice. Still striding.</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label data-i18n="oath_label_theme">AURA PALETTE</label>
+              <div class="theme-pills" id="oath-theme-pills">
+                <button type="button" class="theme-pill active" data-theme="cyan" data-i18n="theme_cyan">Cyan Blizzard</button>
+                <button type="button" class="theme-pill" data-theme="gold" data-i18n="theme_gold">Aurora Gold</button>
+                <button type="button" class="theme-pill" data-theme="moon" data-i18n="theme_moon">Midnight Moon</button>
+              </div>
+            </div>
+
+            <div class="oath-btn-row">
+              <button type="button" id="oath-download" class="btn-gold btn-lg" data-i18n="oath_download">Download PNG Card</button>
+              <button type="button" id="oath-share-x" class="btn-cyan btn-lg" data-i18n="oath_share">Share on X ↗</button>
+            </div>
+          </div>
+
+          <div class="oath-preview-wrap">
+            <canvas id="oath-canvas" width="1080" height="1350" aria-label="Generated Arctic Oath Poster Preview"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO BUY / EXPEDITION STEPS ==================== -->
+    <section id="buy" class="buy-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-i18n="buy_kicker">06 · JOIN THE EXPEDITION</span>
+            <h2 class="section-title" data-i18n="buy_title">How To Acquire <span class="text-gold">$Grinch</span></h2>
+          </div>
+          <div class="chain-pills" id="buy-chain-pills">
+            <button type="button" class="chain-pill active" data-chain="bsc">BSC</button>
+            <button type="button" class="chain-pill" data-chain="eth">ETH</button>
+            <button type="button" class="chain-pill" data-chain="sol">SOL</button>
+            <button type="button" class="chain-pill" data-chain="base">BASE</button>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="step1_title">Prepare Your Wallet</h3>
+            <p id="step1-desc">Install MetaMask, Trust Wallet, or OKX Wallet and switch to the active network.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="step2_title">Load Expedition Gas</h3>
+            <p id="step2-desc">Fund your wallet with BNB to cover swaps and minimal network fees.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="step3_title">Paste Contract Address</h3>
+            <p id="step3-desc">Open PancakeSwap and paste the official $Grinch CA once announced (currently 0xcomingsoon).</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">04</span>
+            <h3 data-i18n="step4_title">Walk Into The Blizzard</h3>
+            <p data-i18n="step4_desc">Confirm your swap, close your eyes peacefully, and stride into the aurora.</p>
+          </div>
+        </div>
+
+        <div class="buy-banner-cta">
+          <div class="buy-ca-block">
+            <span class="deck-label" data-i18n="buy_official_ca">OFFICIAL CONTRACT ADDRESS</span>
+            <code class="ca-value js-ca-text">0xcomingsoon</code>
+          </div>
+          <div class="buy-links-row">
+            <button type="button" class="btn-glass" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
+            <a href="#" class="btn-glass js-explorer-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_explorer">Explorer ↗</a>
+            <a href="#" class="btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" id="buy-dex-btn">Open PancakeSwap ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./logo.webp" alt="Grinch Logo" class="footer-logo" />
+        <div>
+          <div class="brand-title">THE LAST POLAR BEAR</div>
+          <div class="brand-ticker">$Grinch · 78°13'N</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://x.com/grinchbearbnb" target="_blank" rel="noopener noreferrer">X (@grinchbearbnb)</a>
+        <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer">X Origin</a>
+        <a href="https://www.instagram.com/p/DhN9tpHJCE6/" target="_blank" rel="noopener noreferrer">Between Breaths</a>
+        <a href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" target="_blank" rel="noopener noreferrer">BBC Mammals</a>
+        <a href="#" class="js-chart-link" target="_blank" rel="noopener noreferrer">DexScreener</a>
+      </div>
+
+      <p class="disclaimer" data-i18n="disclaimer">
+        Disclaimer: $Grinch (The Last Polar Bear) is a community meme coin with no intrinsic value, no expectation of financial return, and no official affiliation with BBC, Disney, Netflix, or Florian. Always verify the official contract address before transacting.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="mobile-bottom-bar" aria-label="Quick Actions">
+    <button type="button" class="btn-glass" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
+    <a href="#" class="btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <div class="lb-content">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-bar">
+        <span id="lb-caption"></span>
+        <a id="lb-download" href="#" download class="btn-glass">Download ↓</a>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</body>
+</html>
