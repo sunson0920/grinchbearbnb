@@ -1,384 +1,343 @@
-(() => {
-  const cfg = window.GRINCH_CONFIG;
+// ============================================================
+// THE LAST POLAR BEAR ($Grinch) — v2 INTERACTIVE ENGINE (BSC)
+// ============================================================
+(function () {
+  const CFG = window.GRINCH_CONFIG;
+  let activeChain = CFG.activeChain || "bsc";
   let currentLang = "en";
-  let currentChainKey = cfg.activeChain || "bsc";
-  let mosaicLocked = false;
+
+  const GALLERY_ITEMS = [
+    { src: "./01_nietzsche_walk.jpg", num: "01", en: "Into The Blizzard — Literally New Nietzschean", zh: "独行暴雪 — 新尼采主义者" },
+    { src: "./02_aurora_throne.jpg", num: "02", en: "Aurora Throne — Sovereign of The North", zh: "极光王座 — 北境之主" },
+    { src: "./03_between_breaths.jpg", num: "03", en: "Between Breaths — Peace In The Storm", zh: "呼吸之间 — 风暴中的宁静" },
+    { src: "./07_blizzard_king.jpg", num: "04", en: "Blizzard King — Golden Aurora Halo", zh: "暴雪之王 — 金色极光光环" },
+    { src: "./09_candle_mountain.jpg", num: "05", en: "Candle Mountain — Climbing The Green Ridge", zh: "K线冰峰 — 步步攀登" },
+    { src: "./04_diamond_paws.jpg", num: "06", en: "Diamond Paws — Unshaken Conviction", zh: "钻石之爪 — 坚定信仰" },
+    { src: "./05_reindeer_hunter.jpg", num: "07", en: "Svalbard Tundra — The Reindeer Hunter", zh: "斯瓦尔巴苔原 — 陆地猎手" },
+    { src: "./06_moon_expedition.jpg", num: "08", en: "Lunar Expedition — Beyond The Ice", zh: "登月远征 — 超越冰原" },
+    { src: "./08_ice_cave_meditation.jpg", num: "09", en: "Crystal Sanctuary — Zero Panic Meditation", zh: "晶冰圣殿 — 零恐慌冥想" },
+    { src: "./10_svalbard_dawn.jpg", num: "10", en: "Svalbard Dawn — Molten Gold Horizon", zh: "斯瓦尔巴黎明 — 熔金地平线" }
+  ];
 
   const I18N = {
     en: {
-      nav_mosaic: "Aura Mosaic",
       nav_story: "Chronicle",
       nav_gallery: "Archive",
+      nav_x: "Origin X",
       nav_oath: "Arctic Oath",
       nav_buy: "Expedition",
       btn_buy: "Buy $Grinch",
       btn_copy: "Copy",
       btn_copy_ca: "Copy CA",
-      btn_explorer: "Explorer ↗",
-      hero_eyebrow: "LITERALLY NEW NIETZSCHEAN · 新尼采主义者",
-      hero_title: 'Walk Into The Blizzard.<br /><span class="text-cyan-glow">Eyes Peacefully Closed.</span>',
-      hero_desc: 'Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian\'s <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, radiant, and literally the new Nietzschean.',
+      btn_explorer: "Explorer",
+      hero_eyebrow: "✦ LITERALLY NEW NIETZSCHEAN · 新尼采主义者",
+      hero_title: 'Walk Into The Blizzard.<br /><span class="text-gold-shimmer">Eyes Peacefully Closed.</span>',
+      hero_desc: 'Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian’s <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, radiant, and literally the new Nietzschean.',
       label_chain: "CHAIN",
       cta_buy: "Acquire $Grinch",
       cta_chart: "Live Chart",
-      cta_x: "Origin X Post",
-      emblem_status: "ORPHANED · UNBROKEN · RADIANT",
+      cta_x: "𝕏 @grinchbearbnb",
+      emblem_sub: "Electric Cyan Aura · Golden Conviction",
       stat_price: "PRICE (USD)",
       stat_mcap: "MARKET CAP",
       stat_vol: "24H VOLUME",
       stat_liq: "LIQUIDITY",
       stat_feed: "DEXSCREENER FEED",
-      stat_awaiting: "Awaiting Launch",
-      mosaic_kicker: "01 · GLACIAL RECONSTRUCTION",
-      mosaic_title: 'Out of Shattered Ice,<br /><span class="text-cyan-glow">The Aura Assembles.</span>',
-      mosaic_lead: "Scroll to gather 36 fractured Arctic shards into the serene, glowing silhouette of Grinch. When the ice breaks beneath you, become the light.",
-      mosaic_sync: "AURA COHESION",
-      mosaic_btn_lock: "Snap Assemble",
-      mosaic_btn_scatter: "Scatter Ice",
-      story_kicker: "02 · DOCUMENTARY CHRONICLE",
-      story_title: 'Not Just A Meme. <span class="text-gold">A Real Survivor.</span>',
+      stat_syncing: "Syncing Live...",
+      story_kicker: "01 · DOCUMENTARY CHRONICLE",
+      story_title: 'Not Just A Meme. <span class="text-gold-shimmer">A Real Survivor.</span>',
       story_sub: "Every chapter of $Grinch is rooted in documented Arctic footage—verified by BBC One, wildlife filmmaker Florian, and the X origin thread.",
       ch1_tag: "SVALBARD · BBC ONE MAMMALS",
-      ch1_title: "The Orphan Who Refused To Vanish",
-      ch1_p1: 'In the remote high-Arctic archipelago of Svalbard, a young orphaned polar bear nicknamed <strong>"The Grinch"</strong> faced an impossible winter. With sea ice retreating and no mother left to teach him, survival meant rewriting instinct itself.',
-      ch1_p2: "Captured by BBC One's landmark series <em>Mammals</em>, Grinch stunned biologists by doing what polar bears almost never do—sprinting across rocky land to hunt reindeer. Adapt, endure, overcome.",
-      ch2_tag: "SHORT FILM · BETWEEN BREATHS",
+      ch1_title: "The Orphan Who Refused Extinction",
+      ch1_p1: "Born in the harsh archipelago of Svalbard, young polar bear <strong>Grinch</strong> lost his mother early as sea ice vanished beneath him. Where others waited for frozen hunting grounds that never returned, Grinch adapted.",
+      ch1_p2: "BBC One's <em>Mammals</em> documented him pulling off one of the rarest feats ever filmed: sprinting across rocky tundra to hunt Svalbard reindeer on land—rewriting the rules of survival by sheer will.",
+      ch2_tag: "DISNEY · NETFLIX · BBC FILMMAKER",
       ch2_title: "Between Breaths: A Solitary Odyssey",
       ch2_p1: "Acclaimed Disney, Netflix, and BBC wildlife creator <strong>Florian</strong> released a limited-time short film titled <em>Between Breaths</em>—a quiet, haunting portrait of Grinch navigating the frozen edge of the world alone.",
       ch2_p2: "In the silence between blizzards, Grinch closes his eyes, exhales frost into the midnight air, and keeps striding forward. No panic. No crowd. Pure stillness in the storm.",
       ch3_tag: "THE VIRAL CATALYST · X ORIGIN",
       ch3_title: '"Literally New Nietzschean"',
-      ch3_p1: 'Remember the viral Nietzschean penguin marching away from the colony toward the distant mountains? When Grinch\'s story hit X, the verdict was instant: <strong>"Literally new nietzschean."</strong>',
+      ch3_p1: 'Remember the viral Nietzschean penguin marching away from the colony toward the distant mountains? When Grinch’s story hit X, the verdict was instant: <strong>"Literally new nietzschean."</strong>',
       ch3_p2: "Wrapped in an electric-cyan aura, The Last Polar Bear became the ultimate symbol of sovereign conviction—walking alone into the blizzard with eyes peacefully closed, while the rest of the market panics.",
-      gal_kicker: "03 · VISUAL ARCHIVE",
-      gal_title: 'The Grinch <span class="text-cyan-glow">Bento Gallery</span>',
-      gal_sub: "Six original Arctic frames forged from the logo and narrative. Click any frame to inspect in full resolution or download.",
-      gal_1: 'Into The Blizzard — "But Why?"',
-      gal_2: "Between Breaths",
-      gal_3: "Diamond Paws & Aurora Candles",
-      gal_4: "The Aurora Throne",
-      gal_5: "Svalbard Tundra Sprint",
-      gal_6: "Golden Moon Expedition",
-      x_kicker: "04 · ORIGIN SIGNAL",
-      x_title: 'The Spark That <span class="text-gold">Lit The Aurora.</span>',
-      x_desc: "No noise, no bloated feed—just the essential origin post on X that crowned Grinch the new Nietzschean icon.",
-      x_open: "View Original Post on X ↗",
-      oath_kicker: "05 · PERSONAL ARTIFACT",
-      oath_title: 'Forge Your <span class="text-cyan-glow">Arctic Oath Poster</span>',
-      oath_sub: "Enter your handle, choose a Nietzschean Arctic motto and aura palette, and export a crisp 1080×1350 collector card to share on X.",
-      oath_label_name: "YOUR HANDLE OR NAME",
-      oath_label_motto: "NIETZSCHEAN MOTTO",
+      gal_kicker: "02 · 10-FRAME VISUAL ARCHIVE",
+      gal_title: 'The Grinch <span class="text-gold-shimmer">Kinetic Gallery</span>',
+      gal_sub: "Ten original Arctic frames forged from the logo and narrative. Hover to pause the marquee, or click any frame to inspect in full resolution and download.",
+      x_kicker: "03 · ARCTIC TRANSMISSION",
+      x_title: 'The Spark That <span class="text-gold-shimmer">Lit The Aurora.</span>',
+      official_x_desc: "Join the Arctic pack on X for live updates, community memes, and launch dispatches.",
+      btn_follow_x: "Follow @grinchbearbnb ↗",
+      x_verified_title: "Verified Narrative Sources",
+      x_verified_desc: "Every detail of The Last Polar Bear narrative can be verified directly from its primary documentary sources.",
+      ref_x_sub: '"Literally new nietzschean" viral Grinch thread',
+      ref_ig_sub: "Limited-time short film by Disney / Netflix / BBC creator",
+      ref_bbc_sub: "Official BBC article on the reindeer-hunting polar bear",
+      oath_kicker: "04 · INTERACTIVE STUDIO",
+      oath_title: 'Forge Your <span class="text-gold-shimmer">Arctic Oath Poster</span>',
+      oath_sub: "Enter your handle, choose your Nietzschean motto, and mint a high-resolution $Grinch poster card to download or share on X.",
+      oath_label_name: "YOUR CALLSIGN / X HANDLE",
+      oath_label_motto: "CHOOSE YOUR MOTTO",
       oath_label_theme: "AURA PALETTE",
-      theme_cyan: "Cyan Blizzard",
-      theme_gold: "Aurora Gold",
-      theme_moon: "Midnight Moon",
-      oath_download: "Download PNG Card",
-      oath_share: "Share on X ↗",
-      buy_kicker: "06 · JOIN THE EXPEDITION",
-      buy_title: 'How To Acquire <span class="text-gold">$Grinch</span>',
+      oath_download: "Download PNG Poster ↓",
+      oath_share: "Share on 𝕏 (@grinchbearbnb)",
+      buy_kicker: "05 · JOIN THE EXPEDITION",
+      buy_title: 'How To Acquire <span class="text-gold-shimmer">$Grinch</span>',
+      buy_sub: "Switch networks anytime—all wallet, DEX, and explorer instructions update automatically.",
       step1_title: "Prepare Your Wallet",
-      step2_title: "Load Expedition Gas",
-      step3_title: "Paste Contract Address",
+      step1_desc: "Install",
+      step1_desc2: "and secure your recovery phrase offline.",
+      step2_title: "Fund With Native Gas",
+      step2_desc: "Load your wallet with",
+      step2_desc2: "on the",
+      step2_desc3: "network.",
+      step3_title: "Swap On DEX",
+      step3_desc: "Open",
+      step3_desc2: "paste the official CA below, and swap for",
       step4_title: "Walk Into The Blizzard",
-      step4_desc: "Confirm your swap, close your eyes peacefully, and stride into the aurora.",
-      buy_official_ca: "OFFICIAL CONTRACT ADDRESS",
+      step4_desc: "Close your eyes, ignore the noise, and hold with sovereign Nietzschean calm.",
+      official_ca: "OFFICIAL CONTRACT ADDRESS",
+      footer_tag: "Literally New Nietzschean · Eyes Peacefully Closed",
       disclaimer: "Disclaimer: $Grinch (The Last Polar Bear) is a community meme coin with no intrinsic value, no expectation of financial return, and no official affiliation with BBC, Disney, Netflix, or Florian. Always verify the official contract address before transacting."
     },
     zh: {
-      nav_mosaic: "极光拼图",
-      nav_story: "真实叙事",
-      nav_gallery: "极地画廊",
-      nav_oath: "极地誓言卡",
-      nav_buy: "如何加入",
+      nav_story: "北极纪实",
+      nav_gallery: "视觉档案",
+      nav_x: "起源推文",
+      nav_oath: "极地誓言",
+      nav_buy: "购买指南",
       btn_buy: "购买 $Grinch",
       btn_copy: "复制",
       btn_copy_ca: "复制合约",
-      btn_explorer: "区块浏览器 ↗",
-      hero_eyebrow: "LITERALLY NEW NIETZSCHEAN · 新一代尼采主义者",
-      hero_title: '闭上双眼，<br /><span class="text-cyan-glow">独自走入暴风雪。</span>',
-      hero_desc: '斯瓦尔巴群岛上的孤儿北极熊 <strong>Grinch</strong>，曾登上 BBC One《哺乳动物》在陆地追捕驯鹿，并被迪士尼/Netflix 野生动物创作者 Florian 拍成限时短片《Between Breaths》。身披电光青色光环，平静步入极夜风暴——名副其实的新尼采主义象征。',
-      label_chain: "公链",
+      btn_explorer: "区块浏览器",
+      hero_eyebrow: "✦ 新尼采主义者 · LITERALLY NEW NIETZSCHEAN",
+      hero_title: '独步走入暴风雪。<br /><span class="text-gold-shimmer">双眼平静轻阖。</span>',
+      hero_desc: "在斯瓦尔巴群岛失去母亲的孤儿北极熊 <strong>Grinch</strong>，被 BBC One《哺乳动物》记录在陆地追捕驯鹿，并登上 Florian 的限时短片《呼吸之间》。它身披电光青色灵气，独自走向暴雪深处——无惧喧嚣，成为真正的新尼采主义者。",
+      label_chain: "网络",
       cta_buy: "立即购买 $Grinch",
-      cta_chart: "实时行情",
-      cta_x: "X 起源贴",
-      emblem_status: "孤身极地 · 绝不低头 · 光环觉醒",
+      cta_chart: "实时K线",
+      cta_x: "𝕏 @grinchbearbnb",
+      emblem_sub: "电光青灵气 · 黄金信念",
       stat_price: "实时价格 (USD)",
       stat_mcap: "总市值",
-      stat_vol: "24小时成交额",
-      stat_liq: "流动池深度",
-      stat_feed: "DEXSCREENER 实时数据",
-      stat_awaiting: "等待发射",
-      mosaic_kicker: "01 · 冰晶重聚",
-      mosaic_title: '碎冰重聚，<br /><span class="text-cyan-glow">电光青环觉醒。</span>',
-      mosaic_lead: "向下滚动，36 块散落的极地冰晶碎片将自动汇聚成 Grinch 平静前行的完整徽章。当脚下冰层碎裂，便成为自己的光。",
-      mosaic_sync: "光环聚合度",
-      mosaic_btn_lock: "一键聚合成型",
-      mosaic_btn_scatter: "重新散开",
-      story_kicker: "02 · 纪录片真实档案",
-      story_title: '不只是 Meme，<span class="text-gold">而是真实幸存者。</span>',
-      story_sub: "$Grinch 的每一章叙事皆源自真实极地影像——由 BBC One、野生动物影像师 Florian 与 X 社区起源帖共同见证。",
-      ch1_tag: "斯瓦尔巴 · BBC ONE《哺乳动物》",
-      ch1_title: "拒绝消失的极地孤儿",
-      ch1_p1: '在遥远的北极高纬群岛斯瓦尔巴，一只被称为 <strong>"The Grinch"</strong> 的年轻孤儿北极熊面对海冰消融与失去母亲的绝境，被迫改写生存本能。',
-      ch1_p2: "在 BBC One 史诗纪录片《Mammals》的镜头下，Grinch 做出了北极熊几乎从未有过的壮举——在岩石苔原上全速奔跑捕猎驯鹿。适应、忍耐、超越。",
-      ch2_tag: "限时短片 · BETWEEN BREATHS",
-      ch2_title: "呼吸之间：孤独的极地史诗",
-      ch2_p1: "曾与迪士尼、Netflix 及 BBC 合作的知名野生动物创作者 <strong>Florian</strong> 发布了限时短片《Between Breaths》，记录 Grinch 独自穿行世界尽头的寂静身影。",
-      ch2_p2: "在暴风雪的呼吸间隙，Grinch 轻轻闭上双眼，向午夜寒空呼出冰雾，依然坚定迈步。没有恐慌，没有盲从，风暴中心唯有绝对平静。",
-      ch3_tag: "爆火引爆点 · X 起源贴",
-      ch3_title: "“新一代尼采主义者”",
-      ch3_p1: '还记得独自离开族群、走向遥远雪山的尼采企鹅吗？当 Grinch 的影像登上 X，社区瞬间给出定义：<strong>"Literally new nietzschean."</strong>',
-      ch3_p2: "周身环绕电光青色光环，最后的北极熊成为独立信念的终极图腾——当市场陷入恐慌，真正的行者闭眼微笑，独自步入风雪。",
-      gal_kicker: "03 · 极地视觉档案",
-      gal_title: 'Grinch <span class="text-cyan-glow">原创艺术画廊</span>',
-      gal_sub: "基于官方 Logo 与真实叙事创作的六幅极地电影级画作。点击任意作品可高清预览与下载。",
-      gal_1: "步入暴风雪 — “为何前行？”",
-      gal_2: "呼吸之间",
-      gal_3: "钻石之爪与极光大阳线",
-      gal_4: "极光王座",
-      gal_5: "斯瓦尔巴苔原冲刺",
-      gal_6: "黄金满月远征",
-      x_kicker: "04 · 起源信号",
-      x_title: '点亮极光的 <span class="text-gold">最初火种。</span>',
-      x_desc: "摒弃多余噪音，仅保留引爆全网叙事的核心 X 起源贴。",
-      x_open: "前往 X 查看原贴 ↗",
-      oath_kicker: "05 · 专属纪念海报",
-      oath_title: '铸造你的 <span class="text-cyan-glow">极地誓言海报</span>',
-      oath_sub: "输入你的昵称或 X 账号，选择尼采极地格言与极光配色，一键生成 1080×1350 高清海报并分享至 X。",
-      oath_label_name: "你的昵称或 X 账号",
-      oath_label_motto: "尼采极地格言",
-      oath_label_theme: "光环主题配色",
-      theme_cyan: "电光暴雪青",
-      theme_gold: "极光耀金",
-      theme_moon: "午夜满月",
-      oath_download: "下载 PNG 海报",
-      oath_share: "分享至 X ↗",
-      buy_kicker: "06 · 加入极地远征",
-      buy_title: '如何获取 <span class="text-gold">$Grinch</span>',
-      step1_title: "准备加密钱包",
-      step2_title: "准备链上 Gas",
-      step3_title: "输入官方合约地址",
-      step4_title: "平静步入暴风雪",
-      step4_desc: "确认兑换，闭上双眼，在电光青环的守护下迈向极光。",
-      buy_official_ca: "官方合约地址 (CA)",
-      disclaimer: "免责声明：$Grinch (The Last Polar Bear) 为社区驱动的 Meme 代币，不具备内在价值或投资回报承诺，与 BBC、迪士尼、Netflix 或 Florian 无任何官方关联。交易前请务必核对官方合约地址。"
+      stat_vol: "24小时成交量",
+      stat_liq: "流动性",
+      stat_feed: "DEXSCREENER 数据",
+      stat_syncing: "实时同步中...",
+      story_kicker: "01 · 纪实档案",
+      story_title: '不止是 Meme。<span class="text-gold-shimmer">更是真实传奇。</span>',
+      story_sub: "$Grinch 的每一章都源自真实极地影像——由 BBC One、野生动物导演 Florian 及 X 起源帖共同见证。",
+      ch1_tag: "斯瓦尔巴 · BBC ONE 哺乳动物",
+      ch1_title: "拒绝灭绝的极地孤儿",
+      ch1_p1: "出生于斯瓦尔巴严酷冰原的幼熊 <strong>Grinch</strong> 在海冰消融中早早失去了母亲。当同类仍在等待永不复返的冰原时，Grinch 选择了进化。",
+      ch1_p2: "BBC One《哺乳动物》拍下了自然界最罕见的画面之一：它在岩石苔原上全速奔跑，在陆地上猎捕驯鹿——以纯粹意志改写生存法则。",
+      ch2_tag: "迪士尼 · 奈飞 · BBC 制作人",
+      ch2_title: "《呼吸之间》：孤独的北极史诗",
+      ch2_p1: "曾为迪士尼、Netflix 与 BBC 创作的知名野生动物影像师 <strong>Florian</strong> 推出了限时短片《<em>Between Breaths</em>》，安静而震撼地记录了 Grinch 独自穿行世界尽头的身影。",
+      ch2_p2: "在两场暴风雪的间隙里，Grinch 轻轻闭上双眼，在午夜寒风中吐出白霜，继续迈步向前。没有恐慌，没有喧嚣，唯余风暴中的绝对宁静。",
+      ch3_tag: "全网引爆 · X 起源帖",
+      ch3_title: "“真正的新尼采主义者”",
+      ch3_p1: "还记得那只独自离开群体、走向远方雪山的尼采企鹅吗？当 Grinch 的故事登上 X，社区立刻给出了最精准的评价：<strong>“Literally new nietzschean.”</strong>",
+      ch3_p2: "身披电光青色光环的最后一只北极熊，成为了独立信念的终极象征——当整个市场陷入恐慌，它闭目微笑，独自走向暴雪与巅峰。",
+      gal_kicker: "02 · 十帧视觉画廊",
+      gal_title: 'Grinch <span class="text-gold-shimmer">双行动态画廊</span>',
+      gal_sub: "基于标志与真实叙事打造的十幅原创极地艺术。悬停可暂停滚动，点击任意画作查看高清大图或下载。",
+      x_kicker: "03 · 极地电波",
+      x_title: '点燃极光的 <span class="text-gold-shimmer">起源火花</span>',
+      official_x_desc: "关注官方 X 社区 @grinchbearbnb，获取实时动态、社区 Meme 与极地公告。",
+      btn_follow_x: "关注 @grinchbearbnb ↗",
+      x_verified_title: "权威纪实来源",
+      x_verified_desc: "关于 The Last Polar Bear 的每一个细节，均可从原始纪录片与媒体报道直接查证。",
+      ref_x_sub: "引爆社区的“新尼采主义者”起源推文",
+      ref_ig_sub: "迪士尼 / Netflix / BBC 导演 Florian 限时短片",
+      ref_bbc_sub: "BBC One《哺乳动物》官方专题报道",
+      oath_kicker: "04 · 互动海报工坊",
+      oath_title: '铸造你的 <span class="text-gold-shimmer">极地誓言海报</span>',
+      oath_sub: "输入你的 X 用户名，挑选尼采格言，一键生成高清 $Grinch 专属海报并分享至 X。",
+      oath_label_name: "你的呼号 / X 用户名",
+      oath_label_motto: "选择极地格言",
+      oath_label_theme: "光环配色",
+      oath_download: "下载高清 PNG 海报 ↓",
+      oath_share: "分享到 𝕏 (@grinchbearbnb)",
+      buy_kicker: "05 · 加入远征",
+      buy_title: '如何获取 <span class="text-gold-shimmer">$Grinch</span>',
+      buy_sub: "随时切换链网络——钱包、DEX 与区块浏览器链接将自动同步。",
+      step1_title: "准备钱包",
+      step1_desc: "安装",
+      step1_desc2: "并离线妥善保管助记词。",
+      step2_title: "充值主网 Gas",
+      step2_desc: "向钱包转入",
+      step2_desc2: "（位于",
+      step2_desc3: "网络）。",
+      step3_title: "前往 DEX 兑换",
+      step3_desc: "打开",
+      step3_desc2: "粘贴下方官方合约地址并兑换",
+      step4_title: "独步走入暴风雪",
+      step4_desc: "闭上双眼，屏蔽噪音，以尼采式的冷静坚定持有。",
+      official_ca: "官方合约地址",
+      footer_tag: "新尼采主义者 · 双眼平静轻阖",
+      disclaimer: "免责声明：$Grinch (The Last Polar Bear) 是社区 Meme 代币，无内在价值，不承诺任何财务回报，且与 BBC、迪士尼、Netflix 或 Florian 无官方关联。交易前请务必核对官方合约地址。"
     }
   };
 
-  // ==================== TOAST & COPY CA ====================
-  const toastEl = document.getElementById("toast");
-  let toastTimer;
   function showToast(msg) {
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
+  function shortCa(ca) {
+    if (!ca || ca.length < 14) return ca;
+    return ca.slice(0, 6) + "..." + ca.slice(-4);
+  }
+
+  // ==================== CHAIN SWITCHING ====================
+  function applyChain(chainKey) {
+    const ch = CFG.chains[chainKey] || CFG.chains.bsc;
+    activeChain = ch.id;
+    const ca = CFG.ca;
+
+    document.querySelectorAll(".chain-pill").forEach((b) => {
+      b.classList.toggle("active", b.dataset.chain === activeChain);
+    });
+    const badge = document.getElementById("hero-chain-badge");
+    if (badge) badge.textContent = `NETWORK: ${ch.label}`;
+
+    document.querySelectorAll(".js-ca-text").forEach((el) => (el.textContent = ca));
+    document.querySelectorAll(".ca-short").forEach((el) => (el.textContent = shortCa(ca)));
+    document.querySelectorAll(".js-buy-link").forEach((a) => (a.href = ch.buyUrl(ca)));
+    document.querySelectorAll(".js-chart-link").forEach((a) => (a.href = ch.chartUrl(ca)));
+    document.querySelectorAll(".js-explorer-link").forEach((a) => (a.href = ch.explorerUrl(ca)));
+    document.querySelectorAll(".js-gmgn-link").forEach((a) => (a.href = ch.gmgnUrl(ca)));
+    document.querySelectorAll(".js-wallet-name").forEach((el) => (el.textContent = ch.walletName));
+    document.querySelectorAll(".js-native-symbol").forEach((el) => (el.textContent = ch.nativeSymbol));
+    document.querySelectorAll(".js-chain-full").forEach((el) => (el.textContent = ch.fullName));
+    document.querySelectorAll(".js-dex-name").forEach((el) => (el.textContent = ch.dexName));
+  }
+
+  document.querySelectorAll(".chain-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyChain(btn.dataset.chain);
+      showToast(`Switched to ${CFG.chains[btn.dataset.chain].label}`);
+    });
+  });
+
+  // Copy CA
   document.querySelectorAll("[data-copy-ca]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(cfg.ca);
+        await navigator.clipboard.writeText(CFG.ca);
       } catch {
         const ta = document.createElement("textarea");
-        ta.value = cfg.ca;
+        ta.value = CFG.ca;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand("copy");
         ta.remove();
       }
-      showToast(currentLang === "zh" ? `已复制合约地址: ${cfg.ca}` : `Copied CA: ${cfg.ca}`);
+      showToast(currentLang === "zh" ? "合约地址已复制！" : "Contract Address copied!");
     });
   });
 
-  // ==================== CHAIN SWITCHING ====================
-  function applyChain(chainKey) {
-    const chain = cfg.chains[chainKey] || cfg.chains.bsc;
-    currentChainKey = chain.id;
-
-    document.querySelectorAll(".chain-pill").forEach((pill) => {
-      pill.classList.toggle("active", pill.dataset.chain === chain.id);
-    });
-
-    const badge = document.getElementById("hero-chain-badge");
-    if (badge) badge.textContent = `NETWORK: ${chain.label}`;
-
-    document.querySelectorAll(".js-ca-text").forEach((el) => (el.textContent = cfg.ca));
-    document.querySelectorAll(".ca-short").forEach((el) => {
-      el.textContent = cfg.ca.length > 14 ? `${cfg.ca.slice(0, 6)}...${cfg.ca.slice(-4)}` : cfg.ca;
-    });
-
-    document.querySelectorAll(".js-buy-link").forEach((el) => (el.href = chain.buyUrl(cfg.ca)));
-    document.querySelectorAll(".js-chart-link").forEach((el) => (el.href = chain.chartUrl(cfg.ca)));
-    document.querySelectorAll(".js-explorer-link").forEach((el) => (el.href = chain.explorerUrl(cfg.ca)));
-
-    const dexBtn = document.getElementById("buy-dex-btn");
-    if (dexBtn) {
-      dexBtn.textContent = currentLang === "zh" ? `前往 ${chain.dexName} ↗` : `Open ${chain.dexName} ↗`;
-    }
-
-    const s1 = document.getElementById("step1-desc");
-    const s2 = document.getElementById("step2-desc");
-    const s3 = document.getElementById("step3-desc");
-    if (currentLang === "zh") {
-      if (s1) s1.textContent = `安装 ${chain.walletName} 并切换至 ${chain.fullName} 网络。`;
-      if (s2) s2.textContent = `向钱包充入适量 ${chain.nativeSymbol} 用于兑换与链上手续费。`;
-      if (s3) s3.textContent = `打开 ${chain.dexName}，输入官方公布的 $Grinch 合约地址（当前占位：${cfg.ca}）。`;
-    } else {
-      if (s1) s1.textContent = `Install ${chain.walletName} and switch to ${chain.fullName}.`;
-      if (s2) s2.textContent = `Fund your wallet with ${chain.nativeSymbol} to cover swaps and network fees.`;
-      if (s3) s3.textContent = `Open ${chain.dexName} and paste the official $Grinch CA once announced (currently ${cfg.ca}).`;
-    }
-  }
-
-  document.querySelectorAll(".chain-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      applyChain(pill.dataset.chain);
-      showToast(currentLang === "zh"
-        ? `已切换网络至 ${cfg.chains[pill.dataset.chain].label}`
-        : `Switched network to ${cfg.chains[pill.dataset.chain].label}`);
-    });
-  });
-
-  // ==================== BILINGUAL TOGGLE ====================
+  // ==================== BILINGUAL EN / 中文 ====================
   function applyLanguage(lang) {
     currentLang = lang;
-    const dict = I18N[lang];
+    const dict = I18N[lang] || I18N.en;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.dataset.i18n;
+      const key = el.getAttribute("data-i18n");
       if (dict[key]) el.innerHTML = dict[key];
     });
     document.querySelector(".lang-en").classList.toggle("active", lang === "en");
     document.querySelector(".lang-zh").classList.toggle("active", lang === "zh");
-    applyChain(currentChainKey);
+    buildMarquee();
   }
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
     applyLanguage(currentLang === "en" ? "zh" : "en");
   });
 
-  // ==================== LIVE DEXSCREENER STATS ====================
+  // ==================== DEXSCREENER LIVE FEED ====================
   function fmtUsd(n) {
     if (!n || isNaN(n)) return "--";
-    const num = Number(n);
-    if (num >= 1e6) return `$${(num / 1e6).toFixed(2)}M`;
-    if (num >= 1e3) return `$${(num / 1e3).toFixed(1)}K`;
-    return `$${num.toFixed(2)}`;
+    if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+    if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+    if (n < 0.01) return "$" + Number(n).toPrecision(4);
+    return "$" + Number(n).toFixed(4);
   }
 
   async function loadDexScreener() {
-    if (!cfg.ca || cfg.ca.toLowerCase() === "0xcomingsoon") return;
+    const badge = document.getElementById("stat-feed-badge");
+    if (!CFG.ca || CFG.ca === "0xcomingsoon") return;
     try {
-      const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${cfg.ca}`);
+      const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${CFG.ca}`);
       const data = await res.json();
       const pair = data?.pairs?.[0];
-      if (!pair) return;
-      document.getElementById("stat-price").textContent = pair.priceUsd ? `$${Number(pair.priceUsd).toPrecision(4)}` : "--";
-      document.getElementById("stat-mcap").textContent = fmtUsd(pair.marketCap || pair.fdv);
-      document.getElementById("stat-vol").textContent = fmtUsd(pair.volume?.h24);
-      document.getElementById("stat-liq").textContent = fmtUsd(pair.liquidity?.usd);
-      const badge = document.getElementById("stat-feed-badge");
-      if (badge) {
-        badge.textContent = "LIVE";
-        badge.style.borderColor = "#29e3ff";
-        badge.style.color = "#8beeff";
+      if (!pair) {
+        badge.textContent = "Indexing...";
+        return;
       }
+      document.getElementById("stat-price").textContent = fmtUsd(Number(pair.priceUsd));
+      document.getElementById("stat-mcap").textContent = fmtUsd(Number(pair.marketCap || pair.fdv));
+      document.getElementById("stat-vol").textContent = fmtUsd(Number(pair.volume?.h24));
+      document.getElementById("stat-liq").textContent = fmtUsd(Number(pair.liquidity?.usd));
+      badge.textContent = "LIVE · BSC";
+      badge.classList.add("live");
     } catch {
-      // Keep clean "--" fallback
+      badge.textContent = "DEX Ready";
     }
   }
 
-  // ==================== SCROLL-ASSEMBLED 36-TILE LOGO MOSAIC ====================
-  const mosaicStage = document.getElementById("mosaic-stage");
-  const mosaicSection = document.getElementById("mosaic");
-  const mosaicPct = document.getElementById("mosaic-pct");
-  const mosaicFill = document.getElementById("mosaic-progress-fill");
-  const mosaicToggleBtn = document.getElementById("mosaic-toggle-btn");
+  // ==================== 2-ROW AUTO-SCROLLING MARQUEE + LIGHTBOX ====================
+  const row1El = document.getElementById("marquee-row-1");
+  const row2El = document.getElementById("marquee-row-2");
 
-  const tiles = [];
-  for (let r = 0; r < 6; r++) {
-    for (let c = 0; c < 6; c++) {
-      const tile = document.createElement("div");
-      tile.className = "mosaic-tile";
-      tile.style.backgroundPosition = `${(c / 5) * 100}% ${(r / 5) * 100}%`;
-      // Deterministic artistic scatter vector
-      const angle = ((r * 6 + c) * 137.5 * Math.PI) / 180;
-      const radius = 90 + ((r * 7 + c * 11) % 130);
-      const dx = Math.cos(angle) * radius;
-      const dy = Math.sin(angle) * radius;
-      const rot = ((r * 13 + c * 29) % 120) - 60;
-      const scale = 0.65 + (((r + c) % 4) * 0.08);
-      mosaicStage.appendChild(tile);
-      tiles.push({ el: tile, dx, dy, rot, scale });
-    }
+  function createCard(item, idx) {
+    const fig = document.createElement("figure");
+    fig.className = "marquee-card";
+    fig.innerHTML = `
+      <img src="${item.src}" alt="${item.en}" loading="lazy" />
+      <figcaption>
+        <span class="marquee-num">${item.num}</span>
+        <span>${currentLang === "zh" ? item.zh : item.en}</span>
+      </figcaption>
+    `;
+    fig.addEventListener("click", () => openLightbox(idx));
+    return fig;
   }
 
-  function renderMosaic(progress) {
-    const p = Math.max(0, Math.min(1, progress));
-    const ease = 1 - Math.pow(1 - p, 3);
-    const inv = 1 - ease;
+  function buildMarquee() {
+    if (!row1El || !row2El) return;
+    row1El.innerHTML = "";
+    row2El.innerHTML = "";
+    const r1 = GALLERY_ITEMS.slice(0, 5);
+    const r2 = GALLERY_ITEMS.slice(5, 10);
 
-    tiles.forEach((t) => {
-      t.el.style.transform = `translate3d(${(t.dx * inv).toFixed(1)}px, ${(t.dy * inv).toFixed(1)}px, 0) rotate(${(t.rot * inv).toFixed(1)}deg) scale(${(1 - (1 - t.scale) * inv).toFixed(3)})`;
-      t.el.style.opacity = (0.35 + 0.65 * ease).toFixed(2);
-    });
-
-    const pct = Math.round(ease * 100);
-    if (mosaicPct) mosaicPct.textContent = `${pct}%`;
-    if (mosaicFill) mosaicFill.style.width = `${pct}%`;
-    mosaicStage.classList.toggle("assembled", pct >= 96);
+    // Duplicate each row twice for seamless infinite loop
+    [...r1, ...r1].forEach((item, i) => row1El.appendChild(createCard(item, i % 5)));
+    [...r2, ...r2].forEach((item, i) => row2El.appendChild(createCard(item, 5 + (i % 5))));
   }
 
-  function updateMosaicOnScroll() {
-    if (mosaicLocked) {
-      renderMosaic(1);
-      return;
-    }
-    const rect = mosaicSection.getBoundingClientRect();
-    const vh = window.innerHeight;
-    const total = Math.max(1, rect.height - vh * 0.55);
-    const progressed = (vh * 0.55 - rect.top) / total;
-    renderMosaic(progressed);
-  }
-
-  window.addEventListener("scroll", updateMosaicOnScroll, { passive: true });
-  mosaicToggleBtn.addEventListener("click", () => {
-    mosaicLocked = !mosaicLocked;
-    if (mosaicLocked) {
-      renderMosaic(1);
-      mosaicToggleBtn.textContent = I18N[currentLang].mosaic_btn_scatter;
-    } else {
-      updateMosaicOnScroll();
-      mosaicToggleBtn.textContent = I18N[currentLang].mosaic_btn_lock;
-    }
-  });
-
-  // ==================== BENTO LIGHTBOX ====================
   const lb = document.getElementById("lightbox");
   const lbImg = document.getElementById("lb-img");
   const lbCap = document.getElementById("lb-caption");
   const lbDl = document.getElementById("lb-download");
-  const galleryItems = Array.from(document.querySelectorAll("[data-lightbox]"));
   let lbIdx = 0;
 
   function openLightbox(idx) {
-    lbIdx = (idx + galleryItems.length) % galleryItems.length;
-    const item = galleryItems[lbIdx];
-    lbImg.src = item.dataset.lightbox;
-    lbCap.textContent = item.dataset.title || "";
-    lbDl.href = item.dataset.lightbox;
+    lbIdx = (idx + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+    const item = GALLERY_ITEMS[lbIdx];
+    lbImg.src = item.src;
+    lbImg.alt = item.en;
+    lbCap.textContent = `${item.num} · ${currentLang === "zh" ? item.zh : item.en}`;
+    lbDl.href = item.src;
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
   }
-
   function closeLightbox() {
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
   }
-
-  galleryItems.forEach((item, idx) => {
-    item.addEventListener("click", () => openLightbox(idx));
-  });
   document.getElementById("lb-close").addEventListener("click", closeLightbox);
   document.getElementById("lb-prev").addEventListener("click", () => openLightbox(lbIdx - 1));
   document.getElementById("lb-next").addEventListener("click", () => openLightbox(lbIdx + 1));
@@ -390,146 +349,131 @@
     if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
   });
 
-  // ==================== X EMBED FALLBACK WATCHER ====================
-  const xHost = document.getElementById("x-widget-host");
-  const xFallback = document.getElementById("x-fallback-card");
-  const xObserver = new MutationObserver(() => {
-    if (xHost.querySelector("iframe")) {
-      xFallback.style.display = "none";
-      xObserver.disconnect();
-    }
-  });
-  xObserver.observe(xHost, { childList: true, subtree: true });
-
-  // ==================== ARCTIC OATH CANVAS GENERATOR ====================
+  // ==================== ARCTIC OATH POSTER STUDIO ====================
   const oathCanvas = document.getElementById("oath-canvas");
   const octx = oathCanvas.getContext("2d");
   const oathNameInput = document.getElementById("oath-name");
   const oathMottoSelect = document.getElementById("oath-motto");
-  let oathTheme = "cyan";
-
-  const THEMES = {
-    cyan: { bg1: "#040d1d", bg2: "#0a2240", accent: "#29e3ff", secondary: "#8beeff", glow: "rgba(41,227,255,0.45)" },
-    gold: { bg1: "#0a0e1a", bg2: "#1d1a10", accent: "#f5c451", secondary: "#ffe08a", glow: "rgba(245,196,81,0.45)" },
-    moon: { bg1: "#050918", bg2: "#131b3a", accent: "#a8c7ff", secondary: "#f5c451", glow: "rgba(168,199,255,0.45)" }
-  };
+  let oathTheme = "gold";
 
   const logoImg = new Image();
-  logoImg.crossOrigin = "anonymous";
   logoImg.src = "./logo.png";
-  logoImg.onload = drawOathCard;
+  logoImg.onload = () => drawOathCard();
 
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+  const THEMES = {
+    gold: { bg1: "#181304", bg2: "#06070a", primary: "#F0B90B", secondary: "#FCD535", halo: "rgba(41,227,255,0.45)" },
+    cyan: { bg1: "#061b2a", bg2: "#05070c", primary: "#29E3FF", secondary: "#FCD535", halo: "rgba(41,227,255,0.55)" },
+    aurora: { bg1: "#150e26", bg2: "#07080d", primary: "#FCD535", secondary: "#29E3FF", halo: "rgba(240,185,11,0.45)" }
+  };
+
+  function wrapCanvasText(c, text, x, y, maxWidth, lineHeight) {
     const words = text.split(" ");
     let line = "";
     let cy = y;
     for (let i = 0; i < words.length; i++) {
       const test = line + words[i] + " ";
-      if (ctx.measureText(test).width > maxWidth && i > 0) {
-        ctx.fillText(line.trim(), x, cy);
+      if (c.measureText(test).width > maxWidth && i > 0) {
+        c.fillText(line.trim(), x, cy);
         line = words[i] + " ";
         cy += lineHeight;
       } else {
         line = test;
       }
     }
-    ctx.fillText(line.trim(), x, cy);
+    c.fillText(line.trim(), x, cy);
   }
 
   function drawOathCard() {
     const W = oathCanvas.width;
     const H = oathCanvas.height;
-    const t = THEMES[oathTheme];
+    const t = THEMES[oathTheme] || THEMES.gold;
 
-    // Background gradient
-    const grad = octx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, t.bg1);
-    grad.addColorStop(0.55, t.bg2);
-    grad.addColorStop(1, "#030710");
-    octx.fillStyle = grad;
+    // Obsidian + Gold radial background
+    const bg = octx.createRadialGradient(W / 2, H * 0.34, 40, W / 2, H / 2, H * 0.78);
+    bg.addColorStop(0, t.bg1);
+    bg.addColorStop(1, t.bg2);
+    octx.fillStyle = bg;
     octx.fillRect(0, 0, W, H);
 
-    // Subtle stars
-    for (let i = 0; i < 65; i++) {
-      const sx = ((i * 197) % W);
-      const sy = ((i * 313) % (H * 0.65));
-      octx.fillStyle = `rgba(255,255,255,${0.15 + (i % 5) * 0.12})`;
-      octx.beginPath();
-      octx.arc(sx, sy, 1 + (i % 3), 0, Math.PI * 2);
-      octx.fill();
-    }
-
-    // Outer double frame
-    octx.strokeStyle = t.accent;
-    octx.lineWidth = 4;
-    octx.strokeRect(42, 42, W - 84, H - 84);
-    octx.strokeStyle = "rgba(255,255,255,0.16)";
-    octx.lineWidth = 1.5;
-    octx.strokeRect(58, 58, W - 116, H - 116);
-
-    // Top telemetry
-    octx.fillStyle = t.secondary;
-    octx.font = '600 22px "Space Mono", monospace';
-    octx.textAlign = "center";
-    octx.fillText("78°13'N · SVALBARD EXPEDITION OATH", W / 2, 118);
-
-    // Title
-    octx.fillStyle = "#eef7ff";
-    octx.font = '800 54px "Cinzel", serif';
-    octx.fillText("THE LAST POLAR BEAR", W / 2, 192);
-
-    // Glowing emblem
-    const cx = W / 2;
-    const cy = 505;
-    const rad = 230;
-    const halo = octx.createRadialGradient(cx, cy, rad * 0.5, cx, cy, rad * 1.45);
-    halo.addColorStop(0, t.glow);
-    halo.addColorStop(1, "transparent");
-    octx.fillStyle = halo;
+    // Subtle diagonal gold rays
+    octx.save();
+    octx.fillStyle = "rgba(240, 185, 11, 0.045)";
     octx.beginPath();
-    octx.arc(cx, cy, rad * 1.45, 0, Math.PI * 2);
+    octx.moveTo(0, 0); octx.lineTo(W * 0.45, 0); octx.lineTo(W * 0.15, H); octx.lineTo(0, H);
+    octx.closePath();
+    octx.fill();
+    octx.restore();
+
+    // Outer & inner metallic gold frames
+    octx.strokeStyle = t.primary;
+    octx.lineWidth = 4;
+    octx.strokeRect(32, 32, W - 64, H - 64);
+    octx.strokeStyle = "rgba(252, 213, 53, 0.35)";
+    octx.lineWidth = 1.5;
+    octx.strokeRect(46, 46, W - 92, H - 92);
+
+    // Top Header
+    octx.textAlign = "center";
+    octx.fillStyle = t.secondary;
+    octx.font = '700 22px "Space Mono", monospace';
+    octx.fillText("78°13'N · SVALBARD ARCTIC OATH", W / 2, 108);
+
+    octx.fillStyle = "#ffffff";
+    octx.font = '800 46px "Cinzel", serif';
+    octx.fillText("THE LAST POLAR BEAR", W / 2, 168);
+
+    // Cyan aura + Gold ring behind Grinch
+    const cx = W / 2, cy = 440, r = 190;
+    const aura = octx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 1.45);
+    aura.addColorStop(0, t.halo);
+    aura.addColorStop(1, "rgba(0,0,0,0)");
+    octx.fillStyle = aura;
+    octx.beginPath();
+    octx.arc(cx, cy, r * 1.45, 0, Math.PI * 2);
     octx.fill();
 
+    // Bear portrait
     if (logoImg.complete && logoImg.naturalWidth > 0) {
       octx.save();
       octx.beginPath();
-      octx.arc(cx, cy, rad, 0, Math.PI * 2);
-      octx.closePath();
+      octx.arc(cx, cy, r, 0, Math.PI * 2);
       octx.clip();
-      octx.drawImage(logoImg, cx - rad, cy - rad, rad * 2, rad * 2);
+      octx.drawImage(logoImg, cx - r, cy - r, r * 2, r * 2);
       octx.restore();
     }
-
-    octx.strokeStyle = t.accent;
+    octx.strokeStyle = t.primary;
     octx.lineWidth = 6;
     octx.beginPath();
-    octx.arc(cx, cy, rad + 2, 0, Math.PI * 2);
+    octx.arc(cx, cy, r + 3, 0, Math.PI * 2);
     octx.stroke();
 
-    // Handle
-    const handle = (oathNameInput.value || "@arctic_walker").trim();
-    octx.fillStyle = t.accent;
-    octx.font = '700 42px "Space Mono", monospace';
-    octx.fillText(handle, W / 2, 835);
+    // Callsign
+    const handle = (oathNameInput.value || "@ArcticWalker").trim();
+    octx.fillStyle = t.secondary;
+    octx.font = '700 40px "Space Mono", monospace';
+    octx.fillText(handle, W / 2, 725);
 
-    // Divider
-    octx.strokeStyle = "rgba(255,255,255,0.22)";
+    // Gold divider
+    octx.strokeStyle = t.primary;
     octx.lineWidth = 2;
     octx.beginPath();
-    octx.moveTo(W / 2 - 180, 875);
-    octx.lineTo(W / 2 + 180, 875);
+    octx.moveTo(W / 2 - 180, 765);
+    octx.lineTo(W / 2 + 180, 765);
     octx.stroke();
 
     // Motto
     const motto = oathMottoSelect.options[oathMottoSelect.selectedIndex].text;
-    octx.fillStyle = "#eef7ff";
-    octx.font = '600 38px "Cinzel", serif';
-    wrapCanvasText(octx, `"${motto}"`, W / 2, 955, W - 200, 56);
+    octx.fillStyle = "#f9f6ec";
+    octx.font = '700 36px "Cinzel", serif';
+    wrapCanvasText(octx, `"${motto}"`, W / 2, 835, W - 170, 52);
 
     // Footer seal
-    octx.fillStyle = t.secondary;
-    octx.font = '700 26px "Space Mono", monospace';
-    octx.fillText("$Grinch · LITERALLY NEW NIETZSCHEAN", W / 2, H - 105);
+    octx.fillStyle = t.primary;
+    octx.font = '700 24px "Space Mono", monospace';
+    octx.fillText("$Grinch · @grinchbearbnb", W / 2, H - 108);
+    octx.fillStyle = "rgba(255,255,255,0.6)";
+    octx.font = '400 18px "Space Mono", monospace';
+    octx.fillText("LITERALLY NEW NIETZSCHEAN", W / 2, H - 72);
   }
 
   oathNameInput.addEventListener("input", drawOathCard);
@@ -545,7 +489,7 @@
 
   document.getElementById("oath-download").addEventListener("click", () => {
     const a = document.createElement("a");
-    a.download = `grinch-arctic-oath-${(oathNameInput.value || "walker").replace(/[^a-z0-9]/gi, "")}.png`;
+    a.download = `grinch-oath-${(oathNameInput.value || "walker").replace(/[^a-z0-9]/gi, "")}.png`;
     a.href = oathCanvas.toDataURL("image/png");
     a.click();
     showToast(currentLang === "zh" ? "极地誓言海报已下载！" : "Arctic Oath PNG downloaded!");
@@ -553,11 +497,13 @@
 
   document.getElementById("oath-share-x").addEventListener("click", () => {
     const motto = oathMottoSelect.options[oathMottoSelect.selectedIndex].text;
-    const text = encodeURIComponent(`"${motto}"\n\nWalking into the blizzard with eyes peacefully closed. Literally new Nietzschean. ❄️🐻‍❄️\n\n$Grinch — The Last Polar Bear`);
+    const text = encodeURIComponent(
+      `"${motto}"\n\nWalking into the blizzard with eyes peacefully closed. Literally new Nietzschean. ❄️🐻‍❄️\n\n$Grinch — @grinchbearbnb\nhttps://x.com/grinchbearbnb`
+    );
     window.open(`https://x.com/intent/tweet?text=${text}`, "_blank", "noopener,noreferrer");
   });
 
-  // ==================== AMBIENT ARCTIC SNOW + AURORA CANVAS ====================
+  // ==================== AMBIENT GOLD AURORA + SPARKS CANVAS ====================
   const bgCanvas = document.getElementById("arctic-canvas");
   const ctx = bgCanvas.getContext("2d");
   let w, h;
@@ -570,14 +516,14 @@
   resizeBg();
   window.addEventListener("resize", resizeBg);
 
-  for (let i = 0; i < 85; i++) {
+  for (let i = 0; i < 80; i++) {
     flakes.push({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 2.1 + 0.5,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: Math.random() * 0.7 + 0.25,
-      gold: i % 9 === 0,
+      r: Math.random() * 2.1 + 0.6,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: Math.random() * 0.65 + 0.2,
+      cyan: i % 5 === 0,
       alpha: Math.random() * 0.55 + 0.2
     });
   }
@@ -587,14 +533,13 @@
     tTick += 0.008;
     ctx.clearRect(0, 0, w, h);
 
-    // Subtle drifting aurora ribbon at top
     const aur = ctx.createLinearGradient(0, 0, w, h * 0.45);
-    aur.addColorStop(0, "rgba(41, 227, 255, 0)");
-    aur.addColorStop(0.35 + Math.sin(tTick) * 0.08, "rgba(41, 227, 255, 0.055)");
-    aur.addColorStop(0.7, "rgba(245, 196, 81, 0.035)");
+    aur.addColorStop(0, "rgba(240, 185, 11, 0)");
+    aur.addColorStop(0.35 + Math.sin(tTick) * 0.08, "rgba(240, 185, 11, 0.075)");
+    aur.addColorStop(0.68, "rgba(252, 213, 53, 0.05)");
     aur.addColorStop(1, "rgba(41, 227, 255, 0)");
     ctx.fillStyle = aur;
-    ctx.fillRect(0, 0, w, h * 0.5);
+    ctx.fillRect(0, 0, w, h * 0.52);
 
     for (const f of flakes) {
       f.x += f.vx + Math.sin(tTick + f.y * 0.01) * 0.25;
@@ -605,18 +550,110 @@
 
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx.fillStyle = f.gold
-        ? `rgba(245, 196, 81, ${f.alpha})`
-        : `rgba(190, 240, 255, ${f.alpha})`;
+      ctx.fillStyle = f.cyan
+        ? `rgba(41, 227, 255, ${f.alpha * 0.75})`
+        : `rgba(252, 213, 53, ${f.alpha})`;
       ctx.fill();
     }
     requestAnimationFrame(animateArctic);
   }
   animateArctic();
 
+  // ==================== INTERACTIVE ADDITIVE GOLD/CYAN CURSOR CANVAS ====================
+  const isTouch = window.matchMedia("(pointer: coarse)").matches;
+  const cursorCanvas = document.getElementById("cursor-canvas");
+  if (!isTouch && cursorCanvas) {
+    const cctx = cursorCanvas.getContext("2d");
+    let cw, ch;
+    const resizeCursor = () => {
+      cw = cursorCanvas.width = window.innerWidth;
+      ch = cursorCanvas.height = window.innerHeight;
+    };
+    resizeCursor();
+    window.addEventListener("resize", resizeCursor);
+
+    const mouse = { x: -200, y: -200, tx: -200, ty: -200, active: false };
+    const sparks = [];
+    const ripples = [];
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.tx = e.clientX;
+      mouse.ty = e.clientY;
+      mouse.active = true;
+      if (Math.random() < 0.55) {
+        sparks.push({
+          x: e.clientX + (Math.random() - 0.5) * 10,
+          y: e.clientY + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: (Math.random() - 0.5) * 1.1 - 0.35,
+          life: 1,
+          r: Math.random() * 2.2 + 0.8,
+          cyan: Math.random() < 0.25
+        });
+      }
+    });
+
+    window.addEventListener("click", (e) => {
+      ripples.push({ x: e.clientX, y: e.clientY, r: 8, life: 1 });
+    });
+
+    function animateCursor() {
+      cctx.clearRect(0, 0, cw, ch);
+      if (mouse.active) {
+        mouse.x += (mouse.tx - mouse.x) * 0.22;
+        mouse.y += (mouse.ty - mouse.y) * 0.22;
+
+        // Soft golden ambient halo
+        const glow = cctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 54);
+        glow.addColorStop(0, "rgba(252, 213, 53, 0.22)");
+        glow.addColorStop(0.5, "rgba(240, 185, 11, 0.08)");
+        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+        cctx.fillStyle = glow;
+        cctx.beginPath();
+        cctx.arc(mouse.x, mouse.y, 54, 0, Math.PI * 2);
+        cctx.fill();
+
+        // Crisp thin gold ring
+        cctx.strokeStyle = "rgba(252, 213, 53, 0.45)";
+        cctx.lineWidth = 1.2;
+        cctx.beginPath();
+        cctx.arc(mouse.x, mouse.y, 16, 0, Math.PI * 2);
+        cctx.stroke();
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= 0.03;
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        cctx.beginPath();
+        cctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        cctx.fillStyle = s.cyan
+          ? `rgba(41, 227, 255, ${s.life * 0.8})`
+          : `rgba(252, 213, 53, ${s.life * 0.85})`;
+        cctx.fill();
+      }
+
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += 3.2;
+        rp.life -= 0.035;
+        if (rp.life <= 0) { ripples.splice(i, 1); continue; }
+        cctx.strokeStyle = `rgba(252, 213, 53, ${rp.life * 0.65})`;
+        cctx.lineWidth = 1.6;
+        cctx.beginPath();
+        cctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        cctx.stroke();
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+  }
+
   // ==================== INIT ====================
+  applyChain(activeChain);
   applyLanguage("en");
-  updateMosaicOnScroll();
   drawOathCard();
   loadDexScreener();
 })();
