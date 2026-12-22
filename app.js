@@ -37,7 +37,8 @@
       cta_buy: "Acquire $Grinch",
       cta_chart: "Live Chart",
       cta_x: "𝕏 @grinchbearbnb",
-      emblem_sub: "Electric Cyan Aura · Golden Conviction",
+      emblem_sub: "Move Cursor to Tilt · Click to Spin 3D",
+      c3d_hint: "DRAG TO ORBIT · CLICK FRAME TO INSPECT",
       stat_price: "PRICE (USD)",
       stat_mcap: "MARKET CAP",
       stat_vol: "24H VOLUME",
@@ -115,7 +116,8 @@
       cta_buy: "立即购买 $Grinch",
       cta_chart: "实时K线",
       cta_x: "𝕏 @grinchbearbnb",
-      emblem_sub: "电光青灵气 · 黄金信念",
+      emblem_sub: "移动鼠标倾斜 · 点击加速 3D 旋转",
+      c3d_hint: "拖动旋转 3D 轨道 · 点击画作高清预览",
       stat_price: "实时价格 (USD)",
       stat_mcap: "总市值",
       stat_vol: "24小时成交量",
@@ -250,6 +252,7 @@
     document.querySelector(".lang-en").classList.toggle("active", lang === "en");
     document.querySelector(".lang-zh").classList.toggle("active", lang === "zh");
     buildMarquee();
+    if (typeof build3DCarousel === 'function') build3DCarousel();
   }
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
@@ -649,6 +652,436 @@
       requestAnimationFrame(animateCursor);
     }
     animateCursor();
+  }
+
+
+  // ==================== v3: 3D ORBITAL RING GALLERY CAROUSEL ====================
+  const c3dStage = document.getElementById("carousel-3d-stage");
+  const c3dRing = document.getElementById("carousel-3d-ring");
+  let c3dAngle = 0;
+  let c3dTargetAngle = 0;
+  let c3dAutoSpeed = 0.22;
+  let c3dPaused = false;
+  let c3dDragging = false;
+  let c3dDragMoved = false;
+  let c3dStartX = 0;
+  let c3dStartAngle = 0;
+
+  function getCarouselRadius() {
+    return window.innerWidth <= 640 ? 255 : (window.innerWidth <= 1024 ? 360 : 455);
+  }
+
+  function build3DCarousel() {
+    if (!c3dRing) return;
+    c3dRing.innerHTML = "";
+    const count = GALLERY_ITEMS.length;
+    const step = 360 / count;
+    const radius = getCarouselRadius();
+
+    GALLERY_ITEMS.forEach((item, idx) => {
+      const panel = document.createElement("div");
+      panel.className = "c3d-panel";
+      panel.style.transform = `rotateY(${idx * step}deg) translateZ(${radius}px)`;
+      panel.innerHTML = `
+        <img src="${item.src}" alt="${item.en}" loading="eager" />
+        <div class="c3d-cap">
+          <span class="c3d-num">${item.num}</span>
+          <span>${currentLang === "zh" ? item.zh : item.en}</span>
+        </div>
+      `;
+      panel.addEventListener("click", () => {
+        if (!c3dDragMoved) openLightbox(idx);
+      });
+      c3dRing.appendChild(panel);
+    });
+  }
+
+  if (c3dStage && c3dRing) {
+    build3DCarousel();
+    window.addEventListener("resize", build3DCarousel);
+
+    c3dStage.addEventListener("mouseenter", () => { c3dPaused = true; });
+    c3dStage.addEventListener("mouseleave", () => { c3dPaused = false; c3dDragging = false; });
+
+    const onDown = (clientX) => {
+      c3dDragging = true;
+      c3dDragMoved = false;
+      c3dStartX = clientX;
+      c3dStartAngle = c3dTargetAngle;
+    };
+    const onMove = (clientX) => {
+      if (!c3dDragging) return;
+      const dx = clientX - c3dStartX;
+      if (Math.abs(dx) > 6) c3dDragMoved = true;
+      c3dTargetAngle = c3dStartAngle + dx * 0.35;
+    };
+    const onUp = () => { c3dDragging = false; };
+
+    c3dStage.addEventListener("mousedown", (e) => onDown(e.clientX));
+    window.addEventListener("mousemove", (e) => onMove(e.clientX));
+    window.addEventListener("mouseup", onUp);
+
+    c3dStage.addEventListener("touchstart", (e) => onDown(e.touches[0].clientX), { passive: true });
+    c3dStage.addEventListener("touchmove", (e) => onMove(e.touches[0].clientX), { passive: true });
+    c3dStage.addEventListener("touchend", onUp);
+
+    const prevBtn = document.getElementById("c3d-prev");
+    const nextBtn = document.getElementById("c3d-next");
+    if (prevBtn) prevBtn.addEventListener("click", () => { c3dTargetAngle += 36; });
+    if (nextBtn) nextBtn.addEventListener("click", () => { c3dTargetAngle -= 36; });
+
+    function animate3DCarousel() {
+      if (!c3dPaused && !c3dDragging) {
+        c3dTargetAngle -= c3dAutoSpeed;
+      }
+      c3dAngle += (c3dTargetAngle - c3dAngle) * 0.1;
+      c3dRing.style.transform = `rotateX(-4deg) rotateY(${c3dAngle}deg)`;
+      requestAnimationFrame(animate3DCarousel);
+    }
+    animate3DCarousel();
+  }
+
+  // ==================== v3: 3D PERSPECTIVE TILT + GOLD GLARE CARDS ====================
+  if (!window.matchMedia("(pointer: coarse)").matches) {
+    document.querySelectorAll(".tilt-3d").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        const rotY = (px - 0.5) * 9;
+        const rotX = (0.5 - py) * 7;
+        card.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(4px)`;
+        card.style.setProperty("--glare-x", `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty("--glare-y", `${(py * 100).toFixed(1)}%`);
+        card.style.setProperty("--glare-o", "1");
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+        card.style.setProperty("--glare-o", "0");
+      });
+    });
+  }
+
+  // ==================== v3: REAL-TIME THREE.JS WEBGL 3D STAGE ====================
+  let threeInited = false;
+  function initThreeJS() {
+    if (threeInited || !window.THREE) return;
+    threeInited = true;
+    const THREE = window.THREE;
+
+    // --- A) Full-Viewport Ambient 3D Space (#webgl-bg) ---
+    const bgEl = document.getElementById("webgl-bg");
+    if (bgEl) {
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas: bgEl, alpha: true, antialias: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 200);
+        camera.position.set(0, 0, 28);
+
+        // Lighting: warm gold key + electric cyan rim
+        scene.add(new THREE.AmbientLight(0xfff1cc, 0.65));
+        const goldLight = new THREE.DirectionalLight(0xfcd535, 2.4);
+        goldLight.position.set(12, 16, 18);
+        scene.add(goldLight);
+        const cyanLight = new THREE.PointLight(0x29e3ff, 2.2, 65);
+        cyanLight.position.set(-14, -8, 12);
+        scene.add(cyanLight);
+        const goldPoint = new THREE.PointLight(0xf0b90b, 2.0, 65);
+        goldPoint.position.set(14, 6, 10);
+        scene.add(goldPoint);
+
+        // 560 3D floating gold & cyan star particles
+        const pCount = 560;
+        const pPos = new Float32Array(pCount * 3);
+        const pCol = new Float32Array(pCount * 3);
+        const cGold1 = new THREE.Color(0xfcd535);
+        const cGold2 = new THREE.Color(0xf0b90b);
+        const cCyan = new THREE.Color(0x29e3ff);
+
+        for (let i = 0; i < pCount; i++) {
+          pPos[i * 3] = (Math.random() - 0.5) * 68;
+          pPos[i * 3 + 1] = (Math.random() - 0.5) * 52;
+          pPos[i * 3 + 2] = (Math.random() - 0.5) * 44 - 4;
+          const col = i % 4 === 0 ? cCyan : (i % 2 === 0 ? cGold1 : cGold2);
+          pCol[i * 3] = col.r;
+          pCol[i * 3 + 1] = col.g;
+          pCol[i * 3 + 2] = col.b;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+        pGeo.setAttribute("color", new THREE.BufferAttribute(pCol, 3));
+        const pMat = new THREE.PointsMaterial({ size: 0.22, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending });
+        const points = new THREE.Points(pGeo, pMat);
+        scene.add(points);
+
+        // 14 Faceted 3D Metallic Gold & Glowing Cyan Crystals
+        const crystals = [];
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xf0b90b,
+          emissive: 0x3b2700,
+          metalness: 0.9,
+          roughness: 0.18,
+          flatShading: true
+        });
+        const cyanMat = new THREE.MeshStandardMaterial({
+          color: 0x29e3ff,
+          emissive: 0x093b4a,
+          metalness: 0.45,
+          roughness: 0.15,
+          transparent: true,
+          opacity: 0.78,
+          flatShading: true
+        });
+        const wireGold = new THREE.MeshBasicMaterial({ color: 0xffe680, wireframe: true, transparent: true, opacity: 0.35 });
+        const wireCyan = new THREE.MeshBasicMaterial({ color: 0x9bf3ff, wireframe: true, transparent: true, opacity: 0.4 });
+
+        for (let i = 0; i < 14; i++) {
+          const isCyan = i % 3 === 0;
+          const size = 0.75 + Math.random() * 1.15;
+          const geo = i % 2 === 0 ? new THREE.OctahedronGeometry(size, 0) : new THREE.IcosahedronGeometry(size, 0);
+          const mesh = new THREE.Mesh(geo, isCyan ? cyanMat : goldMat);
+          const wire = new THREE.Mesh(geo, isCyan ? wireCyan : wireGold);
+          wire.scale.setScalar(1.06);
+          mesh.add(wire);
+
+          // Distribute toward left/right framing corridors so center copy stays crisp
+          const side = i % 2 === 0 ? -1 : 1;
+          mesh.position.set(
+            side * (9 + Math.random() * 15),
+            (Math.random() - 0.5) * 28,
+            (Math.random() - 0.5) * 26 - 6
+          );
+          mesh.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+          scene.add(mesh);
+          crystals.push({
+            mesh,
+            rx: (Math.random() - 0.5) * 0.012,
+            ry: (Math.random() - 0.5) * 0.015,
+            baseY: mesh.position.y,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        let targetMouseX = 0, targetMouseY = 0;
+        window.addEventListener("mousemove", (e) => {
+          targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        window.addEventListener("resize", () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        let tick = 0;
+        function animateBg3D() {
+          tick += 0.008;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollPct = Math.min(1, window.scrollY / maxScroll);
+
+          // Scroll-driven 3D camera glide + mouse parallax
+          const targetZ = 28 - scrollPct * 16;
+          const targetX = targetMouseX * 2.2;
+          const targetY = -targetMouseY * 1.4 - scrollPct * 2.5;
+          camera.position.z += (targetZ - camera.position.z) * 0.06;
+          camera.position.x += (targetX - camera.position.x) * 0.05;
+          camera.position.y += (targetY - camera.position.y) * 0.05;
+          camera.lookAt(0, -scrollPct * 2.0, -6);
+
+          points.rotation.y = tick * 0.14;
+          points.rotation.x = Math.sin(tick * 0.3) * 0.06;
+
+          for (const c of crystals) {
+            c.mesh.rotation.x += c.rx;
+            c.mesh.rotation.y += c.ry;
+            c.mesh.position.y = c.baseY + Math.sin(tick * 1.4 + c.phase) * 0.9;
+          }
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(animateBg3D);
+        }
+        animateBg3D();
+      } catch (e) {
+        console.warn("WebGL BG fallback:", e);
+      }
+    }
+
+    // --- B) Interactive 3D Hero Medallion / Coin Totem (#hero-3d-canvas) ---
+    const heroCanvas = document.getElementById("hero-3d-canvas");
+    const heroStage = document.getElementById("hero-3d-stage");
+    const heroCard = document.getElementById("hero-3d-card");
+    if (heroCanvas && heroStage) {
+      try {
+        const w = heroStage.clientWidth || 360;
+        const h = heroStage.clientHeight || 290;
+        const hRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+        hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        hRenderer.setSize(w, h, false);
+        if ("outputColorSpace" in hRenderer && THREE.SRGBColorSpace) {
+          hRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        }
+
+        const hScene = new THREE.Scene();
+        const hCam = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+        hCam.position.set(0, 0, 8.2);
+
+        hScene.add(new THREE.AmbientLight(0xffffff, 1.05));
+        const keyLight = new THREE.DirectionalLight(0xffe27a, 2.4);
+        keyLight.position.set(5, 6, 8);
+        hScene.add(keyLight);
+        const rimCyan = new THREE.PointLight(0x29e3ff, 2.8, 25);
+        rimCyan.position.set(-5, -2, 4);
+        hScene.add(rimCyan);
+        const rimGold = new THREE.PointLight(0xf0b90b, 2.4, 25);
+        rimGold.position.set(5, 2, -4);
+        hScene.add(rimGold);
+
+        const totemGroup = new THREE.Group();
+        hScene.add(totemGroup);
+
+        // Metallic BNB-Gold Beveled Coin Body
+        const coinGeo = new THREE.CylinderGeometry(1.98, 1.98, 0.34, 64);
+        coinGeo.rotateX(Math.PI / 2);
+        const coinMat = new THREE.MeshStandardMaterial({
+          color: 0xf0b90b,
+          emissive: 0x3b2600,
+          metalness: 0.92,
+          roughness: 0.16
+        });
+        const coinMesh = new THREE.Mesh(coinGeo, coinMat);
+        totemGroup.add(coinMesh);
+
+        // Outer beveled gold rim ring
+        const bezelGeo = new THREE.TorusGeometry(1.98, 0.11, 20, 64);
+        const bezelMat = new THREE.MeshStandardMaterial({
+          color: 0xfcd535,
+          emissive: 0x4d3300,
+          metalness: 0.95,
+          roughness: 0.14
+        });
+        totemGroup.add(new THREE.Mesh(bezelGeo, bezelMat));
+
+        // Textured Front & Back Grinch Faces (./logo.png)
+        const texLoader = new THREE.TextureLoader();
+        const bearTex = texLoader.load("./logo.png", () => {
+          heroStage.classList.add("webgl-active");
+        });
+        if (THREE.SRGBColorSpace) bearTex.colorSpace = THREE.SRGBColorSpace;
+
+        const faceMat = new THREE.MeshStandardMaterial({
+          map: bearTex,
+          metalness: 0.12,
+          roughness: 0.32
+        });
+        const frontFace = new THREE.Mesh(new THREE.CircleGeometry(1.86, 64), faceMat);
+        frontFace.position.z = 0.18;
+        totemGroup.add(frontFace);
+
+        const backFace = new THREE.Mesh(new THREE.CircleGeometry(1.86, 64), faceMat);
+        backFace.position.z = -0.18;
+        backFace.rotation.y = Math.PI;
+        totemGroup.add(backFace);
+
+        // Two Counter-Rotating Glowing 3D Torus Orbital Rings
+        const ringGold = new THREE.Mesh(
+          new THREE.TorusGeometry(2.58, 0.048, 16, 96),
+          new THREE.MeshStandardMaterial({
+            color: 0xfcd535,
+            emissive: 0xf0b90b,
+            emissiveIntensity: 0.75,
+            metalness: 0.9,
+            roughness: 0.15
+          })
+        );
+        ringGold.rotation.x = 0.55;
+        ringGold.rotation.y = 0.3;
+        hScene.add(ringGold);
+
+        const ringCyan = new THREE.Mesh(
+          new THREE.TorusGeometry(2.34, 0.036, 16, 96),
+          new THREE.MeshStandardMaterial({
+            color: 0x29e3ff,
+            emissive: 0x29e3ff,
+            emissiveIntensity: 0.9,
+            metalness: 0.4,
+            roughness: 0.2
+          })
+        );
+        ringCyan.rotation.x = -0.65;
+        ringCyan.rotation.y = -0.4;
+        hScene.add(ringCyan);
+
+        // 24 Orbiting 3D Golden & Cyan Sparks
+        const sparkGroup = new THREE.Group();
+        hScene.add(sparkGroup);
+        const sGeo = new THREE.OctahedronGeometry(0.065, 0);
+        const sGoldMat = new THREE.MeshBasicMaterial({ color: 0xffe678 });
+        const sCyanMat = new THREE.MeshBasicMaterial({ color: 0x29e3ff });
+        for (let i = 0; i < 24; i++) {
+          const sp = new THREE.Mesh(sGeo, i % 3 === 0 ? sCyanMat : sGoldMat);
+          const ang = (i / 24) * Math.PI * 2;
+          const rad = 2.65 + (i % 3) * 0.28;
+          sp.position.set(Math.cos(ang) * rad, (Math.random() - 0.5) * 2.2, Math.sin(ang) * rad);
+          sparkGroup.add(sp);
+        }
+
+        // Interactive hover tilt + click spin boost
+        let hoverX = 0, hoverY = 0;
+        let spinBoost = 0;
+        if (heroCard) {
+          heroCard.addEventListener("mousemove", (e) => {
+            const r = heroCard.getBoundingClientRect();
+            hoverX = ((e.clientX - r.left) / r.width - 0.5) * 1.1;
+            hoverY = ((e.clientY - r.top) / r.height - 0.5) * 0.9;
+          });
+          heroCard.addEventListener("mouseleave", () => { hoverX = 0; hoverY = 0; });
+          heroCard.addEventListener("click", () => { spinBoost = Math.min(0.28, spinBoost + 0.14); });
+        }
+
+        window.addEventListener("resize", () => {
+          const nw = heroStage.clientWidth || 360;
+          const nh = heroStage.clientHeight || 290;
+          hCam.aspect = nw / nh;
+          hCam.updateProjectionMatrix();
+          hRenderer.setSize(nw, nh, false);
+        });
+
+        let ht = 0;
+        function animateHero3D() {
+          ht += 0.015;
+          spinBoost *= 0.96;
+
+          totemGroup.rotation.y += 0.012 + spinBoost;
+          totemGroup.rotation.x += (hoverY * 0.45 + Math.sin(ht * 0.8) * 0.08 - totemGroup.rotation.x) * 0.08;
+          totemGroup.rotation.z += (-hoverX * 0.25 - totemGroup.rotation.z) * 0.08;
+          totemGroup.position.y = Math.sin(ht * 1.3) * 0.14;
+
+          ringGold.rotation.z += 0.014 + spinBoost * 0.5;
+          ringGold.rotation.y += 0.008;
+          ringCyan.rotation.z -= 0.018 + spinBoost * 0.6;
+          ringCyan.rotation.x -= 0.006;
+
+          sparkGroup.rotation.y -= 0.01 + spinBoost * 0.4;
+          sparkGroup.rotation.x = Math.sin(ht * 0.6) * 0.18;
+
+          hRenderer.render(hScene, hCam);
+          requestAnimationFrame(animateHero3D);
+        }
+        animateHero3D();
+      } catch (e) {
+        console.warn("Hero 3D fallback:", e);
+      }
+    }
+  }
+
+  if (window.THREE) {
+    initThreeJS();
+  } else {
+    window.addEventListener("three-ready", initThreeJS, { once: true });
   }
 
   // ==================== INIT ====================

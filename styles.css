@@ -1291,3 +1291,187 @@ button { font-family: inherit; cursor: pointer; }
   .hero-ctas .btn-lg { width: 100%; }
   .bottom-ca-console { padding: 18px; }
 }
+
+
+/* ==================== v3 3D ANIMATIONS & WEBGL STAGE ==================== */
+#webgl-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Real-Time 3D Hero Medallion Stage */
+.hero-3d-card {
+  padding: 22px 20px 22px;
+  cursor: pointer;
+  user-select: none;
+}
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+#hero-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.emblem-fallback {
+  position: absolute;
+  margin-bottom: 0;
+  transition: opacity 0.35s ease;
+}
+.hero-3d-stage.webgl-active .emblem-fallback {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Interactive 3D Orbital Ring Gallery Carousel */
+.carousel-3d-wrap {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto 44px;
+  padding: 10px 18px 0;
+}
+.carousel-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  perspective: 1400px;
+  perspective-origin: 50% 46%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.carousel-3d-stage:active { cursor: grabbing; }
+
+.carousel-3d-ring {
+  position: relative;
+  width: 260px;
+  height: 186px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.c3d-panel {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--border-gold-strong);
+  background: #0a0c12;
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.78),
+    0 0 24px rgba(240, 185, 11, 0.28);
+  backface-visibility: visible;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.c3d-panel:hover {
+  border-color: #fff0a8;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.85),
+    0 0 34px rgba(252, 213, 53, 0.55);
+}
+.c3d-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.c3d-panel .c3d-cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 10px 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(180deg, transparent, rgba(6, 7, 10, 0.92) 72%);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fff;
+  pointer-events: none;
+}
+.c3d-panel .c3d-num {
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffe270, #f0b90b);
+  color: #090b10;
+  flex-shrink: 0;
+}
+
+.carousel-3d-floor {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 86%);
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(240, 185, 11, 0.28), rgba(41, 227, 255, 0.08) 48%, transparent 72%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.carousel-3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.carousel-btn {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+.carousel-3d-hint {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+/* Interactive 3D Perspective Tilt + Specular Gold Glare Cards */
+.tilt-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.tilt-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-o, 0);
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 232, 138, 0.22),
+    rgba(240, 185, 11, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.25s ease;
+  z-index: 4;
+}
+
+@media (max-width: 640px) {
+  .hero-3d-stage { height: 240px; }
+  .carousel-3d-stage { height: 280px; perspective: 950px; }
+  .carousel-3d-ring { width: 196px; height: 142px; }
+  .carousel-3d-hint { display: none; }
+}

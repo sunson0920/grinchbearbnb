@@ -16,9 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
+  <!-- Ambient Real-Time Three.js 3D Space -->
+  <canvas id="webgl-bg" aria-hidden="true"></canvas>
   <!-- Ambient Gold Aurora + Frost Sparks Canvas -->
   <canvas id="arctic-canvas" aria-hidden="true"></canvas>
 
@@ -152,16 +154,17 @@
             </div>
           </div>
 
-          <!-- Orbital Grinch Emblem Card (Cyan Aura Bear inside Gold Rings) -->
-          <div class="hero-emblem-card">
+          <!-- Real-Time Three.js 3D Hero Medallion Card -->
+          <div class="hero-emblem-card hero-3d-card" id="hero-3d-card">
             <div class="emblem-gold-glow"></div>
             <div class="emblem-cyan-halo"></div>
-            <div class="emblem-ring ring-outer"></div>
-            <div class="emblem-ring ring-inner"></div>
-            <img src="./logo.webp" alt="Grinch Polar Bear Emblem" class="emblem-img" />
+            <div class="hero-3d-stage" id="hero-3d-stage" title="Click to boost 3D spin">
+              <canvas id="hero-3d-canvas" aria-label="Interactive 3D Rotating Grinch BNB Gold Medallion"></canvas>
+              <img src="./logo.webp" alt="Grinch Polar Bear Emblem" class="emblem-img emblem-fallback" id="emblem-fallback" />
+            </div>
             <div class="emblem-caption">
-              <span class="emblem-tag">SUBJECT #01 · GRINCH</span>
-              <span class="emblem-sub" data-i18n="emblem_sub">Electric Cyan Aura · Golden Conviction</span>
+              <span class="emblem-tag">SUBJECT #01 · 3D GOLD TOTEM</span>
+              <span class="emblem-sub" data-i18n="emblem_sub">Move Cursor to Tilt · Click to Spin 3D</span>
             </div>
           </div>
         </div>
@@ -210,7 +213,7 @@
         </div>
 
         <!-- Chapter I -->
-        <article class="chapter-card chapter-one reveal">
+        <article class="chapter-card chapter-one reveal tilt-3d">
           <div class="chapter-media">
             <img src="./05_reindeer_hunter.jpg" alt="Grinch sprinting across Svalbard tundra" loading="lazy" />
             <span class="chapter-num-badge">I · 壹</span>
@@ -233,7 +236,7 @@
         </article>
 
         <!-- Chapter II -->
-        <article class="chapter-card chapter-two reveal">
+        <article class="chapter-card chapter-two reveal tilt-3d">
           <div class="chapter-body">
             <div class="chapter-meta">
               <span class="chapter-tag" data-i18n="ch2_tag">DISNEY · NETFLIX · BBC FILMMAKER</span>
@@ -256,7 +259,7 @@
         </article>
 
         <!-- Chapter III -->
-        <article class="chapter-card chapter-three reveal">
+        <article class="chapter-card chapter-three reveal tilt-3d">
           <div class="chapter-media wide-media">
             <img src="./01_nietzsche_walk.jpg" alt="Lone glowing polar bear walking toward distant icy peaks" loading="lazy" />
             <span class="chapter-num-badge">III · 叁</span>
@@ -300,6 +303,19 @@
         </div>
       </div>
 
+      <!-- Interactive 3D Orbital Ring Gallery Carousel -->
+      <div class="carousel-3d-wrap">
+        <div class="carousel-3d-stage" id="carousel-3d-stage" aria-label="3D Orbital Gallery Carousel">
+          <div class="carousel-3d-ring" id="carousel-3d-ring"></div>
+          <div class="carousel-3d-floor" aria-hidden="true"></div>
+        </div>
+        <div class="carousel-3d-controls">
+          <button type="button" class="btn-gold-outline carousel-btn" id="c3d-prev" aria-label="Rotate Left">‹ Prev 3D</button>
+          <span class="carousel-3d-hint" data-i18n="c3d_hint">DRAG TO ORBIT · CLICK FRAME TO INSPECT</span>
+          <button type="button" class="btn-gold-outline carousel-btn" id="c3d-next" aria-label="Rotate Right">Next 3D ›</button>
+        </div>
+      </div>
+
       <!-- Row 1: Slides Smoothly Left -->
       <div class="marquee-row" aria-label="Gallery Row 1">
         <div class="marquee-track track-left" id="marquee-row-1"></div>
@@ -328,14 +344,14 @@
         </div>
 
         <div class="x-layout">
-          <div class="x-embed-card">
+          <div class="x-embed-card tilt-3d">
             <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
               <p lang="en" dir="ltr">Literally new nietzschean</p>&mdash; @nonanon124
               <a href="https://x.com/nonanon124/status/2135337921368518715">View Origin Post on X</a>
             </blockquote>
           </div>
 
-          <div class="x-sources-card">
+          <div class="x-sources-card tilt-3d">
             <div class="official-x-banner">
               <div class="official-x-top">
                 <span class="official-x-badge">OFFICIAL COMMUNITY</span>
@@ -400,7 +416,7 @@
           <p class="section-sub" data-i18n="oath_sub">Enter your handle, choose your Nietzschean motto, and mint a high-resolution $Grinch poster card to download or share on X.</p>
         </div>
 
-        <div class="oath-studio">
+        <div class="oath-studio tilt-3d">
           <div class="oath-controls">
             <div class="field-group">
               <label for="oath-name" data-i18n="oath_label_name">YOUR CALLSIGN / X HANDLE</label>
@@ -458,22 +474,22 @@
         </div>
 
         <div class="steps-grid">
-          <div class="step-card reveal">
+          <div class="step-card reveal tilt-3d">
             <span class="step-num">01</span>
             <h3 data-i18n="step1_title">Prepare Your Wallet</h3>
             <p><span data-i18n="step1_desc">Install</span> <strong class="js-wallet-name">MetaMask / Trust / OKX Wallet</strong> <span data-i18n="step1_desc2">and secure your recovery phrase offline.</span></p>
           </div>
-          <div class="step-card reveal">
+          <div class="step-card reveal tilt-3d">
             <span class="step-num">02</span>
             <h3 data-i18n="step2_title">Fund With Native Gas</h3>
             <p><span data-i18n="step2_desc">Load your wallet with</span> <strong class="js-native-symbol">BNB</strong> <span data-i18n="step2_desc2">on the</span> <strong class="js-chain-full">BSC</strong> <span data-i18n="step2_desc3">network.</span></p>
           </div>
-          <div class="step-card reveal">
+          <div class="step-card reveal tilt-3d">
             <span class="step-num">03</span>
             <h3 data-i18n="step3_title">Swap On DEX</h3>
             <p><span data-i18n="step3_desc">Open</span> <strong class="js-dex-name">PancakeSwap</strong>, <span data-i18n="step3_desc2">paste the official CA below, and swap for</span> <strong>$Grinch</strong>.</p>
           </div>
-          <div class="step-card reveal">
+          <div class="step-card reveal tilt-3d">
             <span class="step-num">04</span>
             <h3 data-i18n="step4_title">Walk Into The Blizzard</h3>
             <p data-i18n="step4_desc">Close your eyes, ignore the noise, and hold with sovereign Nietzschean calm.</p>
@@ -545,8 +561,13 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="config.js?v=3"></script>
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
+    window.THREE = THREE;
+    window.dispatchEvent(new Event("three-ready"));
+  </script>
+  <script src="app.js?v=3"></script>
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
