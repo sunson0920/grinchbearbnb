@@ -37,7 +37,11 @@
       cta_buy: "Acquire $Grinch",
       cta_chart: "Live Chart",
       cta_x: "𝕏 @grinchbearbnb",
-      emblem_sub: "Move Cursor to Tilt · Click to Spin 3D",
+      emblem_sub: "Drag 360° · Click Bear to Roar",
+      bear_walk: "Walk",
+      bear_idle: "Idle",
+      bear_roar: "Roar",
+      bear_reset: "Reset 360°",
       c3d_hint: "DRAG TO ORBIT · CLICK FRAME TO INSPECT",
       stat_price: "PRICE (USD)",
       stat_mcap: "MARKET CAP",
@@ -116,7 +120,11 @@
       cta_buy: "立即购买 $Grinch",
       cta_chart: "实时K线",
       cta_x: "𝕏 @grinchbearbnb",
-      emblem_sub: "移动鼠标倾斜 · 点击加速 3D 旋转",
+      emblem_sub: "拖动 360° 旋转 · 点击北极熊咆哮",
+      bear_walk: "行走",
+      bear_idle: "待机",
+      bear_roar: "咆哮",
+      bear_reset: "重置视角",
       c3d_hint: "拖动旋转 3D 轨道 · 点击画作高清预览",
       stat_price: "实时价格 (USD)",
       stat_mcap: "总市值",
@@ -253,6 +261,7 @@
     document.querySelector(".lang-zh").classList.toggle("active", lang === "zh");
     buildMarquee();
     if (typeof build3DCarousel === 'function') build3DCarousel();
+    if (window.__GRINCH_BEAR_3D && window.__GRINCH_BEAR_3D.syncLabels) window.__GRINCH_BEAR_3D.syncLabels();
   }
 
   document.getElementById("lang-toggle").addEventListener("click", () => {
@@ -910,170 +919,863 @@
       }
     }
 
-    // --- B) Interactive 3D Hero Medallion / Coin Totem (#hero-3d-canvas) ---
+    // --- B) Interactive Sculpted 3D Polar Bear ("Grinch") Character (#hero-3d-canvas) ---
     const heroCanvas = document.getElementById("hero-3d-canvas");
     const heroStage = document.getElementById("hero-3d-stage");
-    const heroCard = document.getElementById("hero-3d-card");
+    const heroSection = document.getElementById("hero");
     if (heroCanvas && heroStage) {
       try {
-        const w = heroStage.clientWidth || 360;
-        const h = heroStage.clientHeight || 290;
-        const hRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+        const w = heroStage.clientWidth || 440;
+        const h = heroStage.clientHeight || 450;
+        const hRenderer = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true, powerPreference: "high-performance" });
         hRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         hRenderer.setSize(w, h, false);
         if ("outputColorSpace" in hRenderer && THREE.SRGBColorSpace) {
           hRenderer.outputColorSpace = THREE.SRGBColorSpace;
         }
+        if ("toneMapping" in hRenderer && THREE.ACESFilmicToneMapping) {
+          hRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+          hRenderer.toneMappingExposure = 1.08;
+        }
 
         const hScene = new THREE.Scene();
-        const hCam = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-        hCam.position.set(0, 0, 8.2);
+        const hCam = new THREE.PerspectiveCamera(35, w / h, 0.1, 100);
 
-        hScene.add(new THREE.AmbientLight(0xffffff, 1.05));
-        const keyLight = new THREE.DirectionalLight(0xffe27a, 2.4);
-        keyLight.position.set(5, 6, 8);
-        hScene.add(keyLight);
-        const rimCyan = new THREE.PointLight(0x29e3ff, 2.8, 25);
-        rimCyan.position.set(-5, -2, 4);
-        hScene.add(rimCyan);
-        const rimGold = new THREE.PointLight(0xf0b90b, 2.4, 25);
-        rimGold.position.set(5, 2, -4);
-        hScene.add(rimGold);
+        // Studio Arctic + BNB-Gold Lighting (rich 3D volume, never flat white)
+        const hemiLight = new THREE.HemisphereLight(0xdcf2ff, 0x16263d, 0.92);
+        hScene.add(hemiLight);
 
-        const totemGroup = new THREE.Group();
-        hScene.add(totemGroup);
+        const keyGoldLight = new THREE.DirectionalLight(0xffe184, 2.35);
+        keyGoldLight.position.set(5.5, 7.2, 6.2);
+        hScene.add(keyGoldLight);
 
-        // Metallic BNB-Gold Beveled Coin Body
-        const coinGeo = new THREE.CylinderGeometry(1.98, 1.98, 0.34, 64);
-        coinGeo.rotateX(Math.PI / 2);
-        const coinMat = new THREE.MeshStandardMaterial({
+        const rimCyanLight = new THREE.DirectionalLight(0x29e3ff, 3.1);
+        rimCyanLight.position.set(-6.2, 4.2, -3.5);
+        hScene.add(rimCyanLight);
+        const glacierGlow = new THREE.PointLight(0x29e3ff, 2.6, 12);
+        glacierGlow.position.set(0, -1.2, 1.4);
+        hScene.add(glacierGlow);
+
+        const fillSoft = new THREE.DirectionalLight(0xbcdfff, 0.65);
+        fillSoft.position.set(-3.5, 2.0, 5.5);
+        hScene.add(fillSoft);
+
+        const bounceGold = new THREE.PointLight(0xf0b90b, 2.1, 16);
+        bounceGold.position.set(2.4, -0.35, 3.2);
+        hScene.add(bounceGold);
+
+        const roarFlashLight = new THREE.PointLight(0xfcd535, 0, 14);
+        roarFlashLight.position.set(0, 1.8, 1.6);
+        hScene.add(roarFlashLight);
+
+        // Shared Premium Materials
+        const furMat = new THREE.MeshPhysicalMaterial({
+          color: 0xf4f7fb,
+          roughness: 0.72,
+          metalness: 0.02,
+          sheen: 0.68,
+          sheenColor: new THREE.Color(0xcceeff),
+          sheenRoughness: 0.56
+        });
+        const furRuffMat = new THREE.MeshPhysicalMaterial({
+          color: 0xf8fbff,
+          roughness: 0.76,
+          metalness: 0.01,
+          sheen: 0.75,
+          sheenColor: new THREE.Color(0xdcf4ff),
+          sheenRoughness: 0.52
+        });
+        const innerEarMat = new THREE.MeshStandardMaterial({
+          color: 0xdcc5b4,
+          roughness: 0.82,
+          metalness: 0.02
+        });
+        const obsidianMat = new THREE.MeshPhysicalMaterial({
+          color: 0x0b0e15,
+          roughness: 0.14,
+          metalness: 0.15,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1
+        });
+        const pawPadMat = new THREE.MeshStandardMaterial({
+          color: 0x1a1f2b,
+          roughness: 0.65,
+          metalness: 0.08
+        });
+        const clawMat = new THREE.MeshStandardMaterial({
+          color: 0x2a2620,
+          emissive: 0x2b1d00,
+          metalness: 0.65,
+          roughness: 0.25
+        });
+        const bnbGoldMat = new THREE.MeshStandardMaterial({
           color: 0xf0b90b,
-          emissive: 0x3b2600,
-          metalness: 0.92,
+          emissive: 0x4a2f00,
+          emissiveIntensity: 0.55,
+          metalness: 0.94,
           roughness: 0.16
         });
-        const coinMesh = new THREE.Mesh(coinGeo, coinMat);
-        totemGroup.add(coinMesh);
-
-        // Outer beveled gold rim ring
-        const bezelGeo = new THREE.TorusGeometry(1.98, 0.11, 20, 64);
-        const bezelMat = new THREE.MeshStandardMaterial({
+        const bnbGoldBrightMat = new THREE.MeshStandardMaterial({
           color: 0xfcd535,
-          emissive: 0x4d3300,
-          metalness: 0.95,
+          emissive: 0xf0b90b,
+          emissiveIntensity: 0.65,
+          metalness: 0.92,
           roughness: 0.14
         });
-        totemGroup.add(new THREE.Mesh(bezelGeo, bezelMat));
-
-        // Textured Front & Back Grinch Faces (./logo.png)
-        const texLoader = new THREE.TextureLoader();
-        const bearTex = texLoader.load("./logo.png", () => {
-          heroStage.classList.add("webgl-active");
+        const cyanGemMat = new THREE.MeshPhysicalMaterial({
+          color: 0x5ff0ff,
+          emissive: 0x29e3ff,
+          emissiveIntensity: 1.15,
+          roughness: 0.1,
+          metalness: 0.1,
+          clearcoat: 1.0
         });
-        if (THREE.SRGBColorSpace) bearTex.colorSpace = THREE.SRGBColorSpace;
-
-        const faceMat = new THREE.MeshStandardMaterial({
-          map: bearTex,
-          metalness: 0.12,
-          roughness: 0.32
+        const eyeBaseMat = new THREE.MeshPhysicalMaterial({
+          color: 0x090b10,
+          emissive: 0xf0b90b,
+          emissiveIntensity: 0.08,
+          roughness: 0.06,
+          metalness: 0.1,
+          clearcoat: 1.0
         });
-        const frontFace = new THREE.Mesh(new THREE.CircleGeometry(1.86, 64), faceMat);
-        frontFace.position.z = 0.18;
-        totemGroup.add(frontFace);
+        const eyeGlowRingMat = new THREE.MeshBasicMaterial({
+          color: 0xfcd535,
+          transparent: true,
+          opacity: 0.25
+        });
+        const mouthInnerMat = new THREE.MeshStandardMaterial({
+          color: 0x3a1019,
+          roughness: 0.65
+        });
+        const tongueMat = new THREE.MeshStandardMaterial({
+          color: 0xb84a5e,
+          roughness: 0.45
+        });
+        const fangMat = new THREE.MeshStandardMaterial({
+          color: 0xfffdf5,
+          roughness: 0.18,
+          metalness: 0.05
+        });
 
-        const backFace = new THREE.Mesh(new THREE.CircleGeometry(1.86, 64), faceMat);
-        backFace.position.z = -0.18;
-        backFace.rotation.y = Math.PI;
-        totemGroup.add(backFace);
+        // Master Floating Pedestal + Character Root
+        const pedestalGroup = new THREE.Group();
+        hScene.add(pedestalGroup);
 
-        // Two Counter-Rotating Glowing 3D Torus Orbital Rings
-        const ringGold = new THREE.Mesh(
-          new THREE.TorusGeometry(2.58, 0.048, 16, 96),
-          new THREE.MeshStandardMaterial({
-            color: 0xfcd535,
-            emissive: 0xf0b90b,
-            emissiveIntensity: 0.75,
-            metalness: 0.9,
-            roughness: 0.15
-          })
-        );
-        ringGold.rotation.x = 0.55;
-        ringGold.rotation.y = 0.3;
-        hScene.add(ringGold);
+        // ==================== 1. SVALBARD ICE-FLOE & BNB-GOLD RUNE PEDESTAL ====================
+        const floeGroup = new THREE.Group();
+        pedestalGroup.add(floeGroup);
 
-        const ringCyan = new THREE.Mesh(
-          new THREE.TorusGeometry(2.34, 0.036, 16, 96),
-          new THREE.MeshStandardMaterial({
-            color: 0x29e3ff,
-            emissive: 0x29e3ff,
-            emissiveIntensity: 0.9,
-            metalness: 0.4,
-            roughness: 0.2
-          })
-        );
-        ringCyan.rotation.x = -0.65;
-        ringCyan.rotation.y = -0.4;
-        hScene.add(ringCyan);
+        // Top sculpted snowy ice floe surface (y = 0 is the standing ground!)
+        const snowCapGeo = new THREE.CylinderGeometry(1.78, 1.96, 0.26, 48, 2);
+        const sPos = snowCapGeo.attributes.position;
+        for (let i = 0; i < sPos.count; i++) {
+          const x = sPos.getX(i);
+          const y = sPos.getY(i);
+          const z = sPos.getZ(i);
+          const r = Math.hypot(x, z);
+          if (r > 0.35) {
+            const ang = Math.atan2(z, x);
+            const wave = 1 + 0.065 * Math.sin(ang * 5 + 0.6) + 0.04 * Math.cos(ang * 3 - 0.8);
+            sPos.setX(i, x * wave);
+            sPos.setZ(i, z * wave);
+            if (y < 0) sPos.setY(i, y - 0.04 * Math.abs(Math.sin(ang * 4)));
+          }
+        }
+        snowCapGeo.computeVertexNormals();
+        const snowCapMat = new THREE.MeshPhysicalMaterial({
+          color: 0xeaf4ff,
+          roughness: 0.78,
+          metalness: 0.02,
+          sheen: 0.55,
+          sheenColor: new THREE.Color(0x9beeff)
+        });
+        const snowCap = new THREE.Mesh(snowCapGeo, snowCapMat);
+        snowCap.position.y = -0.13;
+        floeGroup.add(snowCap);
 
-        // 24 Orbiting 3D Golden & Cyan Sparks
-        const sparkGroup = new THREE.Group();
-        hScene.add(sparkGroup);
-        const sGeo = new THREE.OctahedronGeometry(0.065, 0);
-        const sGoldMat = new THREE.MeshBasicMaterial({ color: 0xffe678 });
-        const sCyanMat = new THREE.MeshBasicMaterial({ color: 0x29e3ff });
-        for (let i = 0; i < 24; i++) {
-          const sp = new THREE.Mesh(sGeo, i % 3 === 0 ? sCyanMat : sGoldMat);
-          const ang = (i / 24) * Math.PI * 2;
-          const rad = 2.65 + (i % 3) * 0.28;
-          sp.position.set(Math.cos(ang) * rad, (Math.random() - 0.5) * 2.2, Math.sin(ang) * rad);
-          sparkGroup.add(sp);
+        // Subtle snowy mound rim detail
+        const snowTrimGeo = new THREE.TorusGeometry(1.74, 0.085, 12, 48);
+        snowTrimGeo.rotateX(Math.PI / 2);
+        const snowTrim = new THREE.Mesh(snowTrimGeo, snowCapMat);
+        snowTrim.position.y = -0.05;
+        snowTrim.scale.set(1.02, 0.65, 1.02);
+        floeGroup.add(snowTrim);
+
+        // Faceted under-glacier crystal iceberg prism
+        const glacierGeo = new THREE.ConeGeometry(1.86, 1.38, 12, 3);
+        glacierGeo.rotateX(Math.PI);
+        const gPos = glacierGeo.attributes.position;
+        for (let i = 0; i < gPos.count; i++) {
+          const x = gPos.getX(i);
+          const y = gPos.getY(i);
+          const z = gPos.getZ(i);
+          const ang = Math.atan2(z, x);
+          const jag = 1 + 0.11 * Math.sin(ang * 5 + y * 2.2) + 0.07 * Math.cos(ang * 7);
+          gPos.setX(i, x * jag);
+          gPos.setZ(i, z * jag);
+        }
+        glacierGeo.computeVertexNormals();
+        const glacierMat = new THREE.MeshPhysicalMaterial({
+          color: 0x16557a,
+          emissive: 0x0a2e47,
+          emissiveIntensity: 0.65,
+          roughness: 0.2,
+          metalness: 0.15,
+          clearcoat: 0.9,
+          flatShading: true
+        });
+        const glacierBase = new THREE.Mesh(glacierGeo, glacierMat);
+        glacierBase.position.y = -0.92;
+        floeGroup.add(glacierBase);
+
+        // Floating small glacier crystal shards around floe
+        const shardMeshes = [];
+        const shardGeo = new THREE.OctahedronGeometry(0.16, 0);
+        for (let i = 0; i < 5; i++) {
+          const sh = new THREE.Mesh(shardGeo, i % 2 === 0 ? glacierMat : cyanGemMat);
+          const a = (i / 5) * Math.PI * 2 + 0.4;
+          const rad = 2.02 + (i % 2) * 0.22;
+          sh.position.set(Math.cos(a) * rad, -0.45 - (i % 3) * 0.18, Math.sin(a) * rad);
+          sh.scale.set(0.75, 1.35, 0.75);
+          floeGroup.add(sh);
+          shardMeshes.push({ mesh: sh, baseY: sh.position.y, phase: i * 1.3 });
         }
 
-        // Interactive hover tilt + click spin boost
-        let hoverX = 0, hoverY = 0;
-        let spinBoost = 0;
-        if (heroCard) {
-          heroCard.addEventListener("mousemove", (e) => {
-            const r = heroCard.getBoundingClientRect();
-            hoverX = ((e.clientX - r.left) / r.width - 0.5) * 1.1;
-            hoverY = ((e.clientY - r.top) / r.height - 0.5) * 0.9;
+        // Glowing BNB-Gold Rune Ring encircling the pedestal
+        const runeRingGroup = new THREE.Group();
+        runeRingGroup.position.y = -0.14;
+        floeGroup.add(runeRingGroup);
+
+        const mainGoldRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.18, 0.044, 16, 84),
+          bnbGoldBrightMat
+        );
+        mainGoldRing.rotation.x = Math.PI / 2;
+        runeRingGroup.add(mainGoldRing);
+
+        const innerGoldRing = new THREE.Mesh(
+          new THREE.TorusGeometry(2.04, 0.016, 12, 84),
+          bnbGoldMat
+        );
+        innerGoldRing.rotation.x = Math.PI / 2;
+        runeRingGroup.add(innerGoldRing);
+
+        const runeGemGeo = new THREE.OctahedronGeometry(0.072, 0);
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          const gem = new THREE.Mesh(runeGemGeo, i % 2 === 0 ? bnbGoldBrightMat : cyanGemMat);
+          gem.position.set(Math.cos(a) * 2.18, 0, Math.sin(a) * 2.18);
+          gem.scale.set(0.9, 1.35, 0.9);
+          runeRingGroup.add(gem);
+        }
+
+        // Expanding Golden Shockwave Ring (for Roar!)
+        const shockwaveMat = new THREE.MeshBasicMaterial({
+          color: 0xfcd535,
+          transparent: true,
+          opacity: 0,
+          side: THREE.DoubleSide
+        });
+        const shockwaveRing = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.06, 14, 64), shockwaveMat);
+        shockwaveRing.rotation.x = Math.PI / 2;
+        shockwaveRing.position.y = 0.06;
+        pedestalGroup.add(shockwaveRing);
+
+        const shockwaveCyanMat = new THREE.MeshBasicMaterial({
+          color: 0x29e3ff,
+          transparent: true,
+          opacity: 0,
+          side: THREE.DoubleSide
+        });
+        const shockwaveRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.035, 12, 64), shockwaveCyanMat);
+        shockwaveRing2.rotation.x = Math.PI / 2;
+        shockwaveRing2.position.y = 0.14;
+        pedestalGroup.add(shockwaveRing2);
+
+        // ==================== 2. SCULPTED 3D POLAR BEAR ("GRINCH") ====================
+        const bearRoot = new THREE.Group();
+        pedestalGroup.add(bearRoot);
+
+        function addSculpt(parent, geo, mat, pos, scale, rot) {
+          const m = new THREE.Mesh(geo, mat);
+          if (pos) m.position.set(pos[0], pos[1], pos[2]);
+          if (scale) m.scale.set(scale[0], scale[1], scale[2]);
+          if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+          parent.add(m);
+          return m;
+        }
+
+        // --- Torso Group (pivoted near center-back so bear can rear up on Roar) ---
+        const torsoGroup = new THREE.Group();
+        torsoGroup.position.set(0, 1.02, -0.08);
+        bearRoot.add(torsoGroup);
+
+        // Deep muscular chest / ribcage
+        const chestMesh = addSculpt(torsoGroup, new THREE.SphereGeometry(0.66, 36, 28), furMat, [0, 0.04, 0.30], [0.96, 0.94, 1.24]);
+        // Classic Polar Bear high shoulder hump
+        addSculpt(torsoGroup, new THREE.SphereGeometry(0.55, 32, 24), furRuffMat, [0, 0.21, 0.54], [1.02, 0.86, 0.94]);
+        // Fluffy chest / front shoulder ruff
+        addSculpt(torsoGroup, new THREE.SphereGeometry(0.46, 28, 22), furRuffMat, [0, -0.04, 0.74], [1.06, 0.92, 0.78]);
+        // Lumbar / mid-back bridge
+        addSculpt(torsoGroup, new THREE.SphereGeometry(0.60, 32, 24), furMat, [0, 0.06, -0.20], [0.94, 0.90, 1.16]);
+        // Powerful rounded hindquarters / haunches
+        addSculpt(torsoGroup, new THREE.SphereGeometry(0.64, 36, 28), furMat, [0, 0.10, -0.60], [0.98, 0.97, 1.08]);
+        // Smooth underbelly
+        addSculpt(torsoGroup, new THREE.SphereGeometry(0.54, 28, 20), furMat, [0, -0.18, 0.02], [0.88, 0.66, 1.48]);
+
+        // Short fluffy polar bear tail
+        const tailPivot = new THREE.Group();
+        tailPivot.position.set(0, 0.16, -1.20);
+        torsoGroup.add(tailPivot);
+        addSculpt(tailPivot, new THREE.SphereGeometry(0.16, 20, 16), furRuffMat, [0, -0.02, -0.06], [0.88, 0.86, 1.18], [-0.35, 0, 0]);
+
+        // --- Neck & Heroic BNB-Gold Collar ---
+        const neckPivot = new THREE.Group();
+        neckPivot.position.set(0, 0.26, 0.82);
+        torsoGroup.add(neckPivot);
+
+        // Thick graceful polar bear neck tapering forward
+        addSculpt(neckPivot, new THREE.CylinderGeometry(0.33, 0.48, 0.74, 32), furMat, [0, 0.16, 0.22], [1.0, 1.0, 1.0], [0.68, 0, 0]);
+        addSculpt(neckPivot, new THREE.SphereGeometry(0.45, 28, 22), furRuffMat, [0, 0.02, 0.05], [1.02, 0.92, 0.95]);
+        addSculpt(neckPivot, new THREE.SphereGeometry(0.36, 28, 22), furMat, [0, 0.28, 0.38], [0.98, 0.92, 0.98]);
+
+        // BNB-Gold Collar Torc + Diamond Medallion
+        const collarGroup = new THREE.Group();
+        collarGroup.position.set(0, 0.12, 0.25);
+        collarGroup.rotation.x = 0.68;
+        neckPivot.add(collarGroup);
+
+        addSculpt(collarGroup, new THREE.TorusGeometry(0.425, 0.044, 16, 48), bnbGoldMat, [0, 0, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+        // Gold clasp & hanging BNB Diamond Medallion at front throat
+        const medallionGroup = new THREE.Group();
+        medallionGroup.position.set(0, -0.08, 0.44);
+        medallionGroup.rotation.x = -0.58;
+        collarGroup.add(medallionGroup);
+        addSculpt(medallionGroup, new THREE.OctahedronGeometry(0.145, 0), bnbGoldBrightMat, [0, -0.10, 0], [0.95, 1.25, 0.42]);
+        addSculpt(medallionGroup, new THREE.OctahedronGeometry(0.082, 0), cyanGemMat, [0, -0.10, 0.04], [0.85, 1.1, 0.45]);
+
+        // --- Sculpted Head (Cursor-Tracking Pivot!) ---
+        const headPivot = new THREE.Group();
+        headPivot.position.set(0, 0.36, 0.48);
+        neckPivot.add(headPivot);
+
+        // Cranium / skull
+        addSculpt(headPivot, new THREE.SphereGeometry(0.43, 36, 28), furMat, [0, 0.03, 0.04], [0.96, 0.90, 1.14]);
+        // Soft seamlessly blended cheek fluff / jowls
+        addSculpt(headPivot, new THREE.SphereGeometry(0.26, 24, 20), furMat, [-0.18, -0.06, 0.11], [0.88, 0.76, 0.98]);
+        addSculpt(headPivot, new THREE.SphereGeometry(0.26, 24, 20), furMat, [0.18, -0.06, 0.11], [0.88, 0.76, 0.98]);
+        // Subtle noble brow arches
+        addSculpt(headPivot, new THREE.SphereGeometry(0.12, 20, 16), furMat, [-0.16, 0.19, 0.29], [1.05, 0.52, 0.78], [0.08, 0.18, -0.12]);
+        addSculpt(headPivot, new THREE.SphereGeometry(0.12, 20, 16), furMat, [0.16, 0.19, 0.29], [1.05, 0.52, 0.78], [0.08, -0.18, 0.12]);
+
+        // Elongated polar-bear upper snout & muzzle
+        addSculpt(headPivot, new THREE.SphereGeometry(0.27, 32, 24), furMat, [0, -0.02, 0.42], [0.86, 0.74, 1.44], [0.13, 0, 0]);
+        addSculpt(headPivot, new THREE.SphereGeometry(0.20, 28, 20), furRuffMat, [0, -0.07, 0.63], [0.96, 0.72, 1.06], [0.06, 0, 0]);
+        // Dark upper lip line
+        addSculpt(headPivot, new THREE.SphereGeometry(0.17, 20, 16), obsidianMat, [0, -0.14, 0.59], [0.92, 0.26, 0.95]);
+        // Upper canine fangs (visible when roaring!)
+        addSculpt(headPivot, new THREE.ConeGeometry(0.024, 0.085, 10), fangMat, [-0.095, -0.18, 0.66], [1, 1, 1], [Math.PI, 0, 0]);
+        addSculpt(headPivot, new THREE.ConeGeometry(0.024, 0.085, 10), fangMat, [0.095, -0.18, 0.66], [1, 1, 1], [Math.PI, 0, 0]);
+
+        // Glossy dark obsidian polar bear nose
+        addSculpt(headPivot, new THREE.SphereGeometry(0.096, 24, 20), obsidianMat, [0, -0.01, 0.81], [1.15, 0.80, 0.88]);
+        addSculpt(headPivot, new THREE.SphereGeometry(0.026, 12, 10), new THREE.MeshBasicMaterial({ color: 0x020305 }), [-0.045, -0.015, 0.905], [0.85, 1.15, 0.6]);
+        addSculpt(headPivot, new THREE.SphereGeometry(0.026, 12, 10), new THREE.MeshBasicMaterial({ color: 0x020305 }), [0.045, -0.015, 0.905], [0.85, 1.15, 0.6]);
+
+        // Articulated Lower Jaw (opens wide during Roar!)
+        const jawPivot = new THREE.Group();
+        jawPivot.position.set(0, -0.15, 0.26);
+        headPivot.add(jawPivot);
+        addSculpt(jawPivot, new THREE.SphereGeometry(0.18, 24, 18), furMat, [0, -0.05, 0.26], [0.92, 0.56, 1.44]);
+        addSculpt(jawPivot, new THREE.SphereGeometry(0.15, 20, 14), mouthInnerMat, [0, 0.01, 0.25], [0.84, 0.34, 1.3]);
+        addSculpt(jawPivot, new THREE.SphereGeometry(0.10, 18, 14), tongueMat, [0, 0.025, 0.30], [0.82, 0.24, 1.18]);
+        // Lower canine fangs
+        addSculpt(jawPivot, new THREE.ConeGeometry(0.021, 0.072, 10), fangMat, [-0.082, 0.04, 0.42]);
+        addSculpt(jawPivot, new THREE.ConeGeometry(0.021, 0.072, 10), fangMat, [0.082, 0.04, 0.42]);
+
+        // Expressive Eyes with Specular Catchlights + Blinking Eyelids + Gold Roar Flare
+        const eyelids = [];
+        const catchlightMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        [-1, 1].forEach((side) => {
+          const eyeGroup = new THREE.Group();
+          eyeGroup.position.set(side * 0.21, 0.115, 0.36);
+          headPivot.add(eyeGroup);
+
+          addSculpt(eyeGroup, new THREE.SphereGeometry(0.082, 24, 20), eyeBaseMat, [0, 0, 0]);
+          const glowRing = addSculpt(eyeGroup, new THREE.TorusGeometry(0.058, 0.014, 10, 24), eyeGlowRingMat, [0, 0, 0.058]);
+          glowRing.lookAt(side * 0.21, 0.115, 1.5);
+          // Crisp dual specular catchlights
+          addSculpt(eyeGroup, new THREE.SphereGeometry(0.025, 12, 10), catchlightMat, [side * -0.014 + 0.022, 0.028, 0.068]);
+          addSculpt(eyeGroup, new THREE.SphereGeometry(0.011, 10, 8), catchlightMat, [-0.018, -0.020, 0.072]);
+
+          // Upper eyelid cap for periodic blinking (open high so full eye shines!)
+          const lid = new THREE.Mesh(
+            new THREE.SphereGeometry(0.088, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52),
+            furMat
+          );
+          lid.rotation.x = -1.32; // wide open resting position
+          eyeGroup.add(lid);
+          eyelids.push(lid);
+        });
+
+        // Rounded Fuzzy Ears with Independent Twitch Pivots
+        const earPivots = [];
+        [-1, 1].forEach((side) => {
+          const ep = new THREE.Group();
+          ep.position.set(side * 0.29, 0.32, -0.04);
+          ep.rotation.set(0.05, side * 0.22, -side * 0.28);
+          headPivot.add(ep);
+          addSculpt(ep, new THREE.SphereGeometry(0.135, 24, 20), furRuffMat, [0, 0.02, 0], [0.92, 1.02, 0.50]);
+          addSculpt(ep, new THREE.SphereGeometry(0.086, 20, 16), innerEarMat, [0, 0.01, 0.036], [0.82, 0.90, 0.34]);
+          earPivots.push({ pivot: ep, side, baseZ: -side * 0.28 });
+        });
+
+        // BNB-Gold Faceted Arctic Crown
+        const crownGroup = new THREE.Group();
+        crownGroup.position.set(0, 0.43, 0.05);
+        crownGroup.rotation.x = -0.10;
+        headPivot.add(crownGroup);
+
+        addSculpt(crownGroup, new THREE.TorusGeometry(0.20, 0.025, 12, 36), bnbGoldBrightMat, [0, 0, 0], [1, 1, 1], [Math.PI / 2, 0, 0]);
+        const spikeAngles = [-1.15, -0.58, 0, 0.58, 1.15];
+        spikeAngles.forEach((ang, idx) => {
+          const isCenter = idx === 2;
+          const hSpike = isCenter ? 0.24 : (idx === 1 || idx === 3 ? 0.17 : 0.13);
+          const rSpike = isCenter ? 0.052 : 0.040;
+          const x = Math.sin(ang) * 0.19;
+          const z = Math.cos(ang) * 0.19;
+          addSculpt(crownGroup, new THREE.ConeGeometry(rSpike, hSpike, 4), bnbGoldBrightMat, [x, hSpike * 0.48, z], [1, 1, 1], [0.12 * Math.cos(ang), 0, -0.12 * Math.sin(ang)]);
+        });
+        addSculpt(crownGroup, new THREE.OctahedronGeometry(0.048, 0), cyanGemMat, [0, 0.13, 0.21], [0.85, 1.2, 0.65]);
+
+        // --- 4 Articulated Legs & Broad Polar Bear Paws ---
+        function buildLeg(x, y, z, isFront) {
+          const hipPivot = new THREE.Group();
+          hipPivot.position.set(x, y, z);
+          bearRoot.add(hipPivot);
+
+          // Smoothly blended muscular upper shoulder/thigh
+          addSculpt(hipPivot, new THREE.SphereGeometry(isFront ? 0.25 : 0.28, 24, 20), furMat, [0, 0.01, isFront ? 0.01 : -0.03], [0.88, 1.10, 1.02]);
+          addSculpt(hipPivot, new THREE.CapsuleGeometry(isFront ? 0.195 : 0.21, 0.30, 12, 24), furMat, [0, -0.23, 0]);
+
+          // Articulated Knee Pivot
+          const kneePivot = new THREE.Group();
+          kneePivot.position.set(0, -0.46, 0);
+          hipPivot.add(kneePivot);
+
+          // Lower leg + fluffy ankle cuff
+          addSculpt(kneePivot, new THREE.CapsuleGeometry(0.155, 0.26, 12, 22), furMat, [0, -0.18, 0.02]);
+          addSculpt(kneePivot, new THREE.SphereGeometry(0.17, 20, 16), furRuffMat, [0, -0.34, 0.04], [1.05, 0.72, 1.08]);
+
+          // Broad rounded snowshoe polar bear paw (bottom cleanly at y = 0.0!)
+          const pawGroup = new THREE.Group();
+          pawGroup.position.set(0, -0.42, 0.11);
+          kneePivot.add(pawGroup);
+
+          addSculpt(pawGroup, new THREE.SphereGeometry(0.205, 24, 18), furRuffMat, [0, 0.01, 0], [1.06, 0.46, 1.32]);
+          // Subtle dark paw pad underneath
+          addSculpt(pawGroup, new THREE.CylinderGeometry(0.15, 0.16, 0.03, 18), pawPadMat, [0, -0.075, 0.02]);
+
+          // 4 sculpted toes + sleek claws
+          [-0.11, -0.038, 0.038, 0.11].forEach((tx, idx) => {
+            const tz = 0.20 - Math.abs(idx - 1.5) * 0.022;
+            addSculpt(pawGroup, new THREE.SphereGeometry(0.056, 14, 12), furMat, [tx, -0.02, tz], [0.95, 0.72, 1.15]);
+            addSculpt(pawGroup, new THREE.ConeGeometry(0.018, 0.085, 8), clawMat, [tx, -0.038, tz + 0.058], [1, 1, 1], [1.28, 0, 0]);
           });
-          heroCard.addEventListener("mouseleave", () => { hoverX = 0; hoverY = 0; });
-          heroCard.addEventListener("click", () => { spinBoost = Math.min(0.28, spinBoost + 0.14); });
+
+          return { hipPivot, kneePivot, pawGroup, baseY: y };
         }
+
+        const legFL = buildLeg(-0.38, 0.96, 0.60, true);
+        const legFR = buildLeg(0.38, 0.96, 0.60, true);
+        const legBL = buildLeg(-0.40, 0.98, -0.62, false);
+        const legBR = buildLeg(0.40, 0.98, -0.62, false);
+
+        // ==================== 3. AURORA MIST + ROAR SPARK PARTICLES ====================
+        const MIST_COUNT = 54;
+        const mistPos = new Float32Array(MIST_COUNT * 3);
+        const mistCol = new Float32Array(MIST_COUNT * 3);
+        const mistData = [];
+        const cCyanP = new THREE.Color(0x29e3ff);
+        const cGoldP = new THREE.Color(0xfcd535);
+        for (let i = 0; i < MIST_COUNT; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const rad = 0.8 + Math.random() * 1.45;
+          const py = Math.random() * 2.2 - 0.1;
+          mistPos[i * 3] = Math.cos(ang) * rad;
+          mistPos[i * 3 + 1] = py;
+          mistPos[i * 3 + 2] = Math.sin(ang) * rad;
+          const col = i % 3 === 0 ? cGoldP : cCyanP;
+          mistCol[i * 3] = col.r;
+          mistCol[i * 3 + 1] = col.g;
+          mistCol[i * 3 + 2] = col.b;
+          mistData.push({ ang, rad, speed: 0.004 + Math.random() * 0.008, vy: 0.006 + Math.random() * 0.009 });
+        }
+        const mistGeo = new THREE.BufferGeometry();
+        mistGeo.setAttribute("position", new THREE.BufferAttribute(mistPos, 3));
+        mistGeo.setAttribute("color", new THREE.BufferAttribute(mistCol, 3));
+        function makeSoftDotTexture() {
+          const c = document.createElement("canvas");
+          c.width = c.height = 64;
+          const g = c.getContext("2d");
+          const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, "rgba(255,255,255,1)");
+          grad.addColorStop(0.35, "rgba(255,255,255,0.7)");
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = grad;
+          g.fillRect(0, 0, 64, 64);
+          return new THREE.CanvasTexture(c);
+        }
+        const softDotTex = makeSoftDotTexture();
+        const mistMat = new THREE.PointsMaterial({
+          map: softDotTex,
+          size: 0.16,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const mistPoints = new THREE.Points(mistGeo, mistMat);
+        pedestalGroup.add(mistPoints);
+
+        // Roar Burst Sparks
+        const BURST_COUNT = 44;
+        const burstPos = new Float32Array(BURST_COUNT * 3);
+        const burstCol = new Float32Array(BURST_COUNT * 3);
+        const burstVel = [];
+        for (let i = 0; i < BURST_COUNT; i++) {
+          const col = i % 3 === 0 ? cCyanP : cGoldP;
+          burstCol[i * 3] = col.r;
+          burstCol[i * 3 + 1] = col.g;
+          burstCol[i * 3 + 2] = col.b;
+          burstVel.push({ vx: 0, vy: 0, vz: 0 });
+        }
+        const burstGeo = new THREE.BufferGeometry();
+        burstGeo.setAttribute("position", new THREE.BufferAttribute(burstPos, 3));
+        burstGeo.setAttribute("color", new THREE.BufferAttribute(burstCol, 3));
+        const burstMat = new THREE.PointsMaterial({
+          map: softDotTex,
+          size: 0.24,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const burstPoints = new THREE.Points(burstGeo, burstMat);
+        pedestalGroup.add(burstPoints);
+
+        // ==================== 4. INTERACTIVITY & ANIMATION STATE ====================
+        const DEFAULT_THETA = 0.54;
+        const DEFAULT_PHI = 1.33;
+        const CAM_RADIUS = 7.45;
+        const CAM_TARGET = new THREE.Vector3(0, 0.56, 0.06);
+
+        let orbitTheta = DEFAULT_THETA;
+        let orbitPhi = DEFAULT_PHI;
+        let targetTheta = DEFAULT_THETA;
+        let targetPhi = DEFAULT_PHI;
+        let velTheta = 0;
+        let isDragging = false;
+        let dragStartX = 0, dragStartY = 0, lastX = 0, lastY = 0, dragDist = 0;
+
+        let cursorTargetX = 0, cursorTargetY = 0;
+        let isWalking = false;
+        let walkCycle = 0;
+        let walkBlend = 0;
+
+        let roarActive = false;
+        let roarElapsed = 0;
+        const ROAR_DURATION = 1.45;
+
+        let blinkTimer = 2.6;
+        let blinkAmount = 0;
+
+        const btnWalk = document.getElementById("btn-bear-walk");
+        const btnRoar = document.getElementById("btn-bear-roar");
+        const btnReset = document.getElementById("btn-bear-reset");
+
+        function syncLabels() {
+          const dict = I18N[currentLang] || I18N.en;
+          if (btnWalk) {
+            btnWalk.textContent = isWalking ? (dict.bear_idle || "Idle") : (dict.bear_walk || "Walk");
+            btnWalk.classList.toggle("active", isWalking);
+          }
+          if (btnRoar) btnRoar.textContent = dict.bear_roar || "Roar";
+          if (btnReset) btnReset.textContent = dict.bear_reset || "Reset 360°";
+        }
+
+        function triggerRoar() {
+          roarActive = true;
+          roarElapsed = 0;
+          if (btnRoar) btnRoar.classList.add("roaring");
+          for (let i = 0; i < BURST_COUNT; i++) {
+            const a = Math.random() * Math.PI * 2;
+            const spd = 0.045 + Math.random() * 0.085;
+            burstPos[i * 3] = Math.cos(a) * 0.35;
+            burstPos[i * 3 + 1] = 0.35 + Math.random() * 1.1;
+            burstPos[i * 3 + 2] = Math.sin(a) * 0.35 + 0.3;
+            burstVel[i].vx = Math.cos(a) * spd;
+            burstVel[i].vy = 0.02 + Math.random() * 0.055;
+            burstVel[i].vz = Math.sin(a) * spd;
+          }
+          burstGeo.attributes.position.needsUpdate = true;
+        }
+
+        function setWalk(val) {
+          isWalking = !!val;
+          syncLabels();
+        }
+
+        function resetOrbit() {
+          targetTheta = DEFAULT_THETA;
+          targetPhi = DEFAULT_PHI;
+          velTheta = 0;
+        }
+
+        if (btnWalk) btnWalk.addEventListener("click", () => setWalk(!isWalking));
+        if (btnRoar) btnRoar.addEventListener("click", () => triggerRoar());
+        if (btnReset) btnReset.addEventListener("click", () => resetOrbit());
+
+        // Pointer 360° Drag-to-Orbit + Click-to-Roar
+        heroStage.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          dragStartX = lastX = e.clientX;
+          dragStartY = lastY = e.clientY;
+          dragDist = 0;
+          velTheta = 0;
+          if (heroStage.setPointerCapture) {
+            try { heroStage.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          // Cursor head tracking over hero section
+          if (heroSection) {
+            const rect = heroSection.getBoundingClientRect();
+            if (e.clientY >= rect.top - 100 && e.clientY <= rect.bottom + 100) {
+              cursorTargetX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width - 0.5) * 2));
+              cursorTargetY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height - 0.5) * 2));
+            }
+          }
+          if (!isDragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          dragDist += Math.hypot(dx, dy);
+          targetTheta -= dx * 0.011;
+          targetPhi = Math.max(0.72, Math.min(1.58, targetPhi - dy * 0.008));
+          velTheta = -dx * 0.0038;
+        });
+
+        window.addEventListener("pointerup", () => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (dragDist < 7) {
+            triggerRoar();
+          }
+        });
+
+        heroStage.addEventListener("mouseleave", () => {
+          cursorTargetX *= 0.4;
+          cursorTargetY *= 0.4;
+        });
 
         window.addEventListener("resize", () => {
-          const nw = heroStage.clientWidth || 360;
-          const nh = heroStage.clientHeight || 290;
+          const nw = heroStage.clientWidth || 440;
+          const nh = heroStage.clientHeight || 450;
           hCam.aspect = nw / nh;
           hCam.updateProjectionMatrix();
           hRenderer.setSize(nw, nh, false);
         });
 
+        // Mark WebGL stage active immediately
+        heroStage.classList.add("webgl-active");
+        syncLabels();
+
+        // Expose clean control API
+        window.__GRINCH_BEAR_3D = {
+          roar: triggerRoar,
+          setWalk,
+          resetOrbit,
+          syncLabels,
+          setOrbit: (theta, phi) => {
+            targetTheta = orbitTheta = theta;
+            if (typeof phi === "number") targetPhi = orbitPhi = phi;
+            velTheta = 0;
+          }
+        };
+
+        let lastTime = performance.now();
         let ht = 0;
-        function animateHero3D() {
-          ht += 0.015;
-          spinBoost *= 0.96;
 
-          totemGroup.rotation.y += 0.012 + spinBoost;
-          totemGroup.rotation.x += (hoverY * 0.45 + Math.sin(ht * 0.8) * 0.08 - totemGroup.rotation.x) * 0.08;
-          totemGroup.rotation.z += (-hoverX * 0.25 - totemGroup.rotation.z) * 0.08;
-          totemGroup.position.y = Math.sin(ht * 1.3) * 0.14;
+        function animateHero3D(now) {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          ht += dt;
 
-          ringGold.rotation.z += 0.014 + spinBoost * 0.5;
-          ringGold.rotation.y += 0.008;
-          ringCyan.rotation.z -= 0.018 + spinBoost * 0.6;
-          ringCyan.rotation.x -= 0.006;
+          // Smooth 360° orbit inertia + gentle idle turntable sway
+          if (!isDragging) {
+            targetTheta += velTheta;
+            velTheta *= 0.92;
+            if (Math.abs(velTheta) < 0.0004) {
+              targetTheta += Math.sin(ht * 0.45) * 0.00075;
+            }
+          }
+          orbitTheta += (targetTheta - orbitTheta) * 0.12;
+          orbitPhi += (targetPhi - orbitPhi) * 0.12;
 
-          sparkGroup.rotation.y -= 0.01 + spinBoost * 0.4;
-          sparkGroup.rotation.x = Math.sin(ht * 0.6) * 0.18;
+          hCam.position.x = CAM_TARGET.x + Math.sin(orbitTheta) * Math.sin(orbitPhi) * CAM_RADIUS;
+          hCam.position.y = CAM_TARGET.y + Math.cos(orbitPhi) * CAM_RADIUS;
+          hCam.position.z = CAM_TARGET.z + Math.cos(orbitTheta) * Math.sin(orbitPhi) * CAM_RADIUS;
+          hCam.lookAt(CAM_TARGET);
+
+          // Pedestal floating bob & rune ring rotation
+          pedestalGroup.position.y = Math.sin(ht * 1.45) * 0.065;
+          runeRingGroup.rotation.y += dt * 0.36;
+          for (let i = 0; i < shardMeshes.length; i++) {
+            const s = shardMeshes[i];
+            s.mesh.position.y = s.baseY + Math.sin(ht * 1.9 + s.phase) * 0.055;
+            s.mesh.rotation.y += dt * 0.6;
+          }
+
+          // Idle breathing & subtle life
+          const breath = Math.sin(ht * 2.1);
+          chestMesh.scale.set(0.96 + breath * 0.022, 0.94 + breath * 0.028, 1.24 + breath * 0.014);
+          tailPivot.rotation.y = Math.sin(ht * 3.1) * 0.12;
+
+          // Subtle ear twitch
+          const twitch = Math.sin(ht * 1.7) > 0.92 ? Math.sin(ht * 28) * 0.14 : 0;
+          earPivots[0].pivot.rotation.z = earPivots[0].baseZ + twitch;
+          earPivots[1].pivot.rotation.z = earPivots[1].baseZ - twitch * 0.6;
+
+          // Periodic eye blink
+          blinkTimer -= dt;
+          if (blinkTimer <= 0) {
+            blinkAmount = Math.min(1, blinkAmount + dt * 11);
+            if (blinkAmount >= 1) blinkTimer = -0.09;
+            if (blinkTimer < -0.18) {
+              blinkAmount = Math.max(0, blinkAmount - dt * 10);
+              if (blinkAmount <= 0) blinkTimer = 2.4 + Math.random() * 2.8;
+            }
+          }
+          const lidAngle = -1.32 + blinkAmount * 1.42;
+          eyelids[0].rotation.x = lidAngle;
+          eyelids[1].rotation.x = lidAngle;
+
+          // Walk animation blend
+          walkBlend += ((isWalking ? 1 : 0) - walkBlend) * 0.1;
+          if (walkBlend > 0.005) {
+            walkCycle += dt * 4.4;
+          }
+
+          const strideA = Math.sin(walkCycle) * walkBlend;
+          const strideB = Math.sin(walkCycle + Math.PI) * walkBlend;
+          const liftA = Math.max(0, Math.cos(walkCycle)) * walkBlend;
+          const liftB = Math.max(0, Math.cos(walkCycle + Math.PI)) * walkBlend;
+
+          // Diagonal polar bear gait: FL + BR move together, FR + BL opposite
+          legFL.hipPivot.rotation.x = strideA * 0.42;
+          legFL.kneePivot.rotation.x = -liftA * 0.48;
+          legBR.hipPivot.rotation.x = strideA * 0.38;
+          legBR.kneePivot.rotation.x = liftA * 0.38;
+
+          legFR.hipPivot.rotation.x = strideB * 0.42;
+          legFR.kneePivot.rotation.x = -liftB * 0.48;
+          legBL.hipPivot.rotation.x = strideB * 0.38;
+          legBL.kneePivot.rotation.x = liftB * 0.38;
+
+          // Roar animation sequence (1.45s dramatic hero roar!)
+          let roarEnv = 0;
+          if (roarActive) {
+            roarElapsed += dt;
+            const p = roarElapsed / ROAR_DURATION;
+            if (p >= 1) {
+              roarActive = false;
+              roarElapsed = 0;
+              shockwaveMat.opacity = 0;
+              shockwaveCyanMat.opacity = 0;
+              burstMat.opacity = 0;
+              roarFlashLight.intensity = 0;
+              if (btnRoar) btnRoar.classList.remove("roaring");
+            } else {
+              // Fast attack, dramatic hold, smooth release
+              if (p < 0.22) roarEnv = Math.sin((p / 0.22) * (Math.PI / 2));
+              else if (p < 0.68) roarEnv = 1.0;
+              else roarEnv = Math.cos(((p - 0.68) / 0.32) * (Math.PI / 2));
+
+              // Expanding shockwave rings
+              const swScale = 1 + p * 2.85;
+              shockwaveRing.scale.set(swScale, swScale, 1);
+              shockwaveMat.opacity = (1 - p) * 0.88;
+
+              const sw2Scale = 1 + Math.max(0, p - 0.08) * 3.1;
+              shockwaveRing2.scale.set(sw2Scale, sw2Scale, 1);
+              shockwaveCyanMat.opacity = Math.max(0, (1 - p) * 0.72);
+
+              roarFlashLight.intensity = roarEnv * 4.5;
+
+              // Update burst sparks
+              burstMat.opacity = (1 - p) * 0.95;
+              for (let i = 0; i < BURST_COUNT; i++) {
+                burstPos[i * 3] += burstVel[i].vx;
+                burstPos[i * 3 + 1] += burstVel[i].vy;
+                burstPos[i * 3 + 2] += burstVel[i].vz;
+                burstVel[i].vy -= 0.0012;
+              }
+              burstGeo.attributes.position.needsUpdate = true;
+            }
+          }
+
+          // Apply torso rear-up & sway
+          const walkBob = Math.abs(Math.sin(walkCycle)) * 0.045 * walkBlend;
+          const walkSway = Math.sin(walkCycle) * 0.055 * walkBlend;
+          torsoGroup.position.y = 1.02 + breath * 0.014 + walkBob + roarEnv * 0.14;
+          torsoGroup.rotation.x = -roarEnv * 0.24 + Math.sin(walkCycle * 2) * 0.025 * walkBlend;
+          torsoGroup.rotation.z = walkSway + Math.sin(ht * 0.9) * 0.018;
+
+          // Front legs lift slightly during roar rear-up
+          if (roarEnv > 0.01) {
+            legFL.hipPivot.rotation.x -= roarEnv * 0.28;
+            legFR.hipPivot.rotation.x -= roarEnv * 0.28;
+          }
+
+          // Cursor head tracking + Roar head tilt & jaw open
+          const targetHeadY = cursorTargetX * 0.48 * (1 - roarEnv * 0.7);
+          const targetHeadX = cursorTargetY * 0.26 * (1 - roarEnv * 0.7) - roarEnv * 0.36 + Math.sin(walkCycle * 2) * 0.04 * walkBlend;
+          neckPivot.rotation.y += (targetHeadY * 0.45 - neckPivot.rotation.y) * 0.1;
+          neckPivot.rotation.x += (targetHeadX * 0.35 - neckPivot.rotation.x) * 0.1;
+          headPivot.rotation.y += (targetHeadY * 0.55 - headPivot.rotation.y) * 0.12;
+          headPivot.rotation.x += (targetHeadX * 0.65 - headPivot.rotation.x) * 0.12;
+
+          // Articulated jaw opens wide on Roar!
+          jawPivot.rotation.x = 0.04 + roarEnv * 0.56 + Math.sin(ht * 24) * 0.025 * roarEnv;
+
+          // Eyes flare bright BNB-Gold on Roar!
+          eyeBaseMat.emissiveIntensity = 0.08 + roarEnv * 2.6;
+          eyeGlowRingMat.opacity = 0.25 + roarEnv * 0.75;
+
+          // Rising Aurora Mist & Walk Snow Dust
+          const speedBoost = 1 + walkBlend * 1.6 + roarEnv * 2.2;
+          for (let i = 0; i < MIST_COUNT; i++) {
+            const md = mistData[i];
+            md.ang += md.speed * speedBoost;
+            let py = mistPos[i * 3 + 1] + md.vy * speedBoost;
+            if (py > 2.25) py = -0.15;
+            mistPos[i * 3] = Math.cos(md.ang) * md.rad;
+            mistPos[i * 3 + 1] = py;
+            mistPos[i * 3 + 2] = Math.sin(md.ang) * md.rad;
+          }
+          mistGeo.attributes.position.needsUpdate = true;
 
           hRenderer.render(hScene, hCam);
           requestAnimationFrame(animateHero3D);
         }
-        animateHero3D();
+        requestAnimationFrame(animateHero3D);
       } catch (e) {
-        console.warn("Hero 3D fallback:", e);
+        console.warn("Hero 3D Bear fallback:", e);
       }
     }
   }
