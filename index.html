@@ -4,178 +4,116 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Last Polar Bear ($Grinch) — Literally New Nietzschean</title>
-  <meta name="description" content="The Last Polar Bear ($Grinch). Orphaned in Svalbard, immortalized in BBC One Mammals & Between Breaths, walking into the blizzard with eyes peacefully closed." />
-  <meta property="og:title" content="The Last Polar Bear ($Grinch)" />
-  <meta property="og:description" content="Literally new Nietzschean. Orphaned polar bear Grinch walking into the Arctic blizzard with an electric-cyan aura." />
+  <meta name="description" content="Orphaned on Svalbard. Filmed by BBC One Mammals hunting reindeer on land and immortalized in Between Breaths. Walk into the blizzard with eyes peacefully closed." />
+  <meta property="og:title" content="The Last Polar Bear ($Grinch) — Literally New Nietzschean" />
+  <meta property="og:description" content="Walk into the blizzard. Eyes peacefully closed. Official home of $Grinch." />
   <meta property="og:image" content="./og_banner.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Last Polar Bear ($Grinch)" />
+  <meta name="twitter:description" content="Literally new nietzschean. Eyes peacefully closed." />
+  <meta name="twitter:image" content="./og_banner.jpg" />
   <link rel="icon" type="image/png" href="./logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
-  <!-- Ambient Real-Time Three.js 3D Space -->
-  <canvas id="webgl-bg" aria-hidden="true"></canvas>
-  <!-- Ambient Gold Aurora + Frost Sparks Canvas -->
-  <canvas id="arctic-canvas" aria-hidden="true"></canvas>
-
-  <!-- Interactive Additive Gold/Cyan Cursor Light Canvas -->
-  <canvas id="cursor-canvas" aria-hidden="true"></canvas>
-
-  <!-- Dramatic Golden Light Beams -->
-  <div class="gold-beams" aria-hidden="true">
-    <div class="beam beam-1"></div>
-    <div class="beam beam-2"></div>
-  </div>
-
-  <!-- Subtle Floating Gold & Frost Ornaments -->
-  <div class="arctic-ornaments" aria-hidden="true">
-    <span class="ornament orb-1">✦</span>
-    <span class="ornament orb-2">◈</span>
-    <span class="ornament orb-3">❄</span>
-    <span class="ornament orb-4">✦</span>
-    <span class="ornament orb-5">◈</span>
-  </div>
-
-  <!-- Sticky Pill Navbar -->
-  <header class="navbar-wrap">
-    <nav class="pill-nav" aria-label="Primary navigation">
-      <a href="#hero" class="nav-brand">
-        <div class="nav-logo-ring">
-          <img src="./logo.webp" alt="The Last Polar Bear Logo" class="nav-logo" />
-        </div>
-        <div class="nav-brand-text">
-          <span class="brand-title">THE LAST POLAR BEAR</span>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="The Last Polar Bear Home">
+        <img src="./logo.webp" alt="Grinch emblem" class="brand-logo" width="38" height="38" />
+        <div class="brand-text">
           <span class="brand-ticker">$Grinch</span>
+          <span class="brand-sub">THE LAST POLAR BEAR</span>
         </div>
       </a>
 
-      <div class="nav-links">
-        <a href="#story" data-i18n="nav_story">Chronicle</a>
-        <a href="#gallery" data-i18n="nav_gallery">Archive</a>
-        <a href="#transmission" data-i18n="nav_x">Origin X</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#chronicle" data-i18n="nav_story">Chronicle</a>
+        <a href="#archive" data-i18n="nav_gallery">Archive</a>
+        <a href="#origin-x" data-i18n="nav_x">Origin X</a>
         <a href="#oath" data-i18n="nav_oath">Arctic Oath</a>
-        <a href="#buy" data-i18n="nav_buy">Expedition</a>
-      </div>
+        <a href="#expedition" data-i18n="nav_buy">Expedition</a>
+      </nav>
 
-      <div class="nav-actions">
-        <a href="https://x.com/grinchbearbnb" class="btn-glass btn-x-icon" target="_blank" rel="noopener noreferrer" aria-label="Official X @grinchbearbnb" title="@grinchbearbnb">𝕏</a>
-        <button id="lang-toggle" class="btn-glass btn-lang" type="button" aria-label="Toggle Language">
-          <span class="lang-en active">EN</span>
-          <span class="lang-sep">/</span>
-          <span class="lang-zh">中文</span>
-        </button>
-        <button class="btn-glass btn-copy-ca" type="button" data-copy-ca title="0x51dbd137bdf90e1f234415e60b5495b87ce57777">
-          <span class="dot-live"></span>
-          <span class="ca-short">0x51db...7777</span>
-        </button>
-        <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Toggle Language">中文</button>
+        <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-gold btn-sm js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
       </div>
-    </nav>
+    </div>
   </header>
 
-  <main>
-    <!-- ==================== HERO ==================== -->
-    <section id="hero" class="hero-section">
-      <div class="container">
-        <!-- Expedition Telemetry Header -->
-        <div class="hero-telemetry">
-          <span class="tele-badge"><span class="pulse-gold"></span> 78°13'N 15°38'E · SVALBARD</span>
-          <span class="tele-badge tele-gold" data-i18n="hero_eyebrow">✦ LITERALLY NEW NIETZSCHEAN · 新尼采主义者</span>
-          <span class="tele-badge tele-net" id="hero-chain-badge">NETWORK: BSC</span>
-        </div>
+  <main id="top">
+    <!-- ==================== HERO: FULL-BLEED SVALBARD CINEMA POSTER ==================== -->
+    <section class="hero-section">
+      <!-- Atmospheric Svalbard Backdrop -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="./01_nietzsche_walk.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-vignette"></div>
+        <canvas id="snow-canvas"></canvas>
+      </div>
 
-        <!-- Approved 3:1 Movie-Poster Banner Frame -->
-        <div class="banner-showcase">
-          <div class="banner-frame">
-            <picture>
-              <source srcset="./banner_3x1.webp" type="image/webp" />
-              <img src="./banner_3x1.jpg" alt="The Last Polar Bear Cinematic 3:1 Banner" class="hero-banner-img" />
-            </picture>
-            <div class="banner-vignette"></div>
-            <div class="banner-shine"></div>
-            <div class="banner-corner tl"></div>
-            <div class="banner-corner tr"></div>
-            <div class="banner-corner bl"></div>
-            <div class="banner-corner br"></div>
+      <div class="container hero-grid">
+        <!-- Left Poster Typography & Actions -->
+        <div class="hero-copy">
+          <div class="hero-eyebrow" data-i18n="hero_eyebrow">✦ LITERALLY NEW NIETZSCHEAN · 新尼采主义者</div>
+
+          <h1 class="hero-title" data-i18n="hero_title">
+            <span class="hero-title-top">THE LAST POLAR BEAR</span>
+            <span class="hero-title-main">Walk Into The Blizzard. <span class="text-gold">Eyes Peacefully Closed.</span></span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero_desc">
+            Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian’s <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, sovereign, and literally the new Nietzschean.
+          </p>
+
+          <!-- Primary CTA Row -->
+          <div class="hero-cta-row">
+            <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-gold btn-lg js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_buy">Buy $Grinch</a>
+            <a href="https://dexscreener.com/bsc/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-outline-light btn-lg js-chart-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_chart">Live Chart</a>
+            <a href="https://x.com/grinchbearbnb" class="btn btn-ghost-gold btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="cta_x">𝕏 @grinchbearbnb</a>
           </div>
-        </div>
 
-        <!-- Hero Console Grid -->
-        <div class="hero-console">
-          <div class="hero-copy">
-            <h1 class="hero-title" data-i18n="hero_title">
-              Walk Into The Blizzard.<br />
-              <span class="text-gold-shimmer">Eyes Peacefully Closed.</span>
-            </h1>
-            <p class="hero-desc" data-i18n="hero_desc">
-              Orphaned on the melting ice of Svalbard. Filmed by BBC One <em>Mammals</em> hunting reindeer on land and immortalized in Florian's <em>Between Breaths</em>. The lone polar bear <strong>Grinch</strong> walks forward into the storm—unshaken, radiant, and literally the new Nietzschean.
-            </p>
-
-            <!-- Chain Switcher + CA Bar -->
-            <div class="control-deck">
-              <div class="chain-switcher" role="group" aria-label="Select Chain">
-                <span class="deck-label" data-i18n="label_chain">CHAIN</span>
-                <div class="chain-pills" id="hero-chain-pills">
-                  <button type="button" class="chain-pill active" data-chain="bsc">BSC</button>
-                  <button type="button" class="chain-pill" data-chain="eth">ETH</button>
-                  <button type="button" class="chain-pill" data-chain="sol">SOL</button>
-                  <button type="button" class="chain-pill" data-chain="base">BASE</button>
-                </div>
-              </div>
-
-              <div class="ca-box">
-                <span class="deck-label">CA</span>
-                <code class="ca-value js-ca-text">0x51dbd137bdf90e1f234415e60b5495b87ce57777</code>
-                <button type="button" class="btn-copy-inline" data-copy-ca data-i18n="btn_copy">Copy</button>
+          <!-- Contract Address & Chain Switcher Bar -->
+          <div class="ca-console">
+            <div class="ca-console-top">
+              <span class="ca-console-label" data-i18n="official_ca">OFFICIAL CONTRACT ADDRESS</span>
+              <div class="chain-pills" role="group" aria-label="Select Chain">
+                <button type="button" class="chain-pill active" data-chain="bsc">BSC</button>
+                <button type="button" class="chain-pill" data-chain="eth">ETH</button>
+                <button type="button" class="chain-pill" data-chain="sol">SOL</button>
+                <button type="button" class="chain-pill" data-chain="base">BASE</button>
               </div>
             </div>
-
-            <!-- Action CTAs -->
-            <div class="hero-ctas">
-              <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-gold btn-lg js-buy-link" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="cta_buy">Acquire $Grinch</span>
-                <span class="arrow">↗</span>
-              </a>
-              <a href="https://dexscreener.com/bsc/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-gold-outline btn-lg js-chart-link" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="cta_chart">Live Chart</span>
-              </a>
-              <a href="https://gmgn.ai/bsc/token/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-glass btn-lg js-gmgn-link" target="_blank" rel="noopener noreferrer">
-                <span>GMGN ↗</span>
-              </a>
-              <a href="https://x.com/grinchbearbnb" class="btn-glass btn-lg" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="cta_x">𝕏 @grinchbearbnb</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Real-Time Three.js 3D Real-Character-Image Svalbard Relief -->
-          <div class="hero-emblem-card hero-3d-card" id="hero-3d-card">
-            <div class="emblem-gold-glow"></div>
-            <div class="emblem-cyan-halo"></div>
-            <div class="hero-3d-stage" id="hero-3d-stage" title="Move or Drag for 3D Depth · Click for Blizzard Surge">
-              <canvas id="hero-3d-canvas" aria-label="Interactive 3D Real-Image Grinch Polar Bear in Svalbard Blizzard"></canvas>
-              <img src="./grinch_cutout.webp" alt="Grinch Polar Bear 3D Cutout" class="emblem-img emblem-fallback" id="emblem-fallback" />
-            </div>
-            <div class="hero-3d-controls" role="group" aria-label="3D Arctic Stage Controls">
-              <button type="button" class="bear-ctrl-btn bear-ctrl-roar" id="btn-bear-surge" data-i18n="bear_surge">Blizzard Surge</button>
-              <button type="button" class="bear-ctrl-btn" id="btn-bear-aurora" data-i18n="bear_aurora">Aurora: Dual</button>
-              <button type="button" class="bear-ctrl-btn" id="btn-bear-reset" data-i18n="bear_reset">Reset</button>
-            </div>
-            <div class="emblem-caption">
-              <span class="emblem-tag">SUBJECT #01 · 3D ARCTIC RELIEF</span>
-              <span class="emblem-sub" data-i18n="emblem_sub">Move or Drag for 3D Depth · Click for Blizzard Surge</span>
+            <div class="ca-console-row">
+              <code class="ca-value js-ca-full">0x51dbd137bdf90e1f234415e60b5495b87ce57777</code>
+              <button type="button" class="btn-copy-ca" data-copy-ca data-i18n="btn_copy">Copy</button>
             </div>
           </div>
         </div>
 
-        <!-- Live DexScreener Stats Strip -->
-        <div class="stats-strip" id="stats-strip">
+        <!-- Right Column: Borderless 3D Depth-Displaced Real Polar Bear Stage -->
+        <div class="hero-stage-col">
+          <div class="hero-bear-stage" id="hero-3d-stage" title="Move or drag to tilt 3D depth · Click for Blizzard Surge">
+            <div class="bear-ambient-glow" aria-hidden="true"></div>
+            <img src="./grinch_cutout.png?v=6" alt="Grinch — The Last Polar Bear" class="bear-fallback-img" id="emblem-fallback" />
+            <canvas id="hero-3d-canvas" aria-label="Interactive 3D depth-displaced Grinch polar bear"></canvas>
+          </div>
+          <div class="bear-controls">
+            <button type="button" class="bear-pill-btn" id="btn-bear-surge" data-i18n="bear_surge">✦ Blizzard Surge</button>
+            <button type="button" class="bear-pill-btn bear-pill-subtle" id="btn-bear-reset" data-i18n="bear_reset">Reset</button>
+            <span class="bear-hint" data-i18n="emblem_sub">Drag for 3D Depth · Click Bear</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anchored Live DexScreener Stats Bar -->
+      <div class="stats-bar">
+        <div class="container stats-grid">
           <div class="stat-cell">
             <span class="stat-label" data-i18n="stat_price">PRICE (USD)</span>
             <span class="stat-val" id="stat-price">--</span>
@@ -192,265 +130,284 @@
             <span class="stat-label" data-i18n="stat_liq">LIQUIDITY</span>
             <span class="stat-val" id="stat-liq">--</span>
           </div>
-          <div class="stat-cell stat-status-cell">
+          <div class="stat-cell stat-cell-feed">
             <span class="stat-label" data-i18n="stat_feed">DEXSCREENER FEED</span>
-            <span class="stat-pill" id="stat-feed-badge" data-i18n="stat_syncing">Syncing Live...</span>
+            <span class="stat-feed-status"><span class="live-dot"></span><span id="stat-status" data-i18n="stat_syncing">Syncing Live...</span></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Shaped Arctic Mountain Ridge Divider -->
-    <div class="section-divider divider-peaks" aria-hidden="true">
+    <!-- Glacier Ridge Divider: Obsidian -> Snow White -->
+    <div class="ridge-divider ridge-dark-to-snow" aria-hidden="true">
       <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path class="div-fill-obsidian" d="M0,72 L0,46 L160,18 L310,50 L490,10 L690,54 L880,14 L1060,48 L1260,16 L1440,42 L1440,72 Z"></path>
-        <path class="div-stroke-gold" d="M0,46 L160,18 L310,50 L490,10 L690,54 L880,14 L1060,48 L1260,16 L1440,42" fill="none" stroke-width="2"></path>
+        <path d="M0,72 L0,46 L145,24 L290,50 L460,14 L635,44 L820,8 L1015,48 L1190,18 L1340,42 L1440,26 L1440,72 Z" fill="#F4F6FA"></path>
       </svg>
     </div>
 
-    <!-- ==================== 3-CHAPTER DOCUMENTARY CHRONICLE ==================== -->
-    <section id="story" class="story-section">
+    <!-- ==================== 01. CHRONICLE (CRISP ARCTIC SNOW-WHITE EDITORIAL) ==================== -->
+    <section class="section section-snow" id="chronicle">
       <div class="container">
-        <div class="section-header center">
-          <span class="section-kicker" data-i18n="story_kicker">01 · DOCUMENTARY CHRONICLE</span>
-          <h2 class="section-title" data-i18n="story_title">Not Just A Meme. <span class="text-gold-shimmer">A Real Survivor.</span></h2>
-          <p class="section-sub" data-i18n="story_sub">Every chapter of $Grinch is rooted in documented Arctic footage—verified by BBC One, wildlife filmmaker Florian, and the X origin thread.</p>
+        <div class="section-header section-header-light">
+          <div class="kicker kicker-light" data-i18n="story_kicker">01 · DOCUMENTARY CHRONICLE</div>
+          <h2 class="section-title title-dark" data-i18n="story_title">Not Just A Meme. <span class="text-gold-deep">A Real Survivor.</span></h2>
+          <p class="section-sub sub-dark" data-i18n="story_sub">
+            Every chapter of $Grinch is rooted in documented Arctic footage—verified by BBC One, wildlife filmmaker Florian, and the X origin thread.
+          </p>
         </div>
 
-        <!-- Chapter I -->
-        <article class="chapter-card chapter-one reveal tilt-3d">
-          <div class="chapter-media">
-            <img src="./05_reindeer_hunter.jpg" alt="Grinch sprinting across Svalbard tundra" loading="lazy" />
-            <span class="chapter-num-badge">I · 壹</span>
-          </div>
-          <div class="chapter-body">
-            <div class="chapter-meta">
+        <div class="chronicle-list">
+          <!-- Chapter 01 -->
+          <article class="chronicle-row">
+            <div class="chronicle-media">
+              <div class="editorial-frame">
+                <img src="./05_reindeer_hunter.jpg" alt="Grinch hunting reindeer across Svalbard tundra" loading="lazy" />
+                <span class="frame-badge">CHAPTER 01 · SVALBARD</span>
+              </div>
+            </div>
+            <div class="chronicle-body">
+              <div class="chapter-num">01</div>
               <span class="chapter-tag" data-i18n="ch1_tag">SVALBARD · BBC ONE MAMMALS</span>
-              <a href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" target="_blank" rel="noopener noreferrer" class="source-pill">
-                BBC One Mammals ↗
+              <h3 class="chapter-title" data-i18n="ch1_title">The Orphan Who Refused Extinction</h3>
+              <p data-i18n="ch1_p1">
+                Born in the harsh archipelago of Svalbard, young polar bear <strong>Grinch</strong> lost his mother early as sea ice vanished beneath him. Where others waited for frozen hunting grounds that never returned, Grinch adapted.
+              </p>
+              <p data-i18n="ch1_p2">
+                BBC One’s <em>Mammals</em> documented him pulling off one of the rarest feats ever filmed: sprinting across rocky tundra to hunt Svalbard reindeer on land—rewriting the rules of survival by sheer will.
+              </p>
+              <a href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" class="source-link" target="_blank" rel="noopener noreferrer">
+                <span>BBC One Mammals — "The Grinch: a reindeer-hunting polar bear"</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <h3 class="chapter-title" data-i18n="ch1_title">The Orphan Who Refused Extinction</h3>
-            <p data-i18n="ch1_p1">
-              Born in the harsh archipelago of Svalbard, young polar bear <strong>Grinch</strong> lost his mother early as sea ice vanished beneath him. Where others waited for frozen hunting grounds that never returned, Grinch adapted.
-            </p>
-            <p data-i18n="ch1_p2">
-              BBC One's <em>Mammals</em> documented him pulling off one of the rarest feats ever filmed: sprinting across rocky tundra to hunt Svalbard reindeer on land—rewriting the rules of survival by sheer will.
-            </p>
-          </div>
-        </article>
+          </article>
 
-        <!-- Chapter II -->
-        <article class="chapter-card chapter-two reveal tilt-3d">
-          <div class="chapter-body">
-            <div class="chapter-meta">
-              <span class="chapter-tag" data-i18n="ch2_tag">DISNEY · NETFLIX · BBC FILMMAKER</span>
-              <a href="https://www.instagram.com/p/DhN9tpHJCE6/" target="_blank" rel="noopener noreferrer" class="source-pill">
-                Florian · Instagram ↗
+          <!-- Chapter 02 (Reversed) -->
+          <article class="chronicle-row chronicle-row-reverse">
+            <div class="chronicle-media">
+              <div class="editorial-frame">
+                <img src="./03_between_breaths.jpg" alt="Between Breaths — Grinch in the Svalbard blizzard" loading="lazy" />
+                <span class="frame-badge">CHAPTER 02 · BETWEEN BREATHS</span>
+              </div>
+            </div>
+            <div class="chronicle-body">
+              <div class="chapter-num">02</div>
+              <span class="chapter-tag" data-i18n="ch2_tag">FLORIAN · BETWEEN BREATHS</span>
+              <h3 class="chapter-title" data-i18n="ch2_title">Peace In The Eye Of The Blizzard</h3>
+              <p data-i18n="ch2_p1">
+                Acclaimed Disney, Netflix, and BBC wildlife creator <strong>Florian</strong> released a limited-time short film titled <em>Between Breaths</em>—a quiet, haunting portrait of Grinch navigating the frozen edge of the world alone.
+              </p>
+              <p data-i18n="ch2_p2">
+                In the silence between blizzards, Grinch closes his eyes, exhales frost into the midnight air, and keeps striding forward. No panic. No crowd. Pure stillness in the storm.
+              </p>
+              <a href="https://www.instagram.com/p/DhN9tpHJCE6/" class="source-link" target="_blank" rel="noopener noreferrer">
+                <span>Florian on Instagram — "Between Breaths" Short Film</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <h3 class="chapter-title" data-i18n="ch2_title">Between Breaths: A Solitary Odyssey</h3>
-            <p data-i18n="ch2_p1">
-              Acclaimed Disney, Netflix, and BBC wildlife creator <strong>Florian</strong> released a limited-time short film titled <em>Between Breaths</em>—a quiet, haunting portrait of Grinch navigating the frozen edge of the world alone.
-            </p>
-            <p data-i18n="ch2_p2">
-              In the silence between blizzards, Grinch closes his eyes, exhales frost into the midnight air, and keeps striding forward. No panic. No crowd. Pure stillness in the storm.
-            </p>
-          </div>
-          <div class="chapter-media">
-            <img src="./03_between_breaths.jpg" alt="Grinch eyes closed exhaling frost breath" loading="lazy" />
-            <span class="chapter-num-badge">II · 贰</span>
-          </div>
-        </article>
+          </article>
 
-        <!-- Chapter III -->
-        <article class="chapter-card chapter-three reveal tilt-3d">
-          <div class="chapter-media wide-media">
-            <img src="./01_nietzsche_walk.jpg" alt="Lone glowing polar bear walking toward distant icy peaks" loading="lazy" />
-            <span class="chapter-num-badge">III · 叁</span>
-          </div>
-          <div class="chapter-body">
-            <div class="chapter-meta">
+          <!-- Chapter 03 -->
+          <article class="chronicle-row">
+            <div class="chronicle-media">
+              <div class="editorial-frame">
+                <img src="./01_nietzsche_walk.jpg" alt="Grinch walking into the blizzard — Literally New Nietzschean" loading="lazy" />
+                <span class="frame-badge">CHAPTER 03 · ORIGIN X</span>
+              </div>
+            </div>
+            <div class="chronicle-body">
+              <div class="chapter-num">03</div>
               <span class="chapter-tag" data-i18n="ch3_tag">THE VIRAL CATALYST · X ORIGIN</span>
-              <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer" class="source-pill">
-                @nonanon124 · X ↗
+              <h3 class="chapter-title" data-i18n="ch3_title">“Literally New Nietzschean”</h3>
+              <p data-i18n="ch3_p1">
+                Remember the viral Nietzschean penguin marching away from the colony toward the distant mountains? When Grinch’s story hit X, the verdict was instant: <strong>“Literally new nietzschean.”</strong>
+              </p>
+              <p data-i18n="ch3_p2">
+                The Last Polar Bear became the ultimate symbol of sovereign conviction—walking alone into the blizzard with eyes peacefully closed, while the rest of the market panics.
+              </p>
+              <a href="https://x.com/nonanon124/status/2135337921368518715" class="source-link" target="_blank" rel="noopener noreferrer">
+                <span>@nonanon124 on X — Original Viral Grinch Thread</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
-            <h3 class="chapter-title" data-i18n="ch3_title">"Literally New Nietzschean"</h3>
-            <p data-i18n="ch3_p1">
-              Remember the viral Nietzschean penguin marching away from the colony toward the distant mountains? When Grinch's story hit X, the verdict was instant: <strong>"Literally new nietzschean."</strong>
-            </p>
-            <p data-i18n="ch3_p2">
-              Wrapped in an electric-cyan aura, The Last Polar Bear became the ultimate symbol of sovereign conviction—walking alone into the blizzard with eyes peacefully closed, while the rest of the market panics.
-            </p>
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Shaped Gold Ridge Divider -->
-    <div class="section-divider divider-peaks-rev" aria-hidden="true">
+    <!-- Glacier Ridge Divider: Snow White -> Obsidian -->
+    <div class="ridge-divider ridge-snow-to-dark" aria-hidden="true">
       <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path class="div-fill-dark" d="M0,72 L0,22 L220,56 L420,16 L640,52 L840,12 L1060,54 L1260,20 L1440,48 L1440,72 Z"></path>
-        <path class="div-stroke-gold" d="M0,22 L220,56 L420,16 L640,52 L840,12 L1060,54 L1260,20 L1440,48" fill="none" stroke-width="2"></path>
+        <path d="M0,72 L0,30 L180,54 L365,16 L560,46 L760,12 L945,48 L1135,18 L1310,44 L1440,22 L1440,72 Z" fill="#070A10"></path>
       </svg>
     </div>
 
-    <!-- ==================== AUTO-SCROLLING TWO-ROW GALLERY MARQUEE ==================== -->
-    <section id="gallery" class="gallery-section">
+    <!-- ==================== 02. THE SVALBARD GALLERY (DEEP OBSIDIAN & GOLD) ==================== -->
+    <section class="section section-obsidian" id="archive">
       <div class="container">
         <div class="section-header">
-          <div>
-            <span class="section-kicker" data-i18n="gal_kicker">02 · 10-FRAME VISUAL ARCHIVE</span>
-            <h2 class="section-title" data-i18n="gal_title">The Grinch <span class="text-gold-shimmer">Kinetic Gallery</span></h2>
+          <div class="kicker" data-i18n="gal_kicker">02 · 10-FRAME VISUAL ARCHIVE</div>
+          <h2 class="section-title" data-i18n="gal_title">The Svalbard <span class="text-gold">Visual Archive</span></h2>
+          <p class="section-sub" data-i18n="gal_sub">
+            Ten original Arctic artworks forged from the Grinch chronicle. Hover to pause the dual-track marquee, or click any frame to inspect in full resolution and download.
+          </p>
+        </div>
+
+        <!-- Clean 3D Perspective Showcase Strip -->
+        <div class="showcase-strip" id="showcase-strip" aria-label="Featured 3D Perspective Artwork Strip">
+          <div class="showcase-stage" id="showcase-stage"></div>
+          <div class="showcase-controls">
+            <button type="button" class="showcase-btn" id="showcase-prev" aria-label="Previous artwork">←</button>
+            <span class="showcase-caption" id="showcase-caption">01 · Into The Blizzard — Literally New Nietzschean</span>
+            <button type="button" class="showcase-btn" id="showcase-next" aria-label="Next artwork">→</button>
           </div>
-          <p class="section-sub-right" data-i18n="gal_sub">Ten original Arctic frames forged from the logo and narrative. Hover to pause the marquee, or click any frame to inspect in full resolution and download.</p>
         </div>
       </div>
 
-      <!-- Interactive 3D Orbital Ring Gallery Carousel -->
-      <div class="carousel-3d-wrap">
-        <div class="carousel-3d-stage" id="carousel-3d-stage" aria-label="3D Orbital Gallery Carousel">
-          <div class="carousel-3d-ring" id="carousel-3d-ring"></div>
-          <div class="carousel-3d-floor" aria-hidden="true"></div>
-        </div>
-        <div class="carousel-3d-controls">
-          <button type="button" class="btn-gold-outline carousel-btn" id="c3d-prev" aria-label="Rotate Left">‹ Prev 3D</button>
-          <span class="carousel-3d-hint" data-i18n="c3d_hint">DRAG TO ORBIT · CLICK FRAME TO INSPECT</span>
-          <button type="button" class="btn-gold-outline carousel-btn" id="c3d-next" aria-label="Rotate Right">Next 3D ›</button>
-        </div>
-      </div>
-
-      <!-- Row 1: Slides Smoothly Left -->
-      <div class="marquee-row" aria-label="Gallery Row 1">
-        <div class="marquee-track track-left" id="marquee-row-1"></div>
-      </div>
-
-      <!-- Row 2: Slides Smoothly Right -->
-      <div class="marquee-row" aria-label="Gallery Row 2">
-        <div class="marquee-track track-right" id="marquee-row-2"></div>
+      <!-- Dual-Track Auto-Scrolling Marquee -->
+      <div class="marquee-wrap" aria-label="Auto-scrolling Arctic artwork marquee">
+        <div class="marquee-row marquee-left" id="marquee-top"></div>
+        <div class="marquee-row marquee-right" id="marquee-bottom"></div>
       </div>
     </section>
 
-    <!-- Shaped Golden Wave Divider -->
-    <div class="section-divider divider-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <path class="div-fill-obsidian" d="M0,70 L0,36 Q240,6 480,38 T960,34 T1440,28 L1440,70 Z"></path>
-        <path class="div-stroke-gold" d="M0,36 Q240,6 480,38 T960,34 T1440,28" fill="none" stroke-width="2"></path>
-      </svg>
-    </div>
-
-    <!-- ==================== ORIGIN TRANSMISSION (X EMBED) ==================== -->
-    <section id="transmission" class="x-section">
-      <div class="container">
-        <div class="section-header center">
-          <span class="section-kicker" data-i18n="x_kicker">03 · ARCTIC TRANSMISSION</span>
-          <h2 class="section-title" data-i18n="x_title">The Spark That <span class="text-gold-shimmer">Lit The Aurora.</span></h2>
-        </div>
-
-        <div class="x-layout">
-          <div class="x-embed-card tilt-3d">
-            <blockquote class="twitter-tweet" data-theme="dark" data-dnt="true">
-              <p lang="en" dir="ltr">Literally new nietzschean</p>&mdash; @nonanon124
-              <a href="https://x.com/nonanon124/status/2135337921368518715">View Origin Post on X</a>
-            </blockquote>
-          </div>
-
-          <div class="x-sources-card tilt-3d">
-            <div class="official-x-banner">
-              <div class="official-x-top">
-                <span class="official-x-badge">OFFICIAL COMMUNITY</span>
-                <span class="official-x-handle">@grinchbearbnb</span>
-              </div>
-              <p data-i18n="official_x_desc">Join the Arctic pack on X for live updates, community memes, and launch dispatches.</p>
-              <a href="https://x.com/grinchbearbnb" target="_blank" rel="noopener noreferrer" class="btn-gold">
-                <span data-i18n="btn_follow_x">Follow @grinchbearbnb ↗</span>
-              </a>
-            </div>
-
-            <h3 data-i18n="x_verified_title">Verified Narrative Sources</h3>
-            <p class="x-sources-desc" data-i18n="x_verified_desc">
-              Every detail of The Last Polar Bear narrative can be verified directly from its primary documentary sources.
-            </p>
-
-            <a class="ref-link-card" href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer">
-              <div class="ref-icon">𝕏</div>
-              <div class="ref-text">
-                <strong>Origin X Post — @nonanon124</strong>
-                <span data-i18n="ref_x_sub">"Literally new nietzschean" viral Grinch thread</span>
-              </div>
-              <span class="ref-arrow">↗</span>
-            </a>
-
-            <a class="ref-link-card" href="https://www.instagram.com/p/DhN9tpHJCE6/" target="_blank" rel="noopener noreferrer">
-              <div class="ref-icon">◉</div>
-              <div class="ref-text">
-                <strong>Between Breaths — Florian</strong>
-                <span data-i18n="ref_ig_sub">Limited-time short film by Disney / Netflix / BBC creator</span>
-              </div>
-              <span class="ref-arrow">↗</span>
-            </a>
-
-            <a class="ref-link-card" href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" target="_blank" rel="noopener noreferrer">
-              <div class="ref-icon">BBC</div>
-              <div class="ref-text">
-                <strong>BBC One Mammals — The Grinch</strong>
-                <span data-i18n="ref_bbc_sub">Official BBC article on the reindeer-hunting polar bear</span>
-              </div>
-              <span class="ref-arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Shaped Gold Mountain Divider -->
-    <div class="section-divider divider-peaks" aria-hidden="true">
+    <!-- Glacier Ridge Divider: Obsidian -> Frost Light -->
+    <div class="ridge-divider ridge-dark-to-frost" aria-hidden="true">
       <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path class="div-fill-dark" d="M0,72 L0,44 L190,14 L380,48 L590,12 L780,50 L980,16 L1190,46 L1440,18 L1440,72 Z"></path>
-        <path class="div-stroke-gold" d="M0,44 L190,14 L380,48 L590,12 L780,50 L980,16 L1190,46 L1440,18" fill="none" stroke-width="2"></path>
+        <path d="M0,72 L0,40 L210,16 L430,48 L670,14 L890,46 L1120,16 L1320,42 L1440,24 L1440,72 Z" fill="#EBF0F7"></path>
       </svg>
     </div>
 
-    <!-- ==================== INTERACTIVE ARCTIC OATH POSTER STUDIO ==================== -->
-    <section id="oath" class="oath-section">
+    <!-- ==================== 03. ORIGIN X & COMMUNITY (GLACIAL FROST LIGHT SECTION) ==================== -->
+    <section class="section section-frost" id="origin-x">
       <div class="container">
-        <div class="section-header center">
-          <span class="section-kicker" data-i18n="oath_kicker">04 · INTERACTIVE STUDIO</span>
-          <h2 class="section-title" data-i18n="oath_title">Forge Your <span class="text-gold-shimmer">Arctic Oath Poster</span></h2>
-          <p class="section-sub" data-i18n="oath_sub">Enter your handle, choose your Nietzschean motto, and mint a high-resolution $Grinch poster card to download or share on X.</p>
+        <div class="section-header section-header-light">
+          <div class="kicker kicker-light" data-i18n="x_kicker">03 · ARCTIC TRANSMISSION</div>
+          <h2 class="section-title title-dark" data-i18n="x_title">The Spark That <span class="text-gold-deep">Lit The North.</span></h2>
         </div>
 
-        <div class="oath-studio tilt-3d">
-          <div class="oath-controls">
-            <div class="field-group">
-              <label for="oath-name" data-i18n="oath_label_name">YOUR CALLSIGN / X HANDLE</label>
-              <input id="oath-name" type="text" maxlength="28" value="@ArcticWalker" placeholder="@YourHandle" />
+        <div class="origin-grid">
+          <!-- Embedded X Origin Post -->
+          <div class="origin-tweet-card">
+            <div class="origin-card-head">
+              <span class="origin-badge">ORIGIN POST · X</span>
+              <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer" class="origin-ext-link">Open on 𝕏 ↗</a>
+            </div>
+            <div class="tweet-embed-box">
+              <blockquote class="twitter-tweet" data-theme="light">
+                <p lang="en" dir="ltr">Literally new nietzschean</p>
+                &mdash; @nonanon124 (<a href="https://x.com/nonanon124/status/2135337921368518715">View Post on X</a>)
+              </blockquote>
+            </div>
+          </div>
+
+          <!-- Right Column: Official @grinchbearbnb Card + Primary Sources -->
+          <div class="origin-side-stack">
+            <div class="official-x-card">
+              <div class="official-x-top">
+                <img src="./logo.webp" alt="@grinchbearbnb" class="official-x-avatar" width="60" height="60" />
+                <div>
+                  <div class="official-x-name">The Last Polar Bear <span class="gold-check">✦</span></div>
+                  <div class="official-x-handle">@grinchbearbnb</div>
+                </div>
+              </div>
+              <p class="official-x-desc" data-i18n="official_x_desc">
+                Join the Arctic pack on X for live dispatches, community artworks, and sovereign updates.
+              </p>
+              <a href="https://x.com/grinchbearbnb" class="btn btn-dark-gold" target="_blank" rel="noopener noreferrer" data-i18n="btn_follow_x">Follow @grinchbearbnb ↗</a>
             </div>
 
-            <div class="field-group">
+            <div class="sources-card">
+              <h3 class="sources-title" data-i18n="x_verified_title">Verified Narrative Sources</h3>
+              <p class="sources-desc" data-i18n="x_verified_desc">
+                Every detail of The Last Polar Bear narrative can be verified directly from its primary documentary sources.
+              </p>
+              <ul class="sources-list">
+                <li>
+                  <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer">
+                    <span class="src-tag">𝕏</span>
+                    <div>
+                      <strong>@nonanon124 Origin Thread</strong>
+                      <small data-i18n="ref_x_sub">"Literally new nietzschean" viral Grinch thread</small>
+                    </div>
+                    <span class="src-arrow">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.instagram.com/p/DhN9tpHJCE6/" target="_blank" rel="noopener noreferrer">
+                    <span class="src-tag">IG</span>
+                    <div>
+                      <strong>Florian — Between Breaths</strong>
+                      <small data-i18n="ref_ig_sub">Limited-time short film by Disney / Netflix / BBC creator</small>
+                    </div>
+                    <span class="src-arrow">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" target="_blank" rel="noopener noreferrer">
+                    <span class="src-tag">BBC</span>
+                    <div>
+                      <strong>BBC One — Mammals</strong>
+                      <small data-i18n="ref_bbc_sub">Official BBC article on the reindeer-hunting polar bear</small>
+                    </div>
+                    <span class="src-arrow">↗</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glacier Ridge Divider: Frost -> Obsidian -->
+    <div class="ridge-divider ridge-frost-to-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path d="M0,72 L0,36 L175,14 L380,48 L595,18 L820,52 L1050,12 L1275,46 L1440,20 L1440,72 Z" fill="#070A10"></path>
+      </svg>
+    </div>
+
+    <!-- ==================== 04. ARCTIC OATH POSTER STUDIO (OBSIDIAN & GOLD) ==================== -->
+    <section class="section section-obsidian" id="oath">
+      <div class="container">
+        <div class="section-header">
+          <div class="kicker" data-i18n="oath_kicker">04 · INTERACTIVE STUDIO</div>
+          <h2 class="section-title" data-i18n="oath_title">Forge Your <span class="text-gold">Arctic Oath Poster</span></h2>
+          <p class="section-sub" data-i18n="oath_sub">
+            Enter your handle, choose your Nietzschean motto, and mint a high-resolution $Grinch poster card to download or share on X.
+          </p>
+        </div>
+
+        <div class="oath-grid">
+          <div class="oath-controls-card">
+            <div class="form-field">
+              <label for="oath-name" data-i18n="oath_label_name">YOUR CALLSIGN / X HANDLE</label>
+              <input type="text" id="oath-name" maxlength="28" value="@grinchbearbnb" placeholder="@yourhandle" />
+            </div>
+
+            <div class="form-field">
               <label for="oath-motto" data-i18n="oath_label_motto">CHOOSE YOUR MOTTO</label>
               <select id="oath-motto">
-                <option value="0">Walk into the blizzard. Eyes peacefully closed.</option>
-                <option value="1">Literally new Nietzschean. Zero panic, pure gold.</option>
-                <option value="2">When the ice melts beneath you, become the aurora.</option>
-                <option value="3">Diamond paws in a -40°C Arctic storm.</option>
-                <option value="4">Between breaths, legends are forged alone.</option>
+                <option value="WALK INTO THE BLIZZARD. EYES PEACEFULLY CLOSED.">Walk Into The Blizzard. Eyes Peacefully Closed.</option>
+                <option value="LITERALLY NEW NIETZSCHEAN.">Literally New Nietzschean.</option>
+                <option value="NO PANIC. NO CROWD. PURE STILLNESS.">No Panic. No Crowd. Pure Stillness.</option>
+                <option value="ORPHANED ON ICE. SOVEREIGN ON LAND.">Orphaned On Ice. Sovereign On Land.</option>
+                <option value="BETWEEN BREATHS, THE NORTH REMEMBERS.">Between Breaths, The North Remembers.</option>
               </select>
             </div>
 
-            <div class="field-group">
-              <label data-i18n="oath_label_theme">AURA PALETTE</label>
-              <div class="theme-pills">
-                <button type="button" class="theme-pill active" data-theme="gold">BNB Gold</button>
-                <button type="button" class="theme-pill" data-theme="cyan">Electric Cyan</button>
-                <button type="button" class="theme-pill" data-theme="aurora">Aurora Royal</button>
+            <div class="form-field">
+              <label data-i18n="oath_label_theme">POSTER EDITION</label>
+              <div class="theme-pills" id="oath-themes">
+                <button type="button" class="theme-pill active" data-theme="gold">Imperial Gold</button>
+                <button type="button" class="theme-pill" data-theme="glacial">Glacial Obsidian</button>
+                <button type="button" class="theme-pill" data-theme="aurora">Svalbard Dawn</button>
               </div>
             </div>
 
-            <div class="oath-actions">
-              <button type="button" id="oath-download" class="btn-gold btn-lg" data-i18n="oath_download">Download PNG Poster ↓</button>
-              <button type="button" id="oath-share-x" class="btn-gold-outline btn-lg" data-i18n="oath_share">Share on 𝕏 (@grinchbearbnb)</button>
+            <div class="oath-btn-stack">
+              <button type="button" class="btn btn-gold btn-lg" id="oath-download" data-i18n="oath_download">Download PNG Poster ↓</button>
+              <a href="https://x.com/intent/tweet?text=Walk%20into%20the%20blizzard.%20Eyes%20peacefully%20closed.%20%24Grinch%20%40grinchbearbnb" class="btn btn-outline-light btn-lg" id="oath-share" target="_blank" rel="noopener noreferrer" data-i18n="oath_share">Share on 𝕏 (@grinchbearbnb)</a>
             </div>
           </div>
 
@@ -461,56 +418,56 @@
       </div>
     </section>
 
-    <!-- Shaped Golden Wave Divider -->
-    <div class="section-divider divider-wave" aria-hidden="true">
-      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
-        <path class="div-fill-obsidian" d="M0,70 L0,28 Q220,62 440,26 T880,28 T1320,24 L1440,34 L1440,70 Z"></path>
-        <path class="div-stroke-gold" d="M0,28 Q220,62 440,26 T880,28 T1320,24 L1440,34" fill="none" stroke-width="2"></path>
+    <!-- Glacier Ridge Divider: Obsidian -> Snow White -->
+    <div class="ridge-divider ridge-dark-to-snow" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path d="M0,72 L0,44 L190,18 L390,48 L615,12 L840,46 L1080,18 L1285,44 L1440,26 L1440,72 Z" fill="#F4F6FA"></path>
       </svg>
     </div>
 
-    <!-- ==================== HOW TO BUY / EXPEDITION ==================== -->
-    <section id="buy" class="buy-section">
+    <!-- ==================== 05. EXPEDITION / HOW TO BUY (CRISP SNOW WHITE) ==================== -->
+    <section class="section section-snow" id="expedition">
       <div class="container">
-        <div class="section-header center">
-          <span class="section-kicker" data-i18n="buy_kicker">05 · JOIN THE EXPEDITION</span>
-          <h2 class="section-title" data-i18n="buy_title">How To Acquire <span class="text-gold-shimmer">$Grinch</span></h2>
-          <p class="section-sub" data-i18n="buy_sub">Switch networks anytime—all wallet, DEX, and explorer instructions update automatically.</p>
+        <div class="section-header section-header-light">
+          <div class="kicker kicker-light" data-i18n="buy_kicker">05 · JOIN THE EXPEDITION</div>
+          <h2 class="section-title title-dark" data-i18n="buy_title">How To Acquire <span class="text-gold-deep">$Grinch</span></h2>
+          <p class="section-sub sub-dark" data-i18n="buy_sub">
+            Switch networks anytime—all wallet, DEX, and explorer links update automatically.
+          </p>
         </div>
 
         <div class="steps-grid">
-          <div class="step-card reveal tilt-3d">
-            <span class="step-num">01</span>
+          <div class="step-card">
+            <div class="step-num">01</div>
             <h3 data-i18n="step1_title">Prepare Your Wallet</h3>
             <p><span data-i18n="step1_desc">Install</span> <strong class="js-wallet-name">MetaMask / Trust / OKX Wallet</strong> <span data-i18n="step1_desc2">and secure your recovery phrase offline.</span></p>
           </div>
-          <div class="step-card reveal tilt-3d">
-            <span class="step-num">02</span>
+          <div class="step-card">
+            <div class="step-num">02</div>
             <h3 data-i18n="step2_title">Fund With Native Gas</h3>
             <p><span data-i18n="step2_desc">Load your wallet with</span> <strong class="js-native-symbol">BNB</strong> <span data-i18n="step2_desc2">on the</span> <strong class="js-chain-full">BSC</strong> <span data-i18n="step2_desc3">network.</span></p>
           </div>
-          <div class="step-card reveal tilt-3d">
-            <span class="step-num">03</span>
+          <div class="step-card">
+            <div class="step-num">03</div>
             <h3 data-i18n="step3_title">Swap On DEX</h3>
             <p><span data-i18n="step3_desc">Open</span> <strong class="js-dex-name">PancakeSwap</strong>, <span data-i18n="step3_desc2">paste the official CA below, and swap for</span> <strong>$Grinch</strong>.</p>
           </div>
-          <div class="step-card reveal tilt-3d">
-            <span class="step-num">04</span>
+          <div class="step-card">
+            <div class="step-num">04</div>
             <h3 data-i18n="step4_title">Walk Into The Blizzard</h3>
             <p data-i18n="step4_desc">Close your eyes, ignore the noise, and hold with sovereign Nietzschean calm.</p>
           </div>
         </div>
 
-        <!-- Bottom Action Console -->
-        <div class="bottom-ca-console">
-          <div class="ca-console-left">
-            <span class="deck-label" data-i18n="official_ca">OFFICIAL CONTRACT ADDRESS</span>
-            <code class="ca-large js-ca-text">0x51dbd137bdf90e1f234415e60b5495b87ce57777</code>
+        <!-- High-Contrast Dark Obsidian CA Banner -->
+        <div class="expedition-ca-banner">
+          <div class="exp-ca-left">
+            <span class="exp-ca-label" data-i18n="official_ca">OFFICIAL CONTRACT ADDRESS</span>
+            <code class="exp-ca-code js-ca-full">0x51dbd137bdf90e1f234415e60b5495b87ce57777</code>
           </div>
-          <div class="ca-console-actions">
-            <button type="button" class="btn-glass btn-lg" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
-            <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-gold btn-lg js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="cta_buy">Acquire $Grinch ↗</a>
-            <a href="https://bscscan.com/token/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-gold-outline btn-lg js-explorer-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_explorer">Explorer</a>
+          <div class="exp-ca-actions">
+            <button type="button" class="btn btn-gold" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
+            <a href="https://bscscan.com/token/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-outline-light js-explorer-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_explorer">Explorer ↗</a>
           </div>
         </div>
       </div>
@@ -519,22 +476,22 @@
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="./logo.webp" alt="$Grinch Logo" class="footer-logo" />
-        <div>
-          <strong>THE LAST POLAR BEAR ($Grinch)</strong>
-          <span data-i18n="footer_tag">Literally New Nietzschean · Eyes Peacefully Closed</span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="./logo.webp" alt="Grinch" width="44" height="44" />
+          <div>
+            <div class="footer-title">$Grinch · The Last Polar Bear</div>
+            <div class="footer-tag" data-i18n="footer_tag">Literally New Nietzschean · Eyes Peacefully Closed</div>
+          </div>
         </div>
-      </div>
 
-      <div class="footer-links">
-        <a href="https://x.com/grinchbearbnb" target="_blank" rel="noopener noreferrer">Official X (@grinchbearbnb)</a>
-        <a href="https://x.com/nonanon124/status/2135337921368518715" target="_blank" rel="noopener noreferrer">Origin X Post</a>
-        <a href="https://www.instagram.com/p/DhN9tpHJCE6/" target="_blank" rel="noopener noreferrer">Between Breaths</a>
-        <a href="https://www.bbc.co.uk/programmes/articles/42C2fncBN46Sd7jrVzBCJqK/the-grinch-a-reindeer-hunting-polar-bear" target="_blank" rel="noopener noreferrer">BBC Mammals</a>
-        <a href="https://dexscreener.com/bsc/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="js-chart-link" target="_blank" rel="noopener noreferrer">DexScreener</a>
-        <a href="https://gmgn.ai/bsc/token/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="js-gmgn-link" target="_blank" rel="noopener noreferrer">GMGN</a>
+        <div class="footer-links">
+          <button type="button" class="footer-pill" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
+          <a href="https://x.com/grinchbearbnb" class="footer-pill" target="_blank" rel="noopener noreferrer">𝕏 @grinchbearbnb</a>
+          <a href="https://gmgn.ai/bsc/token/0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="footer-pill js-gmgn-link" target="_blank" rel="noopener noreferrer">GMGN ↗</a>
+          <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="footer-pill footer-pill-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
+        </div>
       </div>
 
       <p class="disclaimer" data-i18n="disclaimer">
@@ -543,13 +500,13 @@
     </div>
   </footer>
 
-  <!-- Mobile Sticky Bottom Action Bar -->
+  <!-- Mobile Sticky Bottom Bar -->
   <div class="mobile-bottom-bar" aria-label="Quick Actions">
-    <button type="button" class="btn-glass" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
-    <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
+    <button type="button" class="btn btn-outline-light" data-copy-ca data-i18n="btn_copy_ca">Copy CA</button>
+    <a href="https://pancakeswap.finance/swap?outputCurrency=0x51dbd137bdf90e1f234415e60b5495b87ce57777" class="btn btn-gold js-buy-link" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy">Buy $Grinch</a>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- Full-Resolution Lightbox Modal -->
   <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog">
     <button type="button" class="lb-close" id="lb-close" aria-label="Close">✕</button>
     <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous">‹</button>
@@ -557,7 +514,7 @@
       <img id="lb-img" src="" alt="" />
       <div class="lb-bar">
         <span id="lb-caption"></span>
-        <a id="lb-download" href="#" download class="btn-gold">Download ↓</a>
+        <a id="lb-download" href="#" download class="btn btn-gold btn-sm">Download ↓</a>
       </div>
     </div>
     <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next">›</button>
@@ -566,13 +523,13 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="config.js?v=5"></script>
+  <script src="config.js?v=6"></script>
   <script type="module">
     import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
     window.THREE = THREE;
     window.dispatchEvent(new Event("three-ready"));
   </script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 </body>
 </html>
