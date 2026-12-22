@@ -7,7 +7,7 @@ window.GRINCH_CONFIG = {
   tokenName: "The Last Polar Bear",
   ticker: "$Grinch",
   // Set to real contract address at launch; live DexScreener stats activate automatically.
-  ca: "0xcomingsoon",
+  ca: "0x51dbd137bdf90e1f234415e60b5495b87ce57777",
   // Default active chain key: "bsc" | "eth" | "sol" | "base"
   activeChain: "bsc",
 
